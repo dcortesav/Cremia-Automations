@@ -11,14 +11,15 @@
 - Inicio: lunes 18 de enero de 2027, después de que el cliente acepta la oferta con las cartas de intención de los distribuidores para las referencias en vaso.
 - Duración: **26 semanas** (unos 6 meses). Entrega: viernes 16 de julio de 2027.
 - La planta sigue produciendo un lote diario durante el proyecto. La conexión de los equipos nuevos al tanque de proceso requiere una sola parada de 5 días hábiles, en la semana 19 (24 a 28 de mayo de 2027, sin festivos).
-- El equipo es de seis ingenieros con jornada de 42 horas semanales (Ley 2101 de 2021). El proyecto ocupa el 77 % de su capacidad, descontados los festivos, y nadie pasa de 42 h en ninguna semana ni de las horas hábiles de las semanas con festivos; el resto del tiempo se dedica a la coordinación interna y a la gestión comercial de Cremia. El montaje lo ejecutan contratistas bajo la supervisión de Cremia.
+- El equipo es de seis ingenieros con jornada de 42 horas semanales (Ley 2101 de 2021). El proyecto ocupa el 77 % de su capacidad, descontados los festivos. Nadie pasa de 42 h en ninguna semana, ni de las horas hábiles de las semanas con festivos; el resto del tiempo se dedica a la coordinación interna y a la gestión comercial de Cremia.
+- El montaje lo ejecutan contratistas bajo la supervisión de Cremia.
 - La ingeniería conceptual de la oferta (diagnóstico, VSM, modelos ISA-88, arquitectura ISA-95, recetas, inventario y dimensionamiento de equipos) es el punto de partida: en la ejecución se valida en sitio, no se repite.
 - El alcance incluye la preparación automatizada, el enfriamiento nocturno del lote 2, el tanque refrigerado TK-102, la línea de bolsas, la línea de vasos, el SCADA en Node-RED y la plataforma Cremia MES/ERP. La celda robotizada de encanastado queda diseñada y con su espacio reservado, pero se compra en una etapa posterior.
 
 ## 2. Por qué 26 semanas
 
 | Decisión | Efecto en el plazo | Justificación |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | Validar la ingeniería conceptual de la oferta en lugar de repetirla | La ingeniería básica toma 3 semanas | El diagnóstico, el VSM, los modelos ISA-88, la arquitectura ISA-95 y el dimensionamiento de equipos ya están hechos y entregados con la oferta |
 | Pedir en la semana 4 los equipos de mayor tiempo de entrega | La fabricación (10 semanas) termina en la semana 13 | Homogeneizador, intercambiador, chiller, llenadora y controladoras de peso tienen hojas de datos cerradas con el dimensionamiento de la oferta |
 | Prever 4 semanas de transporte y nacionalización después de la FAT | Los equipos importados llegan en la semana 18 | Los equipos europeos viajan por vía marítima a Cartagena (unos 18 a 22 días) y se nacionalizan en 5 a 7 días hábiles. La FAT se ejecuta de forma remota: el fabricante corre los protocolos en su planta por videoconferencia y Cremia y los dos agentes de cambio los siguen y los aprueban desde Colombia, sin viajes |
@@ -27,10 +28,14 @@
 | Estabilizar con producción dentro del proyecto | Seis semanas de acompañamiento (21 a 26; la semana 21 coincide con el arranque) | La entrega se hace con las metas de adopción medidas, no al terminar las pruebas |
 | Dejar la celda robotizada para una etapa posterior | Sin instalación ni pruebas de la celda | El encajonado manual con mesa acumuladora no limita los dos lotes diarios |
 
-El riesgo de pedir equipos antes de cerrar todo el detalle se controla con tres medidas: las hojas de datos de largo plazo se aprueban con el cliente en la semana 3, la contingencia del 8 %, que queda del lado de Cremia porque el valor de la oferta es un precio fijo, cubre cambios menores, y los contratos de compra fijan las interfaces (conexiones sanitarias, señales y protocolo) desde el pedido.
+Pedir equipos antes de cerrar todo el detalle tiene un riesgo, que se controla con tres medidas:
+
+1. Las hojas de datos de largo plazo se aprueban con el cliente en la semana 3.
+2. La contingencia del 8 % cubre los cambios menores. Queda del lado de Cremia, porque el valor de la oferta es un precio fijo.
+3. Los contratos de compra fijan las interfaces (conexiones sanitarias, señales y protocolo) desde el pedido.
 
 | Indicador | Versión de octubre de 2026 | Versión vigente |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | Duración | 16 semanas (versión de octubre de 2026) | 26 semanas |
 | Fecha de entrega | 7 de mayo de 2027 (versión de octubre de 2026) | 16 de julio de 2027 |
 | Semana del pedido de equipos | 3 | 4 |
@@ -45,7 +50,7 @@ El riesgo de pedir equipos antes de cerrar todo el detalle se controla con tres 
 
 <!-- tabla:cronograma -->
 | Código | Actividad | Semanas | Inicio | Fin |
-| --- | --- | --- | --- | --- |
+| :--- | :--- | :---: | :---: | :---: |
 | 1.1 | **Gestión del proyecto** | 1–26 | 18 ene | 16 jul |
 | 1.1.1 | Plan del proyecto y línea base | 1 | 18 ene | 22 ene |
 | 1.1.2 | Seguimiento y control de alcance, plazo y costo | 2–25 | 25 ene | 9 jul |
@@ -109,12 +114,17 @@ El riesgo de pedir equipos antes de cerrar todo el detalle se controla con tres 
 | — | Parada de planta para la conexión al tanque de proceso | 19 | 24 may | 28 may |
 <!-- /tabla:cronograma -->
 
-Los festivos de 2027 que caen en el proyecto reducen las horas hábiles de cinco semanas: la semana 10 tiene solo dos días hábiles por San José (22 de marzo) y la Semana Santa (25 y 26 de marzo); las semanas 17, 20, 21 y 25 pierden un día por la Ascensión (10 de mayo), el Corpus Christi (31 de mayo), el Sagrado Corazón (7 de junio) y San Pedro y San Pablo (5 de julio). La carga de cada integrante respeta esas horas. Por el festivo del 31 de mayo, las pruebas SAT usan también la semana 21. El arranque con producto empieza en la semana 21 a medida que concluyen las pruebas SAT de los equipos de preparación y envasado, y termina en la 22; el acta de la SAT y de la puesta en marcha (11 de junio) se firma con los primeros lotes del arranque.
+**Festivos.** Los festivos de 2027 que caen en el proyecto reducen las horas hábiles de cinco semanas, y la carga de cada integrante respeta esas horas:
+
+- La semana 10 tiene solo dos días hábiles, por San José (22 de marzo) y la Semana Santa (25 y 26 de marzo).
+- Las semanas 17, 20, 21 y 25 pierden un día por la Ascensión (10 de mayo), el Corpus Christi (31 de mayo), el Sagrado Corazón (7 de junio) y San Pedro y San Pablo (5 de julio).
+
+**Pruebas SAT y arranque.** Por el festivo del 31 de mayo, las pruebas SAT usan también la semana 21. El arranque con producto empieza en la semana 21, a medida que concluyen las pruebas SAT de los equipos de preparación y envasado, y termina en la 22. El acta de la SAT y de la puesta en marcha (11 de junio) se firma con los primeros lotes del arranque.
 
 ## 4. Hitos
 
 | Hito | Semana | Fecha | Pago asociado |
-| --- | --- | --- | --- |
+| :--- | :---: | :--- | :--- |
 | Firma del contrato e inicio, con las cartas de intención de los distribuidores | 1 | 18 de enero de 2027 | 30 % |
 | Ingeniería básica y hojas de datos de largo plazo aprobadas | 3 | 5 de febrero de 2027 | — |
 | Pedido de los equipos de largo plazo | 4 | 8 de febrero de 2027 | — |
@@ -132,13 +142,17 @@ Validación de la ingeniería básica (semanas 1 a 3) → pedido de equipos de l
 
 Una segunda cadena llega también a la semana 26 sin holgura: arranque con producto (semanas 21 y 22) → OEE, paradas y horas de equipo con los datos del arranque (semanas 21 a 25) → tablero gerencial y reportes (semanas 23 a 26). Es la versión 2 de la plataforma, de la que depende el pago del 10 % de la entrega, así que se sigue con la misma prioridad que la ruta de los equipos.
 
-El plazo lo fijan la fabricación y la importación de los equipos (15 semanas desde el pedido: 10 de fabricación, 1 de FAT y 4 de transporte y nacionalización). La versión 1 del software tiene una holgura de una semana frente a las pruebas de lazo (semana 20): sus paquetes terminan entre las semanas 16 y 18 y se integran a medida que llegan a la puesta en marcha virtual de las semanas 16 a 19. Si la versión 1 se atrasa, se pasan a la versión 2 funciones que no se necesitan para producir; como la versión 2 no tiene holgura, ese traslado se compensa con horas del equipo en las semanas 23 a 26 y no con un plazo mayor. La verificación microbiológica de los primeros lotes, por muestreo en un laboratorio externo, se completa durante la estabilización.
+**Qué fija el plazo.** La fabricación y la importación de los equipos: 15 semanas desde el pedido (10 de fabricación, 1 de FAT y 4 de transporte y nacionalización).
+
+**La holgura del software.** La versión 1 tiene una semana de holgura frente a las pruebas de lazo (semana 20): sus paquetes terminan entre las semanas 16 y 18 y se integran a medida que llegan a la puesta en marcha virtual de las semanas 16 a 19. Si la versión 1 se atrasa, se pasan a la versión 2 funciones que no se necesitan para producir. Como la versión 2 no tiene holgura, ese traslado se compensa con horas del equipo en las semanas 23 a 26, no con un plazo mayor.
+
+**Microbiología.** La verificación microbiológica de los primeros lotes, por muestreo en un laboratorio externo, se completa durante la estabilización.
 
 ## 6. Carga de trabajo
 
 <!-- tabla:edt_resumen -->
-| Código | Entregable | Paquetes | Horas | Semanas | Millones de COP |
-| --- | --- | --- | --- | --- | --- |
+| Código | Entregable | Paquetes | Horas | Semanas | Valor (millones de COP) |
+| :--- | :--- | ---: | ---: | :---: | ---: |
 | 1.1 | Gestión del proyecto | 4 | 310 | 1–26 | 22,35 |
 | 1.2 | Ingeniería conceptual y básica | 5 | 260 | 1–3 | 18,70 |
 | 1.3 | Ingeniería de detalle | 5 | 400 | 2–10 | 27,14 |
@@ -154,7 +168,7 @@ El plazo lo fijan la fabricación y la importación de los equipos (15 semanas d
 
 <!-- tabla:edt_personas -->
 | Integrante | Rol | Horas | Ocupación | Semana más cargada |
-| --- | --- | --- | --- | --- |
+| :--- | :--- | ---: | ---: | ---: |
 | David Santiago Cortés Ávila | Gerente de proyecto | 775 | 75 % | 41 h |
 | Ana María Orozco Reyes | Líder de simulación y mejora | 810 | 78 % | 42 h |
 | Jesús Alberto Rivera Molina | Líder de arquitectura digital | 805 | 78 % | 42 h |

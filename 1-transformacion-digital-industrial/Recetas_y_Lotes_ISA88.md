@@ -191,7 +191,16 @@ El tiempo estándar baja solo 6 %, de 601 a 563 min, porque la incubación (240 
 | Codificado | Sin codificado automático | Lote y fecha de vencimiento impresos en cada unidad, con los datos que envía el MES |
 | Registro | Papel | Registro electrónico de lote en el MES |
 
-Los valores de la propuesta siguen la referencia de proceso industrial del yogur: tratamiento térmico de 85–90 °C durante 5 a 10 minutos, que desnaturaliza la mayor parte de la β-lactoglobulina y da un gel más firme y con menos separación de suero; inoculación a 42–45 °C; pH final de 4,4 a 4,6, punto en el que la caseína coagula; y enfriamiento rápido para detener la fermentación. El lote 2 se enfría más despacio que el lote 1 y sigue acidificando mientras baja de 43 a unos 30 °C; por eso su pH de corte es 4,6, el límite superior del rango, y la acidez se confirma a las 7:00 en paralelo con la transferencia a T-302, donde el producto queda retenido (sin habilitar envasado) hasta confirmar 80–90 °Th. El enfriamiento en el tanque con agitación lenta es la práctica habitual en plantas pequeñas sin intercambiador; su efecto en la textura se valida en el arranque con producto (paquete 1.9.3 de la EDT).
+Los valores de la propuesta siguen la referencia de proceso industrial del yogur:
+
+- tratamiento térmico de 85–90 °C durante 5 a 10 minutos, que desnaturaliza la mayor parte de la β-lactoglobulina y da un gel más firme y con menos separación de suero;
+- inoculación a 42–45 °C;
+- pH final de 4,4 a 4,6, punto en el que la caseína coagula;
+- enfriamiento rápido para detener la fermentación.
+
+El lote 2 se enfría más despacio que el lote 1 y sigue acidificando mientras baja de 43 a unos 30 °C; por eso su pH de corte es 4,6, el límite superior del rango, y la acidez se confirma a las 7:00 en paralelo con la transferencia a T-302, donde el producto queda retenido (sin habilitar envasado) hasta confirmar 80–90 °Th.
+
+El enfriamiento en el tanque con agitación lenta es la práctica habitual en plantas pequeñas sin intercambiador; su efecto en la textura se valida en el arranque con producto (paquete 1.9.3 de la EDT).
 
 ### 5.3 Parámetros que cambian con la referencia
 
@@ -380,7 +389,11 @@ La ocupación del lote 1 es la suma de carga (12 min), precalentamiento y dosifi
 | 18:20–22:20 | — | Incubación sin operario hasta pH 4,6, con alarmas remotas |
 | 22:20–7:00 | — | Ruptura y saborizado automáticos (22:20–22:25); agua helada en la chaqueta (TIC-301 sobre TV-304) hasta 15 °C hacia la 1:30 y mantenimiento a 12–15 °C |
 
-El segundo lote es posible porque el lote 1 se enfría en el intercambiador de placas y libera el tanque a las 15:05. El lote 2 termina la incubación a las 22:20, sin operario: el PLC rompe el coágulo, dosifica el saborizante y el colorante y lo enfría con el agua helada del enfriador CH-901, que de noche no atiende el intercambiador. A las 7:00 inicia en paralelo la muestra de laboratorio (7:00–7:05) y el paso del lote por E-301 al tanque pulmón T-302, donde el producto queda retenido (sin habilitar el envasado de las 10:30) a 12–15 °C hasta confirmar la acidez en 80–90 °Th. El tanque pulmón tiene alarma si el yogur supera 20 °C o lleva más de 6 h sin envasar.
+El segundo lote es posible porque el lote 1 se enfría en el intercambiador de placas y libera el tanque a las 15:05.
+
+El lote 2 termina la incubación a las 22:20, sin operario: el PLC rompe el coágulo, dosifica el saborizante y el colorante y lo enfría con el agua helada del enfriador CH-901, que de noche no atiende el intercambiador.
+
+A las 7:00 inicia en paralelo la muestra de laboratorio (7:00–7:05) y el paso del lote por E-301 al tanque pulmón T-302, donde el producto queda retenido (sin habilitar el envasado de las 10:30) a 12–15 °C hasta confirmar la acidez en 80–90 °Th. El tanque pulmón tiene alarma si el yogur supera 20 °C o lleva más de 6 h sin envasar.
 
 Las horas de la tabla están redondeadas a 5 min; las exactas están en `herramientas/resultados.md`. El programa se verifica con `herramientas/programa.py`: ningún equipo (T-301, T-302, CIP-901 y E-301) tiene dos usos a la vez y cada tarea cae dentro del turno de su responsable. Con la incubación máxima de 300 min, el envasado del lote 1 termina 40 min después del fin del turno y el lote 2 se inocula 20 min después de las 19:00; esas horas extra están en el presupuesto de operación.
 
@@ -472,7 +485,11 @@ El transmisor TT-303 no hace parte de los puntos críticos de control: funciona 
 
 La liberación es por registro de proceso. Calidad libera el lote en el MES cuando el registro electrónico está completo y sin desviaciones abiertas en los puntos críticos (curva de pasteurización, pH de corte, curva de enfriamiento y temperatura de envasado), la acidez de confirmación está en 80–90 °Th, las controladoras de peso no reportan desviaciones y los instrumentos críticos tienen la calibración vigente. El MES no permite liberar un lote que incumpla alguna de esas condiciones, y el ERP solo despacha lotes liberados.
 
-Los análisis microbiológicos verifican que el sistema de puntos críticos funciona; no son una condición para liberar cada lote. Un laboratorio externo analiza una muestra de uno de cada cinco lotes y de cada lote fabricado con un lote nuevo de cultivo o de fruta, unos 120 análisis al año, con el plan de muestreo de la Resolución 1407 de 2022 para leches fermentadas. Si un resultado no cumple, calidad retiene los lotes relacionados que sigan en la planta y, con la genealogía, ubica los despachados. El costo del laboratorio externo está en la propuesta económica. Los límites microbiológicos de referencia están en el documento de estado del arte.
+Los análisis microbiológicos verifican que el sistema de puntos críticos funciona; no son una condición para liberar cada lote.
+
+Un laboratorio externo analiza una muestra de uno de cada cinco lotes y de cada lote fabricado con un lote nuevo de cultivo o de fruta, unos 120 análisis al año, con el plan de muestreo de la Resolución 1407 de 2022 para leches fermentadas.
+
+Si un resultado no cumple, calidad retiene los lotes relacionados que sigan en la planta y, con la genealogía, ubica los despachados. El costo del laboratorio externo está en la propuesta económica. Los límites microbiológicos de referencia están en el documento de estado del arte.
 
 Como la liberación no espera los resultados microbiológicos, el cuarto frío guarda cerca de dos días de producción (unas 52 canastas y 310 cajas, menos de 5 m³ de producto). La ingeniería básica verifica esa capacidad (paquete 1.2.1 de la EDT del proyecto).
 

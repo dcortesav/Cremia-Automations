@@ -23,7 +23,12 @@ Hoy la planta no tiene ningún nivel conectado: las mediciones se toman con inst
 
 ISA-95 ubica el control automático en el nivel 2, junto con la supervisión, y deja el nivel 1 para la medición y la actuación. El modelo Purdue dibuja el PLC en el nivel 1 con el nombre de control básico; las dos representaciones describen la misma arquitectura. Este documento y el de equipos siguen la definición de ISA-95.
 
-**Qué queda en la planta y qué en la nube.** Todo lo que se necesita para producir un lote queda en la planta: el PLC ejecuta las fases y los enclavamientos, y el nodo de borde (un PC industrial con Node-RED) muestra las HMI, guarda el historiador, atiende las alarmas y tiene en caché las recetas de control de las órdenes de las 48 h siguientes. La gestión (MES y ERP) corre en Huawei Cloud, de modo que sigue disponible aunque la planta pierda energía o se dañe un equipo: ventas, inventario, despacho y consulta de trazabilidad no se detienen, y la nube avisa al jefe de producción si deja de recibir la señal de vida de la planta, lo que protege el lote 2 que incuba de noche sin operario.
+**Qué queda en la planta y qué en la nube.** Todo lo que se necesita para producir un lote queda en la planta:
+
+- el PLC ejecuta las fases y los enclavamientos;
+- el nodo de borde (un PC industrial con Node-RED) muestra las HMI, guarda el historiador, atiende las alarmas y tiene en caché las recetas de control de las órdenes de las 48 h siguientes.
+
+La gestión (MES y ERP) corre en Huawei Cloud, de modo que sigue disponible aunque la planta pierda energía o se dañe un equipo: ventas, inventario, despacho y consulta de trazabilidad no se detienen. Además, la nube avisa al jefe de producción si deja de recibir la señal de vida de la planta, lo que protege el lote 2 que incuba de noche sin operario.
 
 El MES y el ERP son una sola aplicación con una sola base de datos. Su modelo de datos sigue los objetos de ISA-95 parte 2 (material, equipo, personal, segmento de proceso, programa y respuesta de producción), lo que facilita que otro integrador lo entienda y que la planta pueda conectar otro sistema en el futuro.
 
@@ -41,7 +46,9 @@ Como integradora, Cremia selecciona y justifica cada plataforma. El criterio com
 | Integración | MQTT sobre TLS entre el nodo de borde y la nube; OPC UA entre el nodo de borde y el PLC | Mensajes de lote, consumos, alarmas, recetas y señal de vida, con almacenamiento y reenvío | La planta solo abre conexiones salientes; MQTT tolera conexiones intermitentes |
 | Gemelo digital | Siemens Tecnomatix Plant Simulation, Siemens NX Mechatronics Concept Designer y FactoryTalk Logix Echo (emulador del CompactLogix), conectados por OPC UA | Capacidad de la línea, validación mecatrónica y secuencial del gemelo digital, y puesta en marcha virtual del programa del PLC, del SCADA y de la plataforma | El mismo programa que va a la planta se prueba contra el modelo antes de la parada |
 
-Las licencias de Studio 5000, Logix Echo, Tecnomatix Plant Simulation y Siemens NX Mechatronics Concept Designer con las que Cremia desarrolla y prueba son herramientas de ingeniería de la empresa, incluidas en su costo de administración (no se cobran al cliente). La planta no necesita licencias para operar: el PLC ejecuta el programa y el SCADA corre en Node-RED. Como el programa del PLC es del cliente, la inversión incluye además una licencia perpetua de Studio 5000 Logix Designer, edición Professional, a nombre de La Hacienda (rubro 20, COP 28,7 millones, con un mantenimiento anual de COP 8,2 millones), para que su técnico pueda abrir el programa, diagnosticar en línea y respaldarlo sin depender de Cremia; el detalle está en la sección 6.1 de la propuesta económica.
+Las licencias de Studio 5000, Logix Echo, Tecnomatix Plant Simulation y Siemens NX Mechatronics Concept Designer con las que Cremia desarrolla y prueba son herramientas de ingeniería de la empresa, incluidas en su costo de administración (no se cobran al cliente). La planta no necesita licencias para operar: el PLC ejecuta el programa y el SCADA corre en Node-RED.
+
+Como el programa del PLC es del cliente, la inversión incluye además una licencia perpetua de Studio 5000 Logix Designer, edición Professional, a nombre de La Hacienda (rubro 20, COP 28,7 millones, con un mantenimiento anual de COP 8,2 millones), para que su técnico pueda abrir el programa, diagnosticar en línea y respaldarlo sin depender de Cremia; el detalle está en la sección 6.1 de la propuesta económica.
 
 ### 2.2 La arquitectura en cifras
 

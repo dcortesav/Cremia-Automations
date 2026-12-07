@@ -43,7 +43,15 @@ La transformación incluye a las personas: no hay despidos, el segundo lote crea
 
 ## Plan del proyecto
 
-26 semanas, del 18 de enero al 16 de julio de 2027, con una sola parada de planta de 5 días. La ingeniería conceptual de la oferta se valida en sitio, los equipos de largo plazo se piden en la semana 4 y llegan, ya nacionalizados, en la semana 18; mientras tanto, Cremia desarrolla el software y lo prueba en el gemelo digital. La ingeniería se cobra por horas reales (4.780 h, COP 333,7 millones) en dos contratos, a una tarifa que refleja el valor que aporta cada integrante y que cubre la nómina completa del proyecto. La celda robotizada de encanastado queda diseñada para una etapa posterior. La inversión incluye una licencia perpetua de Studio 5000 a nombre de la planta, para que La Hacienda pueda abrir, diagnosticar y respaldar el programa del PLC sin depender de Cremia. La oferta se firma con cartas de intención de los distribuidores por al menos el 90 % del volumen de vasos, porque la viabilidad depende de esas referencias.
+26 semanas, del 18 de enero al 16 de julio de 2027, con una sola parada de planta de 5 días.
+
+- **Cómo avanza.** La ingeniería conceptual de la oferta se valida en sitio. Los equipos de largo plazo se piden en la semana 4 y llegan, ya nacionalizados, en la semana 18; mientras tanto, Cremia desarrolla el software y lo prueba en el gemelo digital.
+- **Cómo se cobra la ingeniería.** Por horas reales (4.780 h, COP 333,7 millones) en dos contratos, a una tarifa que refleja el valor que aporta cada integrante y que cubre la nómina completa del proyecto.
+- **Qué queda para después.** La celda robotizada de encanastado queda diseñada para una etapa posterior.
+- **Qué recibe la planta.** Una licencia perpetua de Studio 5000 a su nombre, para que La Hacienda pueda abrir, diagnosticar y respaldar el programa del PLC sin depender de Cremia.
+- **Condición para firmar.** Cartas de intención de los distribuidores por al menos el 90 % del volumen de vasos, porque la viabilidad depende de esas referencias.
+
+El presupuesto completo, con fórmulas y gráficos, está en [`Presupuesto_TDI_Yogur.xlsx`](3-planeacion-y-evaluacion-del-proyecto/Presupuesto_TDI_Yogur.xlsx).
 
 ## Estructura del repositorio
 
@@ -52,8 +60,8 @@ La transformación incluye a las personas: no hay despidos, el segundo lote crea
 | [`0-estado-del-arte`](0-estado-del-arte) | Estado del arte de las tres líneas y justificación de la línea de yogur (versión inicial); investigación de las líneas de queso campesino y kumis |
 | [`1-transformacion-digital-industrial`](1-transformacion-digital-industrial) | Parámetros de proceso, recetas y lotes, modelos ISA-88, arquitectura ISA-95, flujo de información OT/IT, equipos e instrumentación, y la plataforma Cremia MES/ERP con el SCADA en Node-RED |
 | [`2-gestion-y-evaluacion-de-la-produccion`](2-gestion-y-evaluacion-de-la-produccion) | Tiempos y capacidades, VSM del estado actual y del propuesto, e indicadores; necesidades de información del MES y del ERP |
-| [`3-planeacion-y-evaluacion-del-proyecto`](3-planeacion-y-evaluacion-del-proyecto) | Empresa, EDT del proyecto, [EDT del proceso productivo](3-planeacion-y-evaluacion-del-proyecto/EDTs/Proceso/EDT_Proceso_Yogur.md), cronograma, presupuesto, análisis económico, propuesta de valor y gestión del cambio |
-| [`herramientas`](herramientas) | Fuente única de cifras (`parametros.yaml`), modelo de producción, programa diario y finanzas, generador de tablas y verificador de consistencia |
+| [`3-planeacion-y-evaluacion-del-proyecto`](3-planeacion-y-evaluacion-del-proyecto) | Empresa, EDT del proyecto, [EDT del proceso productivo](3-planeacion-y-evaluacion-del-proyecto/EDTs/Proceso/EDT_Proceso_Yogur.md), cronograma, presupuesto (también en Excel), análisis económico, propuesta de valor y gestión del cambio |
+| [`herramientas`](herramientas) | Fuente única de cifras (`parametros.yaml`), modelo de producción, programa diario y finanzas, generadores de tablas, gráficos y Excel, y verificador de consistencia |
 | [`docs`](docs) | Página web del proyecto |
 
 Cada carpeta de módulo tiene un `README.md` con el índice de sus entregables.
@@ -68,6 +76,8 @@ Todas las cifras de la propuesta salen de [`herramientas/parametros.yaml`](herra
 .venv\Scripts\python.exe -X utf8 herramientas\verificar_consistencia.py  # busca cifras desactualizadas
 .venv\Scripts\python.exe -m pytest herramientas\tests -q              # pruebas del modelo, del programa y del verificador
 ```
+
+El flujo completo, con la regeneración de los gráficos y del Excel, está en [`herramientas/README.md`](herramientas/README.md).
 
 ## Equipo
 

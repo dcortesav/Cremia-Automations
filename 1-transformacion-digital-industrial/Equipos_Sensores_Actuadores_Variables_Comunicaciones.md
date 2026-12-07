@@ -326,7 +326,9 @@ Un control avanzado solo se justificaría si la línea cambiara a pasteurizació
 | 3: gestión de operaciones | MES de la plataforma Cremia MES/ERP en Huawei Cloud, con caché de recetas y cola de mensajes en el nodo de borde | MQTT sobre TLS, conexión saliente desde la planta; base de datos PostgreSQL | Órdenes de producción, recetas de control, registro de lote, paradas e indicadores |
 | 4: gestión empresarial | ERP ligero de la misma plataforma, en la misma base de datos | HTTPS para los usuarios; exportación de pedidos al facturador electrónico de la planta | Plan de producción, inventarios, compras, consumos, costos y producción terminada |
 
-ISA-95 ubica el control automático en el nivel 2, junto con la supervisión; el modelo Purdue lo llama control básico y lo dibuja en el nivel 1. Este documento y el de arquitectura siguen la definición de ISA-95: el PLC está en el nivel 2 y el nivel 1 corresponde a la medición y la actuación sobre el proceso. La red de control se separa de internet con una zona desmilitarizada y un cortafuegos industrial que solo permite conexiones salientes. El detalle de la arquitectura y del flujo de información entre OT e IT está en el documento de arquitectura ISA-95, y el del software, en el documento de la plataforma Cremia MES/ERP y el SCADA en Node-RED.
+ISA-95 ubica el control automático en el nivel 2, junto con la supervisión; el modelo Purdue lo llama control básico y lo dibuja en el nivel 1. Este documento y el de arquitectura siguen la definición de ISA-95: el PLC está en el nivel 2 y el nivel 1 corresponde a la medición y la actuación sobre el proceso.
+
+La red de control se separa de internet con una zona desmilitarizada y un cortafuegos industrial que solo permite conexiones salientes. El detalle de la arquitectura y del flujo de información entre OT e IT está en el documento de arquitectura ISA-95, y el del software, en el documento de la plataforma Cremia MES/ERP y el SCADA en Node-RED.
 
 ### 9.2 Lista de entradas y salidas de la ingeniería básica
 
@@ -341,7 +343,11 @@ ISA-95 ubica el control automático en el nivel 2, junto con la supervisión; el
 | Nodos EtherNet/IP | 20 | 11 variadores, CK-401, CK-402, CD-401, CD-402, LL-402, EMP-401, R-501, BL-205 y CIP-901 |
 | **Total** | **68 señales cableadas o IO-Link y 20 nodos de red** | 83 señales con la reserva del 20 % redondeada por tipo |
 
-Se deja una reserva del 20 % en cada tipo de señal para ampliaciones. ZS-501, la puerta de la celda, el paro de emergencia de la celda y el nodo de R-501 son señales reservadas para la etapa posterior: el proyecto cablea 65 señales y conecta 19 nodos. Con estas cantidades un CompactLogix 5380 con dos estaciones de E/S remotas (preparación y envasado) cubre la línea. La red de control es un anillo DLR de EtherNet/IP con un conmutador administrable de celda (Stratix 5700), de modo que el corte de un cable no detiene el proceso; desde ese conmutador la red de supervisión es en estrella. Un ControlLogix solo se justificaría si el cliente exigiera redundancia de controlador.
+Se deja una reserva del 20 % en cada tipo de señal para ampliaciones.
+
+ZS-501, la puerta de la celda, el paro de emergencia de la celda y el nodo de R-501 son señales reservadas para la etapa posterior: el proyecto cablea 65 señales y conecta 19 nodos. Con estas cantidades un CompactLogix 5380 con dos estaciones de E/S remotas (preparación y envasado) cubre la línea.
+
+La red de control es un anillo DLR de EtherNet/IP con un conmutador administrable de celda (Stratix 5700), de modo que el corte de un cable no detiene el proceso; desde ese conmutador la red de supervisión es en estrella. Un ControlLogix solo se justificaría si el cliente exigiera redundancia de controlador.
 
 ## 10. Calibración y mantenimiento de la instrumentación
 
@@ -367,7 +373,13 @@ Las verificaciones quedan registradas en la plataforma Cremia MES/ERP, y el lote
 | Sensores | 0 | 25 | 25 | 24 |
 | Actuadores | 1 | 21 | 22 | 20 |
 
-La línea actual no tiene instrumentación conectada: las mediciones se hacen con instrumentos manuales (termómetro, acidómetro y gramera). El único actuador que se conserva es el agitador del tanque de proceso, que recibe un variador; la bomba de leche se reemplaza por una de mayor caudal. En la columna de nuevos se cuentan los reemplazos. Las cifras corresponden al diseño completo: la celda R-501, con su sensor ZS-501 y su robot, queda para una etapa posterior, y la lista de E/S ya reserva sus señales. Los equipos e instrumentos que se instalan en pares iguales, uno por máquina de envasado o por bomba de aditivo (por ejemplo, WT-401 y WT-402), se cuentan como una sola entrada del inventario.
+La línea actual no tiene instrumentación conectada: las mediciones se hacen con instrumentos manuales (termómetro, acidómetro y gramera). El único actuador que se conserva es el agitador del tanque de proceso, que recibe un variador; la bomba de leche se reemplaza por una de mayor caudal.
+
+Cómo leer la tabla:
+
+- En la columna de nuevos se cuentan los reemplazos.
+- Las cifras corresponden al diseño completo: la celda R-501, con su sensor ZS-501 y su robot, queda para una etapa posterior, y la lista de E/S ya reserva sus señales.
+- Los equipos e instrumentos que se instalan en pares iguales, uno por máquina de envasado o por bomba de aditivo (por ejemplo, WT-401 y WT-402), se cuentan como una sola entrada del inventario.
 
 ## Referencias
 

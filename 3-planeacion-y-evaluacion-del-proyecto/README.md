@@ -3,9 +3,10 @@
 Entregables del proyecto para la línea de yogur. Los documentos de este repositorio son la versión vigente (noviembre de 2026).
 
 | Entregable | Documento |
-| --- | --- |
+| :--- | :--- |
 | Propuesta empresarial: roles, contribuciones, salarios, margen y modelo de negocio | [`empresa/Propuesta_Empresarial.md`](empresa/Propuesta_Empresarial.md) |
 | Propuesta económica y comercial: presupuesto, flujo de caja, indicadores y oferta | [`Propuesta_Economica_y_Comercial.md`](Propuesta_Economica_y_Comercial.md) |
+| Presupuesto en Excel: supuestos, inversión, ingeniería, producción, operación, flujo de caja, sensibilidad y financiación, con fórmulas y gráficos | [`Presupuesto_TDI_Yogur.xlsx`](Presupuesto_TDI_Yogur.xlsx) |
 | Propuesta de valor y gestión del cambio | [`Propuesta_de_valor_y_gestion_del_cambio.md`](Propuesta_de_valor_y_gestion_del_cambio.md) |
 | EDT del proyecto | [`EDTs/Proyecto/4_EDT_Proyecto_TDI_Yogur.md`](EDTs/Proyecto/4_EDT_Proyecto_TDI_Yogur.md) |
 | Cronograma del proyecto (26 semanas) | [`Cronograma_Proyecto_TDI_Yogur.md`](Cronograma_Proyecto_TDI_Yogur.md) |
@@ -17,7 +18,7 @@ Entregables del proyecto para la línea de yogur. Los documentos de este reposit
 ## Resumen del plan y de la evaluación
 
 | Concepto | Valor |
-| --- | --- |
+| :--- | :--- |
 | Duración | 26 semanas (18 de enero a 16 de julio de 2027), una parada de planta de 5 días en la semana 19 |
 | Horas de ingeniería | 4.780 h, 77 % de la capacidad del equipo descontados los festivos; nadie pasa de 42 h en ninguna semana |
 | Servicios de ingeniería | COP 333,7 millones, 1,41 veces la nómina de las 26 semanas, en dos contratos: diseño, procura y gestión de compras (62,1) e implementación, software, puesta en marcha y adopción (271,6) |
@@ -31,10 +32,10 @@ Entregables del proyecto para la línea de yogur. Los documentos de este reposit
 
 ## Decisiones de la versión de noviembre de 2026
 
-Las actas registran las decisiones hasta el 11 de octubre de 2026. Después de la sustentación, el equipo tomó estas decisiones, que esta versión aplica en todos los documentos:
+Las actas registran las decisiones hasta el 11 de octubre de 2026. Después de la sustentación, el equipo tomó las siguientes, que esta versión ya aplica en todos los documentos:
 
 | N.º | Decisión |
-| --- | --- |
+| :---: | :--- |
 | D7 | Cremia desarrolla su propio software de gestión: la plataforma Cremia MES/ERP, de complejidad media, a la escala de una pyme, en lugar de licenciar un MES y un ERP. |
 | D8 | La plataforma se despliega en Huawei Cloud, para que la gestión siga disponible aunque falle la planta. |
 | D9 | El SCADA se desarrolla en Node-RED, sin licencias de terceros. |

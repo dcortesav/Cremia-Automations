@@ -7,7 +7,14 @@
 
 ## 1. Alcance
 
-Este documento define el software que Cremia Automations desarrolla para la línea de yogur: el SCADA en Node-RED que corre en la planta y la plataforma Cremia MES/ERP que corre en Huawei Cloud. Explica por qué se desarrolla en lugar de licenciar plataformas comerciales, qué funciones cubre, cómo se despliega, cómo sigue operando la planta si se cae internet, cuántas horas cuesta desarrollarlo y cuánto cuesta mantenerlo. Las necesidades de información que atiende están en el documento de necesidades de información del módulo 2; la arquitectura por niveles, en el documento de arquitectura ISA-95.
+Este documento define el software que Cremia Automations desarrolla para la línea de yogur: el SCADA en Node-RED que corre en la planta y la plataforma Cremia MES/ERP que corre en Huawei Cloud. Explica:
+
+- por qué se desarrolla en lugar de licenciar plataformas comerciales;
+- qué funciones cubre y cómo se despliega;
+- cómo sigue operando la planta si se cae internet;
+- cuántas horas cuesta desarrollarlo y cuánto cuesta mantenerlo.
+
+Las necesidades de información que atiende están en el documento de necesidades de información del módulo 2; la arquitectura por niveles, en el documento de arquitectura ISA-95.
 
 La plataforma atiende las necesidades básicas de una planta pequeña: recetas, órdenes, registro de lote, trazabilidad, calidad, OEE, inventario, compras, pedidos, despacho y costo por lote. No incluye contabilidad ni facturación electrónica: la planta ya factura de forma electrónica, como exige la DIAN, y la plataforma le exporta los pedidos despachados a su facturador.
 

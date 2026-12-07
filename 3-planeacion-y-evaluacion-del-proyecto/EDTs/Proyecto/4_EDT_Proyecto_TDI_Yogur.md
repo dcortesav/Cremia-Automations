@@ -7,9 +7,19 @@
 
 ## 1. Alcance
 
-La EDT cubre la ingeniería, el suministro, la integración, el desarrollo del software, la puesta en marcha y la adopción de la solución de automatización de la línea de yogur: dosificación automática, estandarización con leche en polvo, homogeneización, control térmico, medición de pH en línea, enfriamiento en intercambiador de placas y, de noche, con agua helada en la chaqueta, tanque refrigerado de leche para el segundo lote, llenadora de vasos, control de peso, codificado de lote y fecha, bandas, PLC, SCADA en Node-RED y la plataforma Cremia MES/ERP en Huawei Cloud. Incluye también la gestión del cambio de las personas que operan, mantienen y dirigen la planta, y seis semanas de estabilización con producción.
+La EDT cubre la ingeniería, el suministro, la integración, el desarrollo del software, la puesta en marcha y la adopción de la solución de automatización de la línea de yogur. La solución incluye:
 
-La celda robotizada de encanastado queda fuera de este proyecto: se diseña el espacio y la interfaz, y su compra se programa para una etapa posterior. Las horas son del equipo de Cremia Automations; el montaje lo ejecutan contratistas bajo su supervisión. Duración: **26 semanas**, del 18 de enero al 16 de julio de 2027, según el cronograma del proyecto. Las cifras de horas, tarifas y valores salen de `herramientas/parametros.yaml` y `herramientas/resultados.md`.
+- **Preparación:** dosificación automática, estandarización con leche en polvo, homogeneización, control térmico y medición de pH en línea.
+- **Enfriamiento y segundo lote:** enfriamiento en intercambiador de placas y, de noche, con agua helada en la chaqueta, y tanque refrigerado de leche para el segundo lote.
+- **Envasado:** llenadora de vasos, control de peso, codificado de lote y fecha, y bandas.
+- **Control y gestión:** PLC, SCADA en Node-RED y la plataforma Cremia MES/ERP en Huawei Cloud.
+- **Personas:** la gestión del cambio de quienes operan, mantienen y dirigen la planta, y seis semanas de estabilización con producción.
+
+La celda robotizada de encanastado queda fuera de este proyecto: se diseñan el espacio y la interfaz, y su compra se programa para una etapa posterior.
+
+- **Duración:** **26 semanas**, del 18 de enero al 16 de julio de 2027, según el cronograma del proyecto.
+- **Quién trabaja:** las horas son del equipo de Cremia Automations; el montaje lo ejecutan contratistas bajo su supervisión.
+- **De dónde salen las cifras:** las horas, tarifas y valores vienen de `herramientas/parametros.yaml` y `herramientas/resultados.md`.
 
 ## 2. Marco metodológico
 
@@ -21,7 +31,7 @@ La EDT sigue la Guía del PMBOK (7.ª edición) y el Practice Standard for Work 
 4. **Cuentas de control y valor ganado.** Las diez cuentas del nivel 2 integran alcance, plazo y costo, de modo que el avance se mide con la técnica de valor ganado en el paquete 1.1.2.
 
 | Criterio | EDT del proceso productivo | EDT del proyecto (este documento) |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | Qué descompone | La transformación de la leche en yogur envasado | El trabajo de ingeniería, suministro, software, puesta en marcha y adopción que ejecuta Cremia |
 | Naturaleza | Repetitiva: ocurre cada lote durante la vida de la planta | Temporal: del 18 de enero al 16 de julio de 2027 (26 semanas) |
 | Normas que la rigen | ANSI/ISA-88, Decreto 616 de 2006, Resolución 2310 de 1986, NTC 805 | Guía del PMBOK, ANSI/ISA-95, ANSI/ISA-5.1, ANSI/ISA-101, ANSI/ISA-18.2, IEC 61131-3, IEC 62443 y RETIE |
@@ -40,8 +50,8 @@ La EDT sigue la Guía del PMBOK (7.ª edición) y el Practice Standard for Work 
 ## 4. Resumen
 
 <!-- tabla:edt_resumen -->
-| Código | Entregable | Paquetes | Horas | Semanas | Millones de COP |
-| --- | --- | --- | --- | --- | --- |
+| Código | Entregable | Paquetes | Horas | Semanas | Valor (millones de COP) |
+| :--- | :--- | ---: | ---: | :---: | ---: |
 | 1.1 | Gestión del proyecto | 4 | 310 | 1–26 | 22,35 |
 | 1.2 | Ingeniería conceptual y básica | 5 | 260 | 1–3 | 18,70 |
 | 1.3 | Ingeniería de detalle | 5 | 400 | 2–10 | 27,14 |
@@ -59,7 +69,7 @@ La capacidad del equipo es de 6 personas × 26 semanas × 42 h, menos los 7 día
 
 <!-- tabla:edt_personas -->
 | Integrante | Rol | Horas | Ocupación | Semana más cargada |
-| --- | --- | --- | --- | --- |
+| :--- | :--- | ---: | ---: | ---: |
 | David Santiago Cortés Ávila | Gerente de proyecto | 775 | 75 % | 41 h |
 | Ana María Orozco Reyes | Líder de simulación y mejora | 810 | 78 % | 42 h |
 | Jesús Alberto Rivera Molina | Líder de arquitectura digital | 805 | 78 % | 42 h |
@@ -155,11 +165,24 @@ La carga semanal se calcula repartiendo las horas de cada paquete entre sus sema
 
 ## 6. Diccionario de la EDT
 
-La columna «Depende de» indica de qué paquete toma insumos cada uno. El plan usa ejecución rápida: salvo que se diga otra cosa, la dependencia es de comienzo a comienzo, con un desfase, y no exige que el predecesor termine. Así, la puesta en marcha virtual integra los paquetes de software a medida que terminan (semanas 16 a 18); la capacitación empieza con versiones preliminares de los procedimientos, que se cierran después de la SAT; y los procedimientos se escriben desde la semana 19 y se ajustan con los resultados de la SAT y del arranque. Las dependencias de fin a comienzo, que sí exigen que el predecesor termine, son el pedido de equipos (después de aprobar las hojas de datos en la semana 3), la FAT (después de la fabricación), la instalación de los equipos importados (después de su llegada en la semana 18) y el arranque con producto, que empieza en la semana 21 a medida que concluyen las pruebas SAT de los equipos de preparación y envasado; el acta de aprobación de la SAT y de la puesta en marcha (11 de junio, hito del pago) se firma con los primeros lotes del arranque.
+La columna «Depende de» indica de qué paquete toma insumos cada uno.
+
+**Dependencias de comienzo a comienzo (la regla general).** El plan usa ejecución rápida: salvo que se diga otra cosa, un paquete puede empezar con un desfase después de su predecesor, sin esperar a que termine. Por ejemplo:
+
+- la puesta en marcha virtual integra los paquetes de software a medida que terminan (semanas 16 a 18);
+- la capacitación empieza con versiones preliminares de los procedimientos, que se cierran después de la SAT;
+- los procedimientos se escriben desde la semana 19 y se ajustan con los resultados de la SAT y del arranque.
+
+**Dependencias de fin a comienzo (exigen que el predecesor termine).** Son cuatro:
+
+- el pedido de equipos, después de aprobar las hojas de datos en la semana 3;
+- la FAT, después de la fabricación;
+- la instalación de los equipos importados, después de su llegada en la semana 18;
+- el arranque con producto, que empieza en la semana 21 a medida que concluyen las pruebas SAT de los equipos de preparación y envasado. El acta de aprobación de la SAT y de la puesta en marcha (11 de junio, hito del pago) se firma con los primeros lotes del arranque.
 
 <!-- tabla:edt_diccionario -->
 | Código | Paquete de trabajo | Entregable verificable | Responsable (horas) | Horas | Semanas | Depende de |
-| --- | --- | --- | --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- | ---: | :---: | :--- |
 | 1.1.1 | Plan del proyecto y línea base | Plan aprobado por el cliente | David Cortés | 30 | 1 | — |
 | 1.1.2 | Seguimiento y control de alcance, plazo y costo | Informes semanales de avance, plazo, costo y valor ganado | David Cortés (110), Cristian Hoyos (90) | 200 | 2–25 | 1.1.1 |
 | 1.1.3 | Compras, contratos e importación | Contratos, órdenes firmadas y trámites de importación | Cristian Hoyos | 60 | 1–18 | 1.4.1 |
@@ -207,28 +230,35 @@ La columna «Depende de» indica de qué paquete toma insumos cada uno. El plan 
 | 1.10.1 | Gestión del cambio y comunicación | Plan de gestión del cambio, comunicaciones y medición de adopción | Cristian Hoyos | 130 | 1–26 | 1.1.1 |
 | 1.10.2 | Capacitación por rol | Personal capacitado y evaluado por rol, en el gemelo digital y en la plataforma | David Cárdenas (75), Ana Orozco (35), José Andrés Zapata (10), Cristian Hoyos (10) | 130 | 17–20 | 1.7.3 |
 | 1.10.3 | Procedimientos, documentación y manuales | Procedimientos operativos, planos finales, manuales, depósito del código fuente y programa del PLC entregado con la licencia de Studio 5000 de la planta activada | David Cárdenas (95), Jesús Rivera (5) | 100 | 19–25 | 1.7.3, 1.9.2 |
-| 1.10.4 | Estabilización y entrega | Acompañamiento con producción en las semanas 22–26, dentro de la estabilización de seis semanas (21–26; el paquete cubre 22–26 y la semana 21 es de arranque/validación), acta de entrega y metas de adopción medidas | David Cortés (75), José Andrés Zapata (45), David Cárdenas (25), Ana Orozco (5) | 150 | 22–26 | 1.9.4, 1.10.2, 1.10.3 |
+| 1.10.4 | Estabilización y entrega | Acompañamiento con producción en las semanas 22–26 (la estabilización dura seis semanas, de la 21 a la 26, y la semana 21 se dedica al arranque y la validación), acta de entrega y metas de adopción medidas; el paquete cubre las semanas 22–26 | David Cortés (75), José Andrés Zapata (45), David Cárdenas (25), Ana Orozco (5) | 150 | 22–26 | 1.9.4, 1.10.2, 1.10.3 |
 <!-- /tabla:edt_diccionario -->
 
 ## 7. Contratos y valor de la ingeniería
 
-La ingeniería se factura en dos contratos, con las horas de la EDT a una tarifa propia de cada integrante. La tarifa parte del costo por hora de cada uno y lo multiplica por un factor según el tipo de valor que aporta: 2,13 para las especialidades escasas y críticas (arquitectura OT/IT, nube y ciberseguridad; SCADA y plataforma MES/ERP), 2,01 para el núcleo técnico del proceso y de la validación, 1,80 para la dirección del proyecto, que ya parte de un costo mayor, y 1,59 para la gestión y el soporte. En conjunto, el valor facturado es 1,41 veces la nómina completa de las 26 semanas, por encima del mínimo de 1,39.
+La ingeniería se factura en dos contratos, con las horas de la EDT a una tarifa propia de cada integrante. La tarifa parte del costo por hora de cada uno y lo multiplica por un factor según el tipo de valor que aporta:
+
+- **2,13** para las especialidades escasas y críticas: arquitectura OT/IT, nube y ciberseguridad; SCADA y plataforma MES/ERP.
+- **2,01** para el núcleo técnico del proceso y de la validación.
+- **1,80** para la dirección del proyecto, que ya parte de un costo mayor.
+- **1,59** para la gestión y el soporte.
+
+En conjunto, el valor facturado es 1,41 veces la nómina completa de las 26 semanas, por encima del mínimo de 1,39.
 
 <!-- tabla:tarifas -->
-| Integrante | Tipo de valor | Horas | Tarifa (COP/h) | Factor sobre su costo | Millones de COP |
-| --- | --- | --- | --- | --- | --- |
+| Integrante | Tipo de valor | Horas | Tarifa (COP/h) | Factor sobre su costo | Valor (millones de COP) |
+| :--- | :--- | ---: | ---: | ---: | ---: |
 | David Santiago Cortés Ávila | Dirección y control | 775 | 90.000 | 1,80 | 69,75 |
 | Ana María Orozco Reyes | Núcleo técnico de validación | 810 | 67.000 | 2,01 | 54,27 |
 | Jesús Alberto Rivera Molina | Especialidad escasa y crítica | 805 | 71.000 | 2,13 | 57,16 |
 | David Felipe Cárdenas Cubides | Especialidad escasa y crítica | 815 | 71.000 | 2,13 | 57,87 |
 | José Andrés Zapata Piñeros | Núcleo técnico del proceso | 800 | 67.000 | 2,01 | 53,60 |
 | Cristian Stiven Hoyos Peralta | Gestión y soporte | 775 | 53.000 | 1,59 | 41,08 |
-| **Total** | | **4.780** | **69.815 en promedio** | | **333,71** |
+| **Total** | | **4.780** | **69.815** en promedio | | **333,71** |
 <!-- /tabla:tarifas -->
 
 <!-- tabla:contratos -->
-| Contrato | Paquetes de la EDT | Semanas | Horas | Millones de COP |
-| --- | --- | --- | --- | --- |
+| Contrato | Paquetes de la EDT | Semanas | Horas | Valor (millones de COP) |
+| :--- | :--- | :---: | ---: | ---: |
 | 1. Diseño, procura y gestión de compras | 1.1.1, 1.1.3 y cuentas 1.2 a 1.4 | 1–18 | 930 | 62,1 |
 | 2. Implementación, software, puesta en marcha y adopción | 1.1.2, 1.1.4 y cuentas 1.5 a 1.10 | 2–26 | 3.850 | 271,6 |
 | **Total** | | **1–26** | **4.780** | **333,7** |
@@ -243,8 +273,8 @@ El software tiene su propia cadena: núcleo de la plataforma (semanas 2 a 7) →
 La versión 2 forma una segunda cadena sin holgura que también termina en la semana 26: arranque con producto (semanas 21 y 22) → OEE, paradas y horas de equipo (semanas 21 a 25) → tablero gerencial y reportes (semanas 23 a 26). El pago del 10 % de la entrega depende de ella, así que un traslado de funciones desde la versión 1 se compensa con horas del equipo en las semanas 23 a 26, no con plazo.
 
 <!-- tabla:pagos -->
-| Hito | Semana | Porcentaje | Millones de COP |
-| --- | --- | --- | --- |
+| Hito | Semana | Porcentaje | Valor (millones de COP) |
+| :--- | :---: | ---: | ---: |
 | Firma del contrato (anticipo) | 1 | 30 % | 448,6 |
 | Pruebas FAT aprobadas | 14 | 30 % | 448,6 |
 | Pruebas SAT y puesta en marcha | 21 | 30 % | 448,6 |

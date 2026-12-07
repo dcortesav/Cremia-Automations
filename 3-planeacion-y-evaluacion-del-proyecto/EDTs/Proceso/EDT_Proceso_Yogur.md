@@ -12,7 +12,7 @@ Esta EDT descompone el **producto** (el yogur que sale de la línea), no el proy
 ## 1. Resumen de la EDT
 
 | Código | Entregable | Unidades ISA-88 | Paquetes |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | 1.1 | Leche e insumos recibidos y cargados | U1, U2 | 4 |
 | 1.2 | Mezcla estandarizada, homogeneizada y formulada | U2, U3 | 4 |
 | 1.3 | Mezcla pasteurizada y lista para inocular | U3 | 2 |
@@ -109,7 +109,7 @@ flowchart TD
 Cada paquete indica qué incluye y qué no, con qué equipos se hace, cómo se sabe que está terminado, quién responde (roles de la sección 3.2 de la propuesta de valor y gestión del cambio) y de qué depende.
 
 | Código | Paquete | Incluye / no incluye | Equipos | Criterio de aceptación | Responsable | Depende de |
-|---|---|---|---|---|---|---|
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1.1.1 | Recepción y análisis de la leche por cantina | **Incluye:** descarga de las 14 cantinas de 40 L, análisis de acidez, pH, densidad y sólidos por cantina y registro del resultado en HMI-01. **No incluye:** pago al proveedor. | PL-101, LAB-101, HMI-01, TK-101, TK-102, TT-102 | Leche aceptada con acidez de 0,13–0,17 % de ácido láctico, pH 6,6–6,8 y densidad 1,028–1,034; resultado de cada cantina registrado en el MES. La leche del lote 1 pasa a TK-101 y se procesa en la mañana; la del lote 2 pasa al tanque refrigerado TK-102, que la conserva a 4 °C hasta las 15:45. | Operador de recepción y laboratorio | — |
 | 1.1.2 | Carga del tanque de proceso | **Incluye:** pesaje en TK-101, selección del tanque de origen (XV-101 para el lote 1 y XV-102 para el lote 2) y transferencia de 550 L a T-301 a 3 m³/h. **No incluye:** filtración de producto terminado. | TK-101, TK-102, XV-101, XV-102, WT-101, P-101, FT-101, LT-301 | Volumen de la receta en T-301 (FT-101 y LT-301 concuerdan) en unos 12 min. | Operador de recepción y laboratorio (lote 1) y operador del segundo lote (lote 2) | 1.1.1 |
 | 1.1.3 | Recepción de insumos y material de envase | **Incluye:** azúcar, leche en polvo, estabilizante, cultivo, saborizantes, colorantes, preparado de fruta, película para bolsas, vasos y tapas; lote del proveedor y certificado. **No incluye:** leche cruda. | Bodega de insumos, ERP | Insumos con lote registrado y conformes al certificado. | Calidad | — |
@@ -138,7 +138,7 @@ Cada paquete indica qué incluye y qué no, con qué equipos se hace, cómo se s
 ## 5. Parámetros clave del proceso
 
 | Etapa | Parámetro | YB-200 | YV-150 | YV-300 |
-|---|---|---|---|---|
+| :--- | :--- | :--- | :--- | :--- |
 | Recepción | Acidez / pH / densidad | 0,13–0,17 % de ácido láctico / 6,6–6,8 / 1,028–1,034 | igual | igual |
 | Estandarización | Leche en polvo | 5,7 kg (1 %) | 7,1 kg (1,25 %) | 7,1 kg (1,25 %) |
 | Formulación | Azúcar / estabilizante | 75,7 kg / 0,206 kg | 63,1 kg / 0,412 kg | 56,7 kg / 0,412 kg |

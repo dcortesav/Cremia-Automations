@@ -8,6 +8,7 @@ Entregables de la línea de yogur. Los documentos de este repositorio son la ver
 | VSM del estado actual e indicadores (takt time, throughput, MLT, OEE) | [`VSM del estado actual e indicadores - Línea de yogur.md`](VSM%20del%20estado%20actual%20e%20indicadores%20-%20L%C3%ADnea%20de%20yogur.md) |
 | VSM del estado propuesto e indicadores | [`VSM del estado propuesto e indicadores - Línea de yogur.md`](VSM%20del%20estado%20propuesto%20e%20indicadores%20-%20L%C3%ADnea%20de%20yogur.md) |
 | Necesidades de información y funciones del MES y del ERP | [`Necesidades de información y relación con MES y ERP - Línea de yogur.md`](Necesidades%20de%20informaci%C3%B3n%20y%20relaci%C3%B3n%20con%20MES%20y%20ERP%20-%20L%C3%ADnea%20de%20yogur.md) |
+| Simulación en Tecnomatix Plant Simulation (resultados, modelos `.spp` y sensibilidad) | [`Simulacion_Tecnomatix_Resultados.md`](Simulacion_Tecnomatix_Resultados.md) · [`simulacion-tecnomatix`](simulacion-tecnomatix) |
 
 ## Indicadores
 

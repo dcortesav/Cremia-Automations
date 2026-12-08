@@ -4,7 +4,7 @@
 **Responsables línea 2:** Cristian S. Hoyos P. · José Andrés Zapata P.
 **Alcance:** elaboración de queso fresco: materia prima e insumos, maquinaria, secuencia de operaciones y flujo del proceso, desde la recepción de la leche hasta el despacho.
 
-> Los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo (literatura técnica e industria colombiana) y constituyen la propuesta inicial de ingeniería. Se contrastarán con la visita técnica a Alpina Sopó (27 y 28 de octubre de 2026).
+> Los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo (literatura técnica e industria colombiana) y constituyen la propuesta inicial de ingeniería para la línea de queso campesino.
 
 ---
 
@@ -379,31 +379,6 @@ Plano P&ID-L2-001 (ANSI/ISA-5.1): recepción y almacenamiento de leche, tratamie
 | TIC-201 | Temperatura de la tina | Agua caliente de la camisa (TV-201) | Perfil por fase (ISA-88) |
 | SIC-201 | Velocidad de las liras | VFD | Premaduración, corte y agitación |
 | PIC-201 | Presión de prensado | Regulador neumático | 75 / 60 / 90 min según la presentación |
-
----
-
-## 11. Información pública de Alpina y preguntas para la visita técnica (27 y 28 de octubre)
-
-Información pública de Alpina relevante para la línea de quesos:
-
-- **Queso Campesino Alpina:** queso fresco, semiduro y graso, en presentaciones de 250 g, 1 kg y bloque de 3 kg (canal institucional). Son las tres referencias de la línea ([alpina.com](https://alpina.com/quesos/quesos-frescos), [Olímpica – 1 kg](https://www.olimpica.com/queso-alpina-campes-24050043-2000300/p), [Atlantic B2B – bloque 3 kg](https://negocios.atlantic.la/products/queso-campesino-bloque-3-kg-alpina-acr)).
-- **Planta de Sopó:** sede principal y planta más grande de Alpina, con certificación FDA para exportación. Usa sus residuos para producir biogás.
-- **Maquinaria de quesos:** en 2017 anunció nueva maquinaria para el área de quesos en Sopó, que arrancaría en el último trimestre de ese año, dentro de una inversión de $105.000 millones ([Portafolio, 2017](https://www.portafolio.co/negocios/empresas/alpina-le-apuesta-al-largo-plazo-con-inversiones-en-plantas-508252)).
-- **ERP:** opera con SAP S/4HANA desde noviembre de 2018 e integró 294 procesos, entre ellos manufactura, calidad e inventarios. Tiene 5 plantas en Colombia y usa IoT, analítica y RPA ([alpina.com](https://alpina.com/contenidos/post/alpina-presenta-su-proyecto-de-transformacion-digital)).
-- **Inversión 2025:** $80.000 millones en automatización, analítica, logística e infraestructura. Acopia más de 23 millones de litros de leche al mes ([Semana, 2025](https://www.semana.com/economia/empresas/articulo/alpina-aumenta-ventas-en-2025-gracias-a-la-recuperacion-del-consumo-en-colombia/202545/)).
-- **Quesito Alpina:** queso fresco en vaso de 375 g que se fabrica en Entrerríos (Antioquia), no en Sopó ([alpina.com](https://alpina.com/contenidos/post/alpina-continua-innovando-y-lanza-su-nuevo-queso-fresco-quesito-alpina)).
-
-**Preguntas para la visita:**
-
-- [ ] ¿Qué quesos frescos se fabrican en Sopó y en qué presentaciones?
-- [ ] Capacidad de las tinas (L por lote), número de tinas y de prensas, y lotes por turno.
-- [ ] Caudal del pasteurizador y cómo se reparte entre yogur, kumis y queso.
-- [ ] ¿Usan cultivo o conservantes? ¿Salan en tina o en salmuera?
-- [ ] Tiempos reales de coagulación, prensado y oreo.
-- [ ] Tipo y velocidad de la empacadora; inspección (metales, checkweigher, visión).
-- [ ] ¿Qué operaciones siguen siendo manuales? Es la situación inicial para el VSM "antes".
-- [ ] Registro de lote, trazabilidad y paradas: ¿hay MES? ¿Cómo se integra con SAP?
-- [ ] ¿Qué hacen con el suero?
 
 ---
 

@@ -6,7 +6,7 @@ Diseño completo, integración OT, análisis financiero y criterio de implementa
 | :--- | :--- |
 | **Proyecto** | Transformación Digital Industrial de la planta La Hacienda Productos Alimenticios (Guasca, Cundinamarca · 2.600 msnm) |
 | **Módulo** | Módulo 4 · Celdas de Manufactura Robotizada (en articulación con los módulos 1, 2 y 3) |
-| **Versión vigente** | Noviembre de 2026 |
+| **Versión vigente** | Diciembre de 2026 |
 
 ---
 
@@ -242,7 +242,7 @@ R-501 se compra e instala solo cuando la plataforma Cremia MES/ERP muestre que l
 
 ## Referencias
 
-**Documentación del repositorio Cremia Automations (versión vigente, noviembre de 2026):**
+**Documentación del repositorio Cremia Automations (versión vigente, diciembre de 2026):**
 
 - [`Equipos_Sensores_Actuadores_Variables_Comunicaciones.md`](Equipos_Sensores_Actuadores_Variables_Comunicaciones.md)
 - [`Modelo_ISA88_Linea_Yogur.md`](Modelo_ISA88_Linea_Yogur.md)

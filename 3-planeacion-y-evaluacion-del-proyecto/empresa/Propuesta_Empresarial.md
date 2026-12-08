@@ -182,7 +182,7 @@ El cliente paga por hitos verificables:
 
 **Dónde está el detalle.**
 
-- Presupuesto, flujo de caja e indicadores financieros: propuesta económica de la línea de yogur.
-- Plan de trabajo: EDT y cronograma del proyecto.
-- Software: documento de la plataforma Cremia MES/ERP y el SCADA en Node-RED.
-- Beneficios para los dueños y plan de gestión del cambio: documento Propuesta de valor y gestión del cambio.
+- Presupuesto, flujo de caja e indicadores financieros: [`Propuesta_Economica_y_Comercial.md`](../Propuesta_Economica_y_Comercial.md) y [`Presupuesto_TDI_Yogur.xlsx`](../Presupuesto_TDI_Yogur.xlsx).
+- Plan de trabajo: [`4_EDT_Proyecto_TDI_Yogur.md`](../EDTs/Proyecto/4_EDT_Proyecto_TDI_Yogur.md) y [`Cronograma_Proyecto_TDI_Yogur.md`](../Cronograma_Proyecto_TDI_Yogur.md).
+- Software: [`Plataforma_MES_ERP_y_SCADA.md`](../../1-transformacion-digital-industrial/Plataforma_MES_ERP_y_SCADA.md).
+- Beneficios para los dueños y plan de gestión del cambio: [`Propuesta_de_valor_y_gestion_del_cambio.md`](../Propuesta_de_valor_y_gestion_del_cambio.md).

@@ -2,7 +2,7 @@
 
 > **Planos:** P&ID-L3-001 (hoja 1) y P&ID-L3-002 (hoja 2) · Rev. A · Norma ANSI/ISA-5.1
 > **Alcance:** recepción y almacenamiento de leche (área 100, compartida), estandarización (área 150, compartida), formulación y tratamiento térmico (área 400), fermentación (área 500), envasado y fin de línea (área 600), maduración fría (área 700) y CIP (área 900). Los equipos de fin de línea son discretos y se muestran como bloques.
-> **Archivos:** `imagenes/PID_Kumis_Hoja1.svg` y `imagenes/PID_Kumis_Hoja2.svg` (planos vectoriales) y `scripts/generar_pid.py` (fuente de los planos; se regenera con `python scripts/generar_pid.py`).
+> **Archivos:** `imagenes/PID_Kumis_Hoja1.svg` y `imagenes/PID_Kumis_Hoja2.svg` (planos vectoriales).
 
 **Hoja 1.** Recepción, estandarización, formulación y tratamiento térmico.
 
@@ -11,24 +11,6 @@
 **Hoja 2.** Fermentación, envasado, fin de línea y maduración fría.
 
 ![P&ID Línea 3 Kumis, hoja 2](imagenes/PID_Kumis_Hoja2.svg)
-
----
-
-## 1. Cambios frente a la versión anterior del P&ID
-
-La primera versión del P&ID usaba un cultivo a 43 °C, una etapa de saborización con jarabe y fruta, y una maduración en tanque antes del envasado. Esta revisión corrige esas diferencias.
-
-| Tema | Versión anterior | Esta revisión (Rev. A) |
-|---|---|---|
-| Cultivo y fermentación | Inoculación a 42–43 °C | Cultivo mesófilo, inoculación a 24 °C, fermentación a 22–25 °C durante 14–18 h |
-| Azúcar | Jarabe después de la fermentación (T-403, DOS-403) | Sacarosa pesada y dispersada antes del tratamiento térmico (TO-401, TB-401, TM-401) |
-| Saborización | Jarabe y fruta | Solo esencia de vainilla o crema al 0,05 % a 12 °C (ES-601) |
-| Rotura de coágulo | Enfriador de placas a 20 °C | En el mismo fermentador, con agitador áncora y choque frío a 10–12 °C |
-| Maduración | Tanque T-402 a 4 °C antes de llenar | Cámara fría CF-701 con el producto ya envasado, 24 a 48 h |
-| Pasteurizador | Regenerador, calentador y enfriador separados (HX-301/302/304) | Pasteurizador de placas PA-401 A/B/C con skid de agua a 98 °C presurizado y tubo de retención de 166 L |
-| Fermentadores | 2 tanques (TF-401 A/B) | 5 tanques de 2.000 L (FM-501…505) en sala presurizada con HEPA |
-| Envasado | Llenadora aséptica genérica | Envasadora en cabina ISO 5 con UV/H₂O₂ (EN-601), sellado por inducción (SL-601) |
-| Numeración | Tags 1xx a 7xx del primer borrador | Áreas 100/150 compartidas con queso; 400 a 900 propias del kumis |
 
 ---
 

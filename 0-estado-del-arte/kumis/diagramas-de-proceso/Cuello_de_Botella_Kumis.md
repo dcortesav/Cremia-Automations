@@ -12,7 +12,7 @@
 > - Encajonado y paletizado manual (5 cajas/min).
 > - Cámara de maduración con estibas sin enfriamiento previo.
 >
-> Estos supuestos forman parte de la propuesta inicial y se contrastarán con la visita técnica a Alpina Sopó (27 y 28 de octubre de 2026).
+> Estos supuestos forman parte de la propuesta inicial de ingeniería de la línea de kumis.
 
 > **Nota de encuadre antes/después.** La «situación inicial» descrita aquí (3 fermentadores, operación manual) es el punto de partida supuesto para el análisis de capacidad. La documentación de diseño (`Proceso_Kumis.md`, `PID_Kumis.md`, `Receta_y_Parametros_Kumis.md`) describe la línea **propuesta**, que ya incorpora 5 fermentadores (FM-501…505), túnel de enfriamiento y automatización.
 

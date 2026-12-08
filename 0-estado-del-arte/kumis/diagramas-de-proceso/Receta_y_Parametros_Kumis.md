@@ -4,7 +4,7 @@
 > **Referencias:** KU-200 (vaso de 200 g), KU-1L (botella PEAD de 1 L) y KU-NAT (bolsa de 1 kg, natural sin azúcar)
 > **Lote base:** 2.000 L (2.060 kg) por fermentador
 > **Base documental:** `Proceso_Kumis.md` (incluye el EDT de producción en su §8)
-> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo. Constituyen la propuesta inicial de ingeniería y se contrastarán con la visita técnica a Alpina Sopó (27 y 28 de octubre de 2026).
+> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo. Constituyen la propuesta inicial de ingeniería para la línea de kumis.
 
 ---
 
@@ -21,7 +21,7 @@ Las dos primeras referencias salen de **la misma receta y el mismo fermento** y 
 | Fermentación (22–25 °C) | 16 h | 16 h | 14 h |
 | Vida útil (≤ 4 °C) | 28 días | 30 días | 25 días |
 
-> La vida útil es una propuesta dentro del rango de 25 a 35 días; se confirmará con la visita técnica.
+> La vida útil es una propuesta dentro del rango de 25 a 35 días para estudio exploratorio.
 
 ---
 

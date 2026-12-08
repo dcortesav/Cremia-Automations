@@ -225,7 +225,7 @@ La tabla siguiente, generada con el modelo, muestra la tarifa y el valor de cada
 | **Total** | | **4.780** | **69.815** en promedio | | **333,71** |
 <!-- /tabla:tarifas -->
 
-El valor de cada cuenta de la EDT es la suma de sus horas por la tarifa de quien las trabaja (tabla generada con el modelo):
+El valor de cada cuenta de la EDT es la suma de sus horas por la tarifa de quien las trabaja:
 
 <!-- tabla:cuentas_valor -->
 | Cuenta de la EDT | Actividad | Horas | Valor (millones de COP) |
@@ -243,7 +243,7 @@ El valor de cada cuenta de la EDT es la suma de sus horas por la tarifa de quien
 | | **Total** | **4.780** | **333,71** |
 <!-- /tabla:cuentas_valor -->
 
-La ingeniería se factura en dos contratos (tabla generada con el modelo):
+La ingeniería se factura en dos contratos:
 
 <!-- tabla:contratos -->
 | Contrato | Paquetes de la EDT | Semanas | Horas | Valor (millones de COP) |
@@ -277,7 +277,7 @@ La celda robotizada de encanastado y paletizado (robot ABB, unos COP 180 millone
 - **Valor evaluado:** el extremo alto de los dos rangos, USD 7.000 (COP 28,7 millones) y USD 2.000 al año (COP 8,2 millones), con USD 1 = COP 4.100.
 - **Tratamiento:** la licencia no lleva montaje ni mantenimiento preventivo y se deprecia a cinco años con el software. Su precio se confirma con el distribuidor de Rockwell Automation en la procura (paquete 1.4.1).
 
-La tabla siguiente, generada con el modelo, detalla los 20 rubros y cómo se llega a la inversión total:
+La tabla siguiente detalla los 20 rubros y cómo se llega a la inversión total; el desglose de cotizaciones de referencia por rubro (proveedor, origen, moneda, Incoterm FOB/DDP, flete y nacionalización) se encuentra en la hoja `Cotizaciones` de [`Presupuesto_TDI_Yogur.xlsx`](Presupuesto_TDI_Yogur.xlsx):
 
 <!-- tabla:capex -->
 | N.º | Rubro tecnológico o maquinaria cotizada | Valor estimado (millones de COP) |
@@ -314,7 +314,7 @@ La tabla siguiente, generada con el modelo, detalla los 20 rubros y cómo se lle
 
 ### 6.2 Composición de la inversión
 
-Agrupada por tipo de gasto, la inversión se reparte así (tabla generada con el modelo):
+Agrupada por tipo de gasto, la inversión se reparte así:
 
 <!-- tabla:capex_grupos -->
 | Grupo | Rubros | Valor (millones de COP) | Participación |
@@ -335,7 +335,7 @@ Los valores de los equipos son estimaciones de orden de magnitud, hechas con cat
 
 ### 6.3 Desembolsos del cliente por hitos
 
-El cliente paga en cuatro hitos ligados al avance verificable del proyecto (tabla generada con el modelo):
+El cliente paga en cuatro hitos ligados al avance verificable del proyecto:
 
 <!-- tabla:pagos -->
 | Hito | Semana | Porcentaje | Valor (millones de COP) |
@@ -346,6 +346,8 @@ El cliente paga en cuatro hitos ligados al avance verificable del proyecto (tabl
 | Cierre y entrega | 26 | 10 % | 149,5 |
 | **Total** | | **100 %** | **1.495,5** |
 <!-- /tabla:pagos -->
+
+*Nota: la suma directa de los valores mostrados con un decimal es COP 1.495,3 millones; la diferencia de COP 0,2 millones frente al total de COP 1.495,5 millones corresponde exclusivamente al redondeo de cada hito.*
 
 ### 6.4 Costo completo del software de supervisión y gestión
 
@@ -364,7 +366,7 @@ Desde el año 1, el software de supervisión y gestión cuesta COP 40,0 millones
 
 ## 7. Beneficios y costos anuales de la propuesta
 
-A plena producción, la propuesta suma un margen adicional y también nuevos costos de operación. El balance anual es este (tabla generada con el modelo):
+A plena producción, la propuesta suma un margen adicional y también nuevos costos de operación. El balance anual es este:
 
 <!-- tabla:beneficio -->
 | Concepto operativo anual | Millones de COP por año |
@@ -438,7 +440,7 @@ Supuestos del flujo:
 - **Valor residual en el año 5:** el valor en libros de la clase que se deprecia a 10 años (equipos, montaje e ingeniería de la línea, con su contingencia), COP 645,9 millones. El software, el hardware de borde y la licencia del PLC llegan al año 5 sin valor en libros.
 - **Tasa de descuento:** 15 %, la tasa de oportunidad del cliente.
 
-Valores en millones de COP (tabla generada con el modelo):
+Valores en millones de COP:
 
 <!-- tabla:flujo -->
 | Concepto financiero | Año 0 | Año 1 | Año 2 | Año 3 | Año 4 | Año 5 |
@@ -462,7 +464,7 @@ El gráfico muestra lo mismo en forma visual: las barras son el flujo de cada a�
 
 ## 9. Indicadores financieros
 
-Con ese flujo, los indicadores del proyecto son estos (tabla generada con el modelo):
+Con ese flujo, los indicadores del proyecto son estos:
 
 <!-- tabla:indicadores -->
 | Indicador | Después de impuestos (principal) | Antes de impuestos |
@@ -628,6 +630,13 @@ La propuesta de valor y el plan de gestión del cambio se desarrollan en el docu
 | Software | Licencia perpetua de la plataforma Cremia MES/ERP para el sitio, código fuente en depósito con un tercero y exportación completa de datos; licencia perpetua de Studio 5000 Logix Designer (edición Professional) a nombre de La Hacienda, con su mantenimiento anual de USD 2.000 a cargo de la planta desde el año 1 |
 | Garantía y servicio | 12 meses de garantía integral sobre la integración, seis semanas de estabilización dentro del proyecto y plan de servicio anual de COP 36,0 millones (nube y soporte), incluido en los costos de operación |
 | Etapa posterior opcional | Celda robotizada de encanastado y paletizado, con espacio e interfaz ya diseñados |
+| Fecha de emisión y vigencia | Emitida el 7 de diciembre de 2026; válida por 60 días calendario a partir de su fecha de emisión |
+
+**Aceptación de la oferta**
+
+| Por Cremia Automations (Integrador) | Por Productos Alimenticios La Hacienda (Cliente) |
+| :--- | :--- |
+| Firma: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_<br>Nombre y cargo: Gerencia de Proyecto · Cremia Automations<br>Fecha: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ | Firma: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_<br>Nombre y cargo: Representante Legal · La Hacienda<br>Fecha: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ |
 
 ## 14. Referencias
 

@@ -3,7 +3,7 @@
 **Proyecto Integrador APM 2026-2S** · Automatización de Procesos de Manufactura  
 **Facultad de Ingeniería · Universidad Nacional de Colombia (Sede Bogotá)**  
 **Empresa Consultora:** Cremia Automations
-**Fecha de Emisión:** Octubre de 2026  
+**Fecha de Emisión:** Diciembre de 2026  
 **Autor principal:** Jesús Alberto Rivera Molina, líder de arquitectura digital  
 **Alcance:** Caracterización técnica de tres líneas agroindustriales (Yogur Batido/Frutado, Queso Campesino y Kumis Tradicional), análisis termodinámico y biotecnológico para la Sabana de Bogotá (2.600 msnm), formulación legal, matriz multicriterio ponderada y justificación ingenieril de la línea de yogur seleccionada.
 
@@ -456,7 +456,7 @@ flowchart TD
    - **Mecanismo Coloidal del Modelo de la "Caja de Huevos" (*Egg-Box*):**  
      A pH neutro ($\sim 6,7$), las micelas de caseína están cargadas negativamente y se repelen por impedimento electrostático provisto por la $\kappa$-caseína. Durante la fermentación láctica, a medida que el pH desciende hacia el punto isoeléctrico ($pH \le 4,6$), las micelas pierden su carga superficial neta y floculan.
      A este pH ácido, las moléculas de pectina LMP (copolímeros de ácido $\alpha$-D-galacturónico parcialmente metilados) poseen cargas aniónicas ($-COO^-$). Las cadenas de pectina se adsorben sobre las micelas de caseína mediante interacciones electrostáticas y puentes de hidrógeno. Simultáneamente, los segmentos desesterificados de galacturonato adyacentes atrapan iones divalentes de calcio libre ($Ca^{2+}$) presentes en el suero, plegándose en una cavidad reticular tridimensional altamente estable conocida como el modelo de la "caja de huevos".
-   - **Efecto Protector:** Esta red macromolecular envuelve las micelas de caseína colapsadas, actuando como un coloide protector que esteriliza el gel contra el desgarre mecánico, previene la separación de fases (sinéresis) y aporta una textura cremosa inalterable durante los 35 días de vida comercial refrigerada.
+   - **Efecto Protector:** Esta red macromolecular envuelve las micelas de caseína colapsadas, actuando como un coloide protector que estabiliza el gel contra el desgarre mecánico, previene la separación de fases (sinéresis) y aporta una textura cremosa inalterable durante los 35 días de vida comercial refrigerada.
 
 ```
                   Modelo "Egg-Box" de Pectina de Bajo Metoxilo
@@ -650,7 +650,7 @@ El coágulo obtenido al alcanzar pH 4,55 es un gel láctico viscoelástico estru
 | **5. Tiempo de Retención Fijo** | $4\text{ a }6\text{ horas}$ de incubación en tanque | $30\text{ a }45\text{ min}$ coagulación; $8\text{ a }12\text{ h}$ oreo | $14\text{ a }18\text{ horas}$ de incubación en tanque |
 | **6. Tratamiento térmico** | $85\text{ a }90\text{ }^\circ\text{C}$ / 5–10 min (desnaturalización sérica) | $72\text{ a }75\text{ }^\circ\text{C}$ / 15–20 s (sin desnaturalización) | $90\text{ a }95\text{ }^\circ\text{C}$ / 3–5 min (desnaturalización severa) |
 | **7. Metabolito Sensorial Distintivo** | Acetaldehído (nota ácida punzante y fresca) | Ácidos grasos libres y proteólisis de cuajada dulce | Diacetilo (2,3-butanodiona) (aroma mantecoso dulce) |
-| **8. Agente Estabilizante Legal** | Pectina LMP o gelatina en frutado (según marca) | Ninguno permitido (prohibidos por NTC 750) | Exclusivamente Pectina LMP (Almidón prohibido NTC 805) |
+| **8. Agente Estabilizante Legal** | Pectina LMP (almidón y gelatina prohibidos por NTC 805) | Ninguno permitido (prohibidos por NTC 750) | Exclusivamente Pectina LMP (Almidón prohibido NTC 805) |
 | **9. Generación de Subproductos** | Cero subproductos; rendimiento en masa $\sim 100\text{ \%}$ | Lactosuero dulce masivo: 4.507 kg/lote ($87\text{ \%}$ de la masa) | Cero subproductos; rendimiento en masa $\sim 100\text{ \%}$ |
 | **10. Operaciones Unitarias Discretas** | Mínimas (envasado y encanastado final) | Muy altas (moldeo, volteo, desmoldeo, porcionado) | Mínimas (envasado en botellas/vasos y encajonado) |
 | **11. Variables Medibles en Línea** | Temperatura, pH, nivel, caudal, presión, peso (100 %) | Temperatura, pH, nivel, peso; corte y firmeza manuales | Temperatura, pH, nivel, caudal, presión, peso (100 %) |

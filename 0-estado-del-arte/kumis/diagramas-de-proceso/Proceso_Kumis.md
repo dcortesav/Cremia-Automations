@@ -4,7 +4,7 @@
 **Responsables línea 3:** Jesús A. Rivera M. · David F. Cárdenas C.
 **Alcance:** elaboración de kumis (leche fermentada mesófila): materia prima e insumos, maquinaria, secuencia de operaciones y flujo del proceso, desde la recepción de la leche hasta el despacho.
 
-> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo. Constituyen la propuesta inicial de ingeniería y se contrastarán con la visita técnica a Alpina Sopó (27 y 28 de octubre de 2026).
+> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo. Constituyen la propuesta inicial de ingeniería para la línea de kumis.
 
 ---
 

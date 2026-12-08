@@ -10,7 +10,7 @@
 > - Un pasteurizador HTST de 10.000 L/h compartido con las líneas de yogur y kumis.
 > - Un cuarto de oreo con capacidad para 4 lotes.
 >
-> Estos supuestos forman parte de la propuesta inicial y se contrastarán con la visita técnica a Alpina Sopó (27 y 28 de octubre de 2026).
+> Estos supuestos forman parte de la propuesta inicial de ingeniería para la línea de queso campesino.
 
 ---
 

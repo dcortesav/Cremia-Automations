@@ -6,7 +6,7 @@ Proyecto Integrador de Automatización de Procesos de Manufactura (APM) 2026-2S,
 
 Página web: https://dcortesav.github.io/Cremia-Automations/
 
-Versión vigente: noviembre de 2026.
+Versión vigente: diciembre de 2026.
 
 ## El proyecto en cifras
 
@@ -57,34 +57,25 @@ El presupuesto completo, con fórmulas y gráficos, está en [`Presupuesto_TDI_Y
 
 | Carpeta | Contenido |
 |---|---|
-| [`0-estado-del-arte`](0-estado-del-arte) | Estado del arte de las tres líneas y justificación de la línea de yogur (versión inicial); investigación de las líneas de queso campesino y kumis |
-| [`1-transformacion-digital-industrial`](1-transformacion-digital-industrial) | Parámetros de proceso, recetas y lotes, modelos ISA-88, arquitectura ISA-95, flujo de información OT/IT, equipos e instrumentación, y la plataforma Cremia MES/ERP con el SCADA en Node-RED |
-| [`2-gestion-y-evaluacion-de-la-produccion`](2-gestion-y-evaluacion-de-la-produccion) | Tiempos y capacidades, VSM del estado actual y del propuesto, e indicadores; necesidades de información del MES y del ERP |
+| [`0-estado-del-arte`](0-estado-del-arte) | Estado del arte de las tres líneas y justificación de la línea de yogur; análisis exploratorio de las líneas de queso campesino y kumis |
+| [`1-transformacion-digital-industrial`](1-transformacion-digital-industrial) | Parámetros de proceso, recetas y lotes, modelos ISA-88, arquitectura ISA-95, flujo de información OT/IT, equipos e instrumentación, plataforma Cremia MES/ERP con SCADA en Node-RED y justificación de la celda robotizada R-501 |
+| [`2-gestion-y-evaluacion-de-la-produccion`](2-gestion-y-evaluacion-de-la-produccion) | Tiempos y capacidades, VSM del estado actual y del propuesto, simulación en Tecnomatix Plant Simulation (modelos `.spp`, KPIs y análisis de sensibilidad) y necesidades de información del MES y del ERP |
 | [`3-planeacion-y-evaluacion-del-proyecto`](3-planeacion-y-evaluacion-del-proyecto) | Empresa, EDT del proyecto, [EDT del proceso productivo](3-planeacion-y-evaluacion-del-proyecto/EDTs/Proceso/EDT_Proceso_Yogur.md), cronograma, presupuesto (también en Excel), análisis económico, propuesta de valor y gestión del cambio |
 | [`herramientas`](herramientas) | Fuente única de cifras (`parametros.yaml`), modelo de producción, programa diario y finanzas, generadores de tablas, gráficos y Excel, y verificador de consistencia |
 | [`docs`](docs) | Página web del proyecto |
 
 Cada carpeta de módulo tiene un `README.md` con el índice de sus entregables.
 
-## Cómo se mantienen consistentes las cifras
+## Reproducibilidad de cifras
 
-Todas las cifras de la propuesta salen de [`herramientas/parametros.yaml`](herramientas/parametros.yaml). Después de cambiar un supuesto:
-
-```powershell
-.venv\Scripts\python.exe -X utf8 herramientas\modelo.py               # recalcula y escribe herramientas\resultados.md
-.venv\Scripts\python.exe -X utf8 herramientas\generar_tablas.py        # actualiza las tablas generadas de los documentos
-.venv\Scripts\python.exe -X utf8 herramientas\verificar_consistencia.py  # busca cifras desactualizadas
-.venv\Scripts\python.exe -m pytest herramientas\tests -q              # pruebas del modelo, del programa y del verificador
-```
-
-El flujo completo, con la regeneración de los gráficos y del Excel, está en [`herramientas/README.md`](herramientas/README.md).
+Todas las cifras económicas, de capacidad y de programación de la propuesta provienen de una única fuente estructurada ([`herramientas/parametros.yaml`](herramientas/parametros.yaml)), a partir de la cual se calculan y verifican de forma automática las tablas, los gráficos, el presupuesto en Excel y la consistencia cruzada entre documentos y sitio web. El detalle técnico de los scripts y pruebas unitarias está en [`herramientas/README.md`](herramientas/README.md).
 
 ## Equipo
 
 | Integrante | Rol | Líder técnico de |
 |---|---|---|
 | David Santiago Cortés Ávila | Gerente de proyecto | Integración de los módulos |
-| Ana María Orozco Reyes | Líder de simulación y mejora | — (apoya el módulo 2: VSM y simulación) |
+| Ana María Orozco Reyes | Líder de simulación y mejora | Módulo 2 · Simulación en Tecnomatix y mejora (VSM) |
 | Jesús Alberto Rivera Molina | Líder de arquitectura digital | Módulo 0 · Estado del arte |
 | David Felipe Cárdenas Cubides | Líder de gestión de producción | Módulo 2 · Gestión y evaluación de la producción |
 | Cristian Stiven Hoyos Peralta | Líder financiero y comercial | Módulo 3 · Planeación y evaluación del proyecto |

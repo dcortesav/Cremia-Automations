@@ -18,6 +18,6 @@ Documentación de ingeniería de la línea 3 (kumis), leche fermentada mesófila
 
 ## Planos P&ID
 
-Los planos vectoriales están en `diagramas-de-instrumentacion/imagenes/` (hoja 1 y hoja 2); su código fuente en Python está en `diagramas-de-instrumentacion/scripts/` y los planos se regeneran ejecutando `python generar_pid.py` desde esa carpeta `scripts/` (requiere `matplotlib`). Los detalles están en el [README de diagramas de instrumentación](diagramas-de-instrumentacion/README.md).
+Los planos vectoriales están en `diagramas-de-instrumentacion/imagenes/` (hoja 1 y hoja 2).
 
-> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo. Constituyen la propuesta inicial de ingeniería y se contrastarán con la visita técnica a Alpina Sopó (27 y 28 de octubre de 2026).
+> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo. Constituyen la propuesta inicial de ingeniería del estudio exploratorio de la línea 3.

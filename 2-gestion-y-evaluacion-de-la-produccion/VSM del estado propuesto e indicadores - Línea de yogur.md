@@ -7,7 +7,7 @@
 
 ## 1. Alcance
 
-Este documento presenta el mapa de flujo de valor (VSM) del estado propuesto de la línea de yogur y lo compara con el estado actual. Los tiempos salen del documento de parámetros de proceso y del programa diario de la sección 7.4 del documento de recetas y lotes, verificado con `herramientas/programa.py`. Son estimaciones de diseño: la simulación del estado propuesto en Tecnomatix (paquete 1.2.2 de la EDT del proyecto) y el arranque con producto las confirman.
+Este documento presenta el mapa de flujo de valor (VSM) del estado propuesto de la línea de yogur y lo compara con el estado actual. Los tiempos salen del documento de parámetros de proceso y del programa diario de la sección 7.4 del documento de recetas y lotes, verificado con `herramientas/programa.py`. Las estimaciones de diseño se validaron con la simulación en Siemens Tecnomatix Plant Simulation ([`Simulacion_Tecnomatix_Resultados.md`](Simulacion_Tecnomatix_Resultados.md)), dentro del paquete 1.2.2 de la EDT del proyecto.
 
 ## 2. Datos generales del flujo
 
@@ -99,7 +99,7 @@ Esa espera es el precio de producir dos lotes con un solo tanque: en promedio, e
 | Fuente | Llegada de leche | Dos lotes de 550 L por día a las 7:05 y a las 7:25 |
 | Recepción | Estación | 19,6 min por lote |
 | TK-102 | Almacén intermedio | 1 lote, a 4 °C, hasta las 15:45 |
-| Tanque de proceso | Estación de capacidad 1 lote | 149 min de preparación (155 en el lote 2), 240 min de incubación (máximo 300), 5 min de ruptura; lote 1: 25 min de transferencia por E-301; lote 2: permanece hasta las 7:00 |
+| Tanque de proceso | Estación de capacidad 1 lote | 149 min de preparación (155 en el lote 2), 240 min de incubación (máximo 300), 5 min de ruptura; lote 1: 25 min de transferencia por E-301; lote 2: enfriamiento nocturno hasta las 7:00 y 25 min de transferencia por E-301 (T-301 libre a las 7:25) |
 | CIP | Recurso compartido | 40 min por ciclo, con un solo circuito a la vez |
 | Tanque pulmón | Almacén intermedio | Capacidad de 650 L; máximo 6 h |
 | Empacadora y llenadora | Estaciones de desensamble | 30, 45 y 35 unidades/min nominales; disponibilidad 92 %, rendimiento 90 %; 1,5 % de rechazo |

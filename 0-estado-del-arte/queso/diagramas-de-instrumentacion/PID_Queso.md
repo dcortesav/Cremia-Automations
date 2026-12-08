@@ -2,7 +2,7 @@
 
 > **Plano:** P&ID-L2-001 · Rev. A · Norma ANSI/ISA-5.1
 > **Alcance:** recepción y almacenamiento de leche (área 100, compartida), tratamiento térmico (área 150, compartida), quesería (área 200) y manejo de suero (área 300). Desde el desmoldeo, las operaciones son discretas (oreo, porcionado, empaque, inspección y paletizado) y se representan en el diagrama de flujo del proceso.
-> **Archivos:** `PID_Queso.svg` (plano) · `generar_pid.js` (fuente del plano; se regenera con `node generar_pid.js`).
+> **Archivo:** `PID_Queso.svg` (plano vectorial).
 
 ![P&ID Línea 2 Queso campesino](PID_Queso.svg)
 

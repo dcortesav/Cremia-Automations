@@ -22,10 +22,6 @@ Documentación de ingeniería de la línea 2 (queso campesino): queso fresco no 
 | | [`Analisis_Economico_Linea_Queso.md`](planeacion/Analisis_Economico_Linea_Queso.md) | Flujo de caja e indicadores (VPN, TIR, recuperación, B/C) |
 | [`vsm-e-indicadores/`](vsm-e-indicadores) | [`VSM_e_Indicadores_Queso.md`](vsm-e-indicadores/VSM_e_Indicadores_Queso.md) | VSM actual y propuesto e indicadores (takt, MLT, OEE, WIP); mapas `VSM_Queso_Actual.svg` y `VSM_Queso_Propuesto.svg` |
 
-## Planos y mapas (regeneración)
-
-El plano P&ID se regenera ejecutando `node generar_pid.js` desde `diagramas-de-instrumentacion/`; los mapas de flujo de valor, con `node generar_vsm.js` desde `vsm-e-indicadores/` (requieren Node.js).
-
 > **Nota sobre los dos "EDT":** `Proceso_Queso_Campesino.md` §8 es el *EDT de producción* (desglose del proceso por etapas); `planeacion/EDT_Proceso_Queso.md` es la *EDT/WBS del proyecto* (entregables y horas, PMBOK). Son documentos distintos y complementarios.
 
-> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo. Constituyen la propuesta inicial de ingeniería y se contrastarán con la visita técnica a Alpina Sopó (27 y 28 de octubre de 2026).
+> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo. Constituyen la propuesta inicial de ingeniería del estudio exploratorio de la línea 2.

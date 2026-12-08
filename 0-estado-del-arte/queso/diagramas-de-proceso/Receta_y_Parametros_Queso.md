@@ -4,7 +4,7 @@
 > **Referencias:** QC-250 (cuña de 250 g), QC-1K (1 kg) y QC-3K (bloque de 3 kg), las presentaciones comerciales del Queso Campesino Alpina
 > **Lote base:** 5.000 L de leche por tina
 > **Base documental:** `Proceso_Queso_Campesino.md` y `EDT_Proceso_Queso.md`
-> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo (literatura técnica e industria colombiana) y constituyen la propuesta inicial de ingeniería. Se contrastarán con la visita técnica a Alpina Sopó (27 y 28 de octubre de 2026).
+> **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo (literatura técnica e industria colombiana) y constituyen la propuesta inicial de ingeniería para la línea de queso campesino.
 
 ---
 

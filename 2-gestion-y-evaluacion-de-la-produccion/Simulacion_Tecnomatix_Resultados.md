@@ -41,8 +41,8 @@ Cada modelo se comparó con su VSM. La tabla muestra el valor simulado, el del V
 | Bolsas conformes por día | 2.905 | 2.898 | +0,24 % |
 | Bolsas llenadas por lote | 3.052 | 3.052 | 0,00 % |
 | MLT promedio | 27,05 h | 27,1 h | −0,18 % |
-| Takt / tiempo de ciclo del empaque | 9,9 s | 9,9 s | 0,00 % |
-| Tiempo de ciclo efectivo | 2,88 s | 2,9 s | −0,7 % |
+| Takt time | 9,9 s | 9,9 s | 0,00 % |
+| Tiempo de ciclo efectivo del empaque | 2,88 s | 2,9 s | −0,7 % |
 | OEE de EMP-401 | 66,2 % | ≈ 65 % | +1,8 % |
 
 **Cuello de botella: el tanque T-301.** Está ocupado el 99 % del tiempo, y el 59,86 % de ese tiempo está bloqueado porque el producto se enfría de forma natural durante la noche.
@@ -52,11 +52,11 @@ Cada modelo se comparó con su VSM. La tabla muestra el valor simulado, el del V
 **Flujo validado.** El modelo sigue este recorrido:
 
 - proceso: T-301 → P-301 → F-301 → E-301 → T-302;
-- envasado: EMP-401 → MA-501 → CV-501 → CF-501 (R-501 queda para una etapa posterior).
+- envasado: EMP-401 (estación discreta que agrupa bolsas y vasos con sus velocidades nominales) → MA-501 → CV-501 → CF-501 (R-501 queda para una etapa posterior).
 
 Además cumple tres condiciones:
 
-- T-301 queda libre a las 7:25;
+- T-301 queda libre a las 7:25 de la mañana (tras transferir el lote 2 del día anterior por E-301) y a las 15:05 de la tarde (tras el lote 1);
 - CIP-901 nunca atiende dos equipos a la vez;
 - la compuerta C6 solo deja pasar el producto entre 12–15 °C y 80–90 °Th.
 
@@ -82,11 +82,11 @@ Se corrieron 2 escenarios con 3 réplicas cada uno (intervalo de confianza del 9
 | Exp 1 (base) | 240 min | 32.498,7 (6.500/día; rango 32.484–32.511) | **0** | 0 min | 0 min |
 | Exp 2 (máximo) | 300 min | 32.498,7 (6.500/día; rango 32.484–32.511) | **0** | **45,0 min** (rango 39,5–55,4 min) | **19,0 min** (exacto) |
 
-**Conclusión.** Aun con la incubación en su máximo de 300 min, la línea produce lo mismo y no hay ningún choque de recursos en CIP-901 ni en T-302. El tiempo extra que necesitan los operarios E, K y S coincide con el del programa determinístico (`programa.py`), más la variabilidad aleatoria de las paradas de EMP-401.
+**Conclusión.** Aun con la incubación en su máximo de 300 min, la línea produce lo mismo y no hay ningún choque de recursos en CIP-901 ni en T-302. La media de las 3 réplicas (32.498,7 uds, ~6.500/día) coincide dentro de la variación estocástica de paradas de EMP-401 con la corrida base de 32.511 uds (6.502/día), y el tiempo extra que necesitan los operarios E, K y S coincide con el del programa determinístico (`programa.py`), más dicha variabilidad aleatoria.
 
 ---
 
-## 5. Ideas clave para la sustentación
+## 5. Conclusiones técnicas
 
 - **Se resuelve el cuello de botella.** Si el producto ya no se enfría de forma natural durante la noche dentro de T-301, la capacidad se duplica, de 550 a 1.100 L/día, con el mismo tanque.
 - **El envasado tiene holgura.** EMP-401 queda ocupada el 54 % del tiempo (227 min/día). Sobra margen para cambios de mezcla o para la limpieza CIP.

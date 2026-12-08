@@ -1,6 +1,6 @@
 # Módulo 3 · Planeación y Evaluación de Proyectos
 
-Entregables del proyecto para la línea de yogur. Los documentos de este repositorio son la versión vigente (noviembre de 2026).
+Entregables del proyecto para la línea de yogur (versión vigente, diciembre de 2026).
 
 | Entregable | Documento |
 | :--- | :--- |
@@ -30,9 +30,9 @@ Entregables del proyecto para la línea de yogur. Los documentos de este reposit
 | Volumen de equilibrio | 91,5 % del plan; los vasos, con las bolsas al 100 %, en el 87,0 % |
 | Condición para firmar | Cartas de intención de los distribuidores por al menos el 90 % del volumen de vasos, 3 puntos por encima de su equilibrio |
 
-## Decisiones de la versión de noviembre de 2026
+## Decisiones de diseño vigentes
 
-Las actas registran las decisiones hasta el 11 de octubre de 2026. Después de la sustentación, el equipo tomó las siguientes, que esta versión ya aplica en todos los documentos:
+Las actas registran las decisiones hasta el 11 de octubre de 2026. Para el cierre del proyecto integrador, el equipo consolidó las siguientes decisiones en todos los documentos:
 
 | N.º | Decisión |
 | :---: | :--- |
@@ -48,6 +48,7 @@ Las actas registran las decisiones hasta el 11 de octubre de 2026. Después de l
 ## Carpetas
 
 - `EDTs`: estructuras de desglose del trabajo.
+- `imagenes`: gráficos financieros de composición de la inversión, flujo de caja y sensibilidad del VPN.
 - `empresa/logo`: logo de Cremia Automations.
 - `actas-de-reunion`: actas de reunión.
 

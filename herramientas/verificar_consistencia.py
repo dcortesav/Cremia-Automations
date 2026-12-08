@@ -15,7 +15,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 
-EXCLUIR = (".git", ".venv", ".agents", "AGENTS.md", "0-estado-del-arte/queso", "0-estado-del-arte/kumis",
+EXCLUIR = (".git", ".venv", "0-estado-del-arte/queso", "0-estado-del-arte/kumis",
            "3-planeacion-y-evaluacion-del-proyecto/actas-de-reunion", "herramientas/tests",
            "herramientas/README.md")
 EXTENSIONES = (".md", ".html")
@@ -92,7 +92,7 @@ CANONICAS = {
     "16 de julio de 2027": ["README.md", "3-planeacion-y-evaluacion-del-proyecto/Cronograma_Proyecto_TDI_Yogur.md"],
     "563 min": ["README.md", "1-transformacion-digital-industrial/Recetas_y_Lotes_ISA88.md",
                 "1-transformacion-digital-industrial/Parametros de proceso.md",
-                "2-gestion-y-evaluacion-de-la-produccion/Insumo - Tiempos y capacidades de la línea de yogur.md"],
+                "2-gestion-y-evaluacion-de-la-produccion/Tiempos y capacidades - Línea de yogur.md"],
     "65 %": ["2-gestion-y-evaluacion-de-la-produccion/VSM del estado actual e indicadores - Línea de yogur.md",
              "2-gestion-y-evaluacion-de-la-produccion/README.md", "docs/diagnostico.html"],
     "25 sensores": ["1-transformacion-digital-industrial/2_Arquitectura_ISA95.md", "README.md"],

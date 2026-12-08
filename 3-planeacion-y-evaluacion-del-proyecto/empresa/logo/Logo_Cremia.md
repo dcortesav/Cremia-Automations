@@ -1,6 +1,6 @@
-# Logo de Cremia Automations — Propuesta
+# Logo de Cremia Automations
 
-> **Alcance:** propuesta de identidad visual de la empresa integradora: isotipo, logotipo y colores.
+> **Alcance:** identidad visual de la empresa integradora: isotipo, logotipo y colores.
 
 ---
 

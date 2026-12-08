@@ -7,7 +7,7 @@
 
 ## 1. Alcance
 
-Este documento presenta el mapa de flujo de valor (VSM) del estado propuesto de la línea de yogur y lo compara con el estado actual. Los tiempos salen del documento de parámetros de proceso y del programa diario de la sección 7.4 del documento de recetas y lotes, verificado con `herramientas/programa.py`. Las estimaciones de diseño se validaron con la simulación en Siemens Tecnomatix Plant Simulation ([`Simulacion_Tecnomatix_Resultados.md`](Simulacion_Tecnomatix_Resultados.md)), dentro del paquete 1.2.2 de la EDT del proyecto.
+Este documento presenta el mapa de flujo de valor (VSM) del estado propuesto de la línea de yogur y lo compara con el estado actual. Los tiempos salen del documento de parámetros de proceso y del programa diario de la sección 7.4 del documento de recetas y lotes, verificado con `herramientas/programa.py`. Las estimaciones de diseño se validaron con la simulación en Siemens Tecnomatix Plant Simulation ([`simulacion-tecnomatix-resultados.md`](simulacion-tecnomatix-resultados.md)), dentro del paquete 1.2.2 de la EDT del proyecto.
 
 ## 2. Datos generales del flujo
 

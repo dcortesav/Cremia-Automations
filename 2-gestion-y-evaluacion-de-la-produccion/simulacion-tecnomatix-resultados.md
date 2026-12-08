@@ -9,9 +9,9 @@
 
 ## 1. Modelos y evidencias
 
-- Estado actual (1 lote/día): [`Modelo1_Estado_Actual.spp`](simulacion-tecnomatix/Modelo1_Estado_Actual.spp)
-- Estado propuesto (2 lotes/día, mezcla de 10 lotes en 5 días): [`Modelo2_Estado_Propuesto.spp`](simulacion-tecnomatix/Modelo2_Estado_Propuesto.spp)
-- Reporte de sensibilidad (ExperimentManager): [`Modelo2_Estado_Propuesto-ExperimentManager.htm`](simulacion-tecnomatix/Modelo2_Estado_Propuesto-ExperimentManager.htm)
+- Estado actual (1 lote/día): [`modelo1-estado-actual.spp`](simulacion-tecnomatix/modelo1-estado-actual.spp)
+- Estado propuesto (2 lotes/día, mezcla de 10 lotes en 5 días): [`modelo2-estado-propuesto.spp`](simulacion-tecnomatix/modelo2-estado-propuesto.spp)
+- Reporte de sensibilidad (ExperimentManager): [`modelo2-estado-propuesto-experiment-manager.htm`](simulacion-tecnomatix/modelo2-estado-propuesto-experiment-manager.htm)
 
 ---
 

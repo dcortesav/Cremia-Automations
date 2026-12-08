@@ -2,7 +2,7 @@
 
 > **Línea:** 2 – Quesos · **Lote base:** 5.000 L de leche → 666,7 kg de queso campesino
 > **Referencias:** QC-250 (cuña de 250 g), QC-1K (1 kg) y QC-3K (bloque de 3 kg)
-> **Base documental:** `Receta_y_Parametros_Queso.md`
+> **Base documental:** `receta-y-parametros-queso.md`
 > **Situación inicial supuesta:**
 > - 2 tinas de 5.000 L trabajando escalonadas.
 > - 2 prensas neumáticas de 200 kg por ciclo, con carga y volteo manual.

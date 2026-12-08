@@ -179,7 +179,7 @@ graph TD
 
 ## 6. Referencias
 
-- `Proceso_Queso_Campesino.md`: materias primas, maquinaria, etapas y parámetros del proceso (documento base).
+- `proceso-queso-campesino.md`: materias primas, maquinaria, etapas y parámetros del proceso (documento base).
 - Project Management Institute, *PMBOK Guide* (EDT/WBS, cuenta de control y paquete de trabajo).
 - Decreto 616 de 2006; ICONTEC NTC 750; Resolución 2674 de 2013; Resolución 5109 de 2005.
 - Tetra Pak, *Dairy Processing Handbook*, cap. 14 (Cheese).

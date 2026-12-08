@@ -2,7 +2,7 @@
 
 > **Alcance:** información que la línea de kumis necesita para gestionar la producción (órdenes, lotes, recetas, cantidades, calidad, paradas, trazabilidad e indicadores) y su relación conceptual con los sistemas MES y ERP según ISA-95.
 
-> **Documentos relacionados:** `PID_Kumis.md` (instrumentos) y `Proceso_Kumis.md` (proceso, recetas y lotes).
+> **Documentos relacionados:** `pid-kumis.md` (instrumentos) y `proceso-kumis.md` (proceso, recetas y lotes).
 
 ---
 

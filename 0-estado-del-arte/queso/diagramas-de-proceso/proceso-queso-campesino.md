@@ -367,9 +367,9 @@ Producción de Queso Fresco (Línea 2)
 
 ## 10.1 P&ID de la línea
 
-Plano P&ID-L2-001 (ANSI/ISA-5.1): recepción y almacenamiento de leche, tratamiento térmico compartido, quesería y suero. La lista de equipos, el índice de 34 instrumentos y válvulas y los lazos de control están en [PID_Queso.md](../diagramas-de-instrumentacion/PID_Queso.md).
+Plano P&ID-L2-001 (ANSI/ISA-5.1): recepción y almacenamiento de leche, tratamiento térmico compartido, quesería y suero. La lista de equipos, el índice de 34 instrumentos y válvulas y los lazos de control están en [pid-queso.md](../diagramas-de-instrumentacion/pid-queso.md).
 
-![P&ID Línea 2 Queso campesino](../diagramas-de-instrumentacion/PID_Queso.svg)
+![P&ID Línea 2 Queso campesino](../diagramas-de-instrumentacion/pid-queso.svg)
 
 | Lazo | Variable controlada | Variable manipulada | Observación |
 |---|---|---|---|

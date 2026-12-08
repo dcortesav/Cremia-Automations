@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import modelo  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
-SALIDA = RAIZ / "3-planeacion-y-evaluacion-del-proyecto" / "Presupuesto_TDI_Yogur.xlsx"
+SALIDA = RAIZ / "3-planeacion-y-evaluacion-del-proyecto" / "presupuesto-tdi-yogur.xlsx"
 
 # --------------------------------------------------------------------------- estilo
 FUENTE = "Arial"

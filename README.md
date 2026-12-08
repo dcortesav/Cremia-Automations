@@ -51,7 +51,7 @@ La transformación incluye a las personas: no hay despidos, el segundo lote crea
 - **Qué recibe la planta.** Una licencia perpetua de Studio 5000 a su nombre, para que La Hacienda pueda abrir, diagnosticar y respaldar el programa del PLC sin depender de Cremia.
 - **Condición para firmar.** Cartas de intención de los distribuidores por al menos el 90 % del volumen de vasos, porque la viabilidad depende de esas referencias.
 
-El presupuesto completo, con fórmulas y gráficos, está en [`Presupuesto_TDI_Yogur.xlsx`](3-planeacion-y-evaluacion-del-proyecto/Presupuesto_TDI_Yogur.xlsx).
+El presupuesto completo, con fórmulas y gráficos, está en [`presupuesto-tdi-yogur.xlsx`](3-planeacion-y-evaluacion-del-proyecto/presupuesto-tdi-yogur.xlsx).
 
 ## Estructura del repositorio
 
@@ -60,7 +60,7 @@ El presupuesto completo, con fórmulas y gráficos, está en [`Presupuesto_TDI_Y
 | [`0-estado-del-arte`](0-estado-del-arte) | Estado del arte de las tres líneas y justificación de la línea de yogur; análisis exploratorio de las líneas de queso campesino y kumis |
 | [`1-transformacion-digital-industrial`](1-transformacion-digital-industrial) | Parámetros de proceso, recetas y lotes, modelos ISA-88, arquitectura ISA-95, flujo de información OT/IT, equipos e instrumentación, plataforma Cremia MES/ERP con SCADA en Node-RED y justificación de la celda robotizada R-501 |
 | [`2-gestion-y-evaluacion-de-la-produccion`](2-gestion-y-evaluacion-de-la-produccion) | Tiempos y capacidades, VSM del estado actual y del propuesto, simulación en Tecnomatix Plant Simulation (modelos `.spp`, KPIs y análisis de sensibilidad) y necesidades de información del MES y del ERP |
-| [`3-planeacion-y-evaluacion-del-proyecto`](3-planeacion-y-evaluacion-del-proyecto) | Empresa, EDT del proyecto, [EDT del proceso productivo](3-planeacion-y-evaluacion-del-proyecto/EDTs/Proceso/EDT_Proceso_Yogur.md), cronograma, presupuesto (también en Excel), análisis económico, propuesta de valor y gestión del cambio |
+| [`3-planeacion-y-evaluacion-del-proyecto`](3-planeacion-y-evaluacion-del-proyecto) | Empresa, EDT del proyecto, [EDT del proceso productivo](3-planeacion-y-evaluacion-del-proyecto/edts/proceso/edt-proceso-yogur.md), cronograma, presupuesto (también en Excel), análisis económico, propuesta de valor y gestión del cambio |
 | [`herramientas`](herramientas) | Fuente única de cifras (`parametros.yaml`), modelo de producción, programa diario y finanzas, generadores de tablas, gráficos y Excel, y verificador de consistencia |
 | [`docs`](docs) | Página web del proyecto |
 

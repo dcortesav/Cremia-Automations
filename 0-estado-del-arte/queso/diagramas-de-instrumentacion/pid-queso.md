@@ -2,9 +2,9 @@
 
 > **Plano:** P&ID-L2-001 · Rev. A · Norma ANSI/ISA-5.1
 > **Alcance:** recepción y almacenamiento de leche (área 100, compartida), tratamiento térmico (área 150, compartida), quesería (área 200) y manejo de suero (área 300). Desde el desmoldeo, las operaciones son discretas (oreo, porcionado, empaque, inspección y paletizado) y se representan en el diagrama de flujo del proceso.
-> **Archivo:** `PID_Queso.svg` (plano vectorial).
+> **Archivo:** `pid-queso.svg` (plano vectorial).
 
-![P&ID Línea 2 Queso campesino](PID_Queso.svg)
+![P&ID Línea 2 Queso campesino](pid-queso.svg)
 
 ---
 
@@ -34,7 +34,7 @@
 | ML-201 | Moldeadora por peso | 200 | Multicabezal con celdas de carga; moldes de 1 kg (QC-1K) o 3 kg (QC-250, QC-3K) |
 | PR-201…204 | Prensas neumáticas con volteo automático | 200 | 200 kg por ciclo cada una; 1,5–3 bar |
 
-> **Nota (actual vs. propuesto):** la lista de equipos de la quesería corresponde a la línea **propuesta** — 4 prensas PR-201…204 con volteo automático y moldeadora multicabezal ML-201; el oreo, el empaque y el paletizado son operaciones discretas descritas en el diagrama de flujo del proceso. La **situación inicial** (2 prensas, moldeo manual y cuarto de oreo) se describe en `Cuello_de_Botella_Queso.md` y `VSM_e_Indicadores_Queso.md`.
+> **Nota (actual vs. propuesto):** la lista de equipos de la quesería corresponde a la línea **propuesta** — 4 prensas PR-201…204 con volteo automático y moldeadora multicabezal ML-201; el oreo, el empaque y el paletizado son operaciones discretas descritas en el diagrama de flujo del proceso. La **situación inicial** (2 prensas, moldeo manual y cuarto de oreo) se describe en `cuello-de-botella-queso.md` y `vsm-e-indicadores-queso.md`.
 
 ---
 

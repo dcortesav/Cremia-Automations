@@ -1,9 +1,9 @@
 """Genera los gráficos financieros de la propuesta económica a partir de herramientas/modelo.py.
 
 Escribe en 3-planeacion-y-evaluacion-del-proyecto/imagenes/:
-  - inversion_composicion.png: en qué se invierte (cinco grupos de la tabla capex_grupos);
-  - flujo_de_caja.png: flujo anual después de impuestos y flujo acumulado;
-  - sensibilidad_vpn.png: VPN después de impuestos en cada escenario de sensibilidad.
+  - inversion-composicion.png: en qué se invierte (cinco grupos de la tabla capex_grupos);
+  - flujo-de-caja.png: flujo anual después de impuestos y flujo acumulado;
+  - sensibilidad-vpn.png: VPN después de impuestos en cada escenario de sensibilidad.
 
 Como las cifras salen del modelo, los gráficos se regeneran cada vez que cambia parametros.yaml.
 
@@ -92,7 +92,7 @@ def grafico_inversion(r):
     ax.tick_params(axis="y", length=0)
     ax.set_title(f"¿En qué se invierten los COP {m(total)} millones?")
     _nota(fig, "Fuente: herramientas/modelo.py. Valores sin IVA.")
-    return _guardar(fig, "inversion_composicion.png")
+    return _guardar(fig, "inversion-composicion.png")
 
 
 def grafico_flujo(r):
@@ -129,7 +129,7 @@ def grafico_flujo(r):
     ax.set_title("Flujo de caja después de impuestos")
     _nota(fig, f"El año 5 incluye el valor residual de los equipos (COP {m(b['residual'])} millones) y la "
                f"recuperación del capital de trabajo (COP {m(b['ct_pleno'])} millones).\nFuente: herramientas/modelo.py.")
-    return _guardar(fig, "flujo_de_caja.png")
+    return _guardar(fig, "flujo-de-caja.png")
 
 
 CORTOS = {
@@ -179,7 +179,7 @@ def grafico_sensibilidad(r):
     ax.set_title("VPN después de impuestos en cada escenario")
     _nota(fig, "Barras naranjas: el proyecto destruye valor (VPN negativo). Barra oscura: escenario base.\n"
                "Fuente: herramientas/modelo.py.")
-    return _guardar(fig, "sensibilidad_vpn.png")
+    return _guardar(fig, "sensibilidad-vpn.png")
 
 
 def main():

@@ -8,13 +8,13 @@
 
 | Versión | Archivo | Uso |
 |---|---|---|
-| Horizontal sobre fondo claro | `logo_horizontal.svg` | Página web, documentos e informes |
-| Horizontal sobre fondo oscuro | `logo_horizontal_oscuro.svg` | Encabezados, presentaciones y video |
+| Horizontal sobre fondo claro | `logo-horizontal.svg` | Página web, documentos e informes |
+| Horizontal sobre fondo oscuro | `logo-horizontal-oscuro.svg` | Encabezados, presentaciones y video |
 | Isotipo | `isotipo.svg` | Ícono de la página, cajetines de planos y HMI |
 
-![Logo horizontal](logo_horizontal.svg)
+![Logo horizontal](logo-horizontal.svg)
 
-![Logo horizontal sobre fondo oscuro](logo_horizontal_oscuro.svg)
+![Logo horizontal sobre fondo oscuro](logo-horizontal-oscuro.svg)
 
 ![Isotipo](isotipo.svg)
 
@@ -36,4 +36,4 @@
 | Crema | `#f6f1e3` |
 | Tipografía | Segoe UI (o Arial como respaldo), peso 700 para el nombre y 600 para el descriptor |
 
-Los archivos se regeneran con `node generar_logo.js`.
+Los archivos se regeneran con `node generar-logo.js`.

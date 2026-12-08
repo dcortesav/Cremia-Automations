@@ -2,7 +2,7 @@
 
 > **Línea:** 3 – Kumis · **Lote base:** 2.000 L (2.060 kg) por fermentador
 > **Referencias:** KU-200 (vaso de 200 g), KU-1L (botella de 1 L) y KU-NAT (bolsa de 1 kg natural)
-> **Base documental:** `Receta_y_Parametros_Kumis.md`
+> **Base documental:** `receta-y-parametros-kumis.md`
 > **Situación inicial supuesta:**
 > - 3 fermentadores de 2.000 L en una sala aislada con presión positiva.
 > - Formulación en un solo tanque de 2.500 L con dosificación manual de sacos y un Triblender.
@@ -14,7 +14,7 @@
 >
 > Estos supuestos forman parte de la propuesta inicial de ingeniería de la línea de kumis.
 
-> **Nota de encuadre antes/después.** La «situación inicial» descrita aquí (3 fermentadores, operación manual) es el punto de partida supuesto para el análisis de capacidad. La documentación de diseño (`Proceso_Kumis.md`, `PID_Kumis.md`, `Receta_y_Parametros_Kumis.md`) describe la línea **propuesta**, que ya incorpora 5 fermentadores (FM-501…505), túnel de enfriamiento y automatización.
+> **Nota de encuadre antes/después.** La «situación inicial» descrita aquí (3 fermentadores, operación manual) es el punto de partida supuesto para el análisis de capacidad. La documentación de diseño (`proceso-kumis.md`, `pid-kumis.md`, `receta-y-parametros-kumis.md`) describe la línea **propuesta**, que ya incorpora 5 fermentadores (FM-501…505), túnel de enfriamiento y automatización.
 
 ---
 
@@ -84,7 +84,7 @@ El **envasado del vaso de 200 g** es el segundo recurso más cargado (143 min po
 | kg de kumis por turno | 2.583 |
 | Cumplimiento de la demanda (4 lotes/día) | 63 % |
 
-Con otras pérdidas habituales: los lotes perdidos por bacteriófagos o acidez fuera de rango, y las paradas de la sala de fermentación, reducen la disponibilidad al 88 % (véanse los indicadores en `Informacion_MES_ERP_Kumis.md`).
+Con otras pérdidas habituales: los lotes perdidos por bacteriófagos o acidez fuera de rango, y las paradas de la sala de fermentación, reducen la disponibilidad al 88 % (véanse los indicadores en `informacion-mes-erp-kumis.md`).
 
 ---
 

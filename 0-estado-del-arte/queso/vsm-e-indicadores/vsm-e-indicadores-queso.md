@@ -2,7 +2,7 @@
 
 > **Alcance:** mapa de flujo de valor (VSM) actual y propuesto de la línea de queso campesino, con los indicadores de producción antes y después de la propuesta de automatización.
 
-> **Base documental:** `Receta_y_Parametros_Queso.md` y `Cuello_de_Botella_Queso.md` (tiempos por estación). Las fórmulas son las del módulo *Gestión de Producción Automatizada* del curso de APM.
+> **Base documental:** `receta-y-parametros-queso.md` y `cuello-de-botella-queso.md` (tiempos por estación). Las fórmulas son las del módulo *Gestión de Producción Automatizada* del curso de APM.
 
 > **Nota:** la demanda, las disponibilidades y las tasas de calidad son supuestos de la propuesta inicial para el estudio exploratorio de la línea de queso campesino.
 
@@ -23,7 +23,7 @@
 
 ## 2. VSM actual
 
-![VSM actual](VSM_Queso_Actual.svg)
+![VSM actual](vsm-queso-actual.svg)
 
 **Lectura del mapa:**
 
@@ -34,7 +34,7 @@
 
 ## 3. VSM propuesto
 
-![VSM propuesto](VSM_Queso_Propuesto.svg)
+![VSM propuesto](vsm-queso-propuesto.svg)
 
 **Cambios frente al mapa actual:**
 

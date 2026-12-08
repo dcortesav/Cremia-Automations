@@ -182,7 +182,7 @@ El cliente paga por hitos verificables:
 
 **Dónde está el detalle.**
 
-- Presupuesto, flujo de caja e indicadores financieros: [`Propuesta_Economica_y_Comercial.md`](../Propuesta_Economica_y_Comercial.md) y [`Presupuesto_TDI_Yogur.xlsx`](../Presupuesto_TDI_Yogur.xlsx).
-- Plan de trabajo: [`4_EDT_Proyecto_TDI_Yogur.md`](../EDTs/Proyecto/4_EDT_Proyecto_TDI_Yogur.md) y [`Cronograma_Proyecto_TDI_Yogur.md`](../Cronograma_Proyecto_TDI_Yogur.md).
-- Software: [`Plataforma_MES_ERP_y_SCADA.md`](../../1-transformacion-digital-industrial/Plataforma_MES_ERP_y_SCADA.md).
-- Beneficios para los dueños y plan de gestión del cambio: [`Propuesta_de_valor_y_gestion_del_cambio.md`](../Propuesta_de_valor_y_gestion_del_cambio.md).
+- Presupuesto, flujo de caja e indicadores financieros: [`propuesta-economica-y-comercial.md`](../propuesta-economica-y-comercial.md) y [`presupuesto-tdi-yogur.xlsx`](../presupuesto-tdi-yogur.xlsx).
+- Plan de trabajo: [`edt-proyecto-tdi-yogur.md`](../edts/proyecto/edt-proyecto-tdi-yogur.md) y [`cronograma-proyecto-tdi-yogur.md`](../cronograma-proyecto-tdi-yogur.md).
+- Software: [`plataforma-mes-erp-y-scada.md`](../../1-transformacion-digital-industrial/plataforma-mes-erp-y-scada.md).
+- Beneficios para los dueños y plan de gestión del cambio: [`propuesta-de-valor-y-gestion-del-cambio.md`](../propuesta-de-valor-y-gestion-del-cambio.md).

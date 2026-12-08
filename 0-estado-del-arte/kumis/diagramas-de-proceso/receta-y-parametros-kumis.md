@@ -3,7 +3,7 @@
 > **Línea:** 3 – Kumis · **Producto:** kumis (leche fermentada mesófila, de textura cremosa y sabor ácido-dulce)
 > **Referencias:** KU-200 (vaso de 200 g), KU-1L (botella PEAD de 1 L) y KU-NAT (bolsa de 1 kg, natural sin azúcar)
 > **Lote base:** 2.000 L (2.060 kg) por fermentador
-> **Base documental:** `Proceso_Kumis.md` (incluye el EDT de producción en su §8)
+> **Base documental:** `proceso-kumis.md` (incluye el EDT de producción en su §8)
 > **Nota:** los parámetros de proceso provienen de la búsqueda y el análisis del sector lácteo. Constituyen la propuesta inicial de ingeniería para la línea de kumis.
 
 ---

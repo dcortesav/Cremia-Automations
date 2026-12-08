@@ -5,14 +5,14 @@ Entregables de la línea de yogur (versión vigente, diciembre de 2026).
 | Entregable | Documento |
 | --- | --- |
 | Estado del arte de las tres líneas y justificación de la línea de yogur | [`estado-del-arte-y-justificacion-de-eleccion.md`](../0-estado-del-arte/estado-del-arte-y-justificacion-de-eleccion.md) |
-| Parámetros de proceso: temperaturas, tiempos y velocidades | [`Parametros de proceso.md`](Parametros%20de%20proceso.md) |
-| Recetas y lotes según ISA-88, con el programa diario de dos lotes | [`Recetas_y_Lotes_ISA88.md`](Recetas_y_Lotes_ISA88.md) |
-| Modelo físico y modelo procedimental ISA-88 | [`Modelo_ISA88_Linea_Yogur.md`](Modelo_ISA88_Linea_Yogur.md) |
-| Arquitectura de automatización ISA-95 | [`2_Arquitectura_ISA95.md`](2_Arquitectura_ISA95.md) |
-| Flujo de información entre OT e IT | [`1_Flujo_Informacion_OT_IT.md`](1_Flujo_Informacion_OT_IT.md) |
-| Equipos, sensores, actuadores, variables, estrategia de control y comunicaciones | [`Equipos_Sensores_Actuadores_Variables_Comunicaciones.md`](Equipos_Sensores_Actuadores_Variables_Comunicaciones.md) |
-| Plataforma Cremia MES/ERP en Huawei Cloud y SCADA en Node-RED: diseño, continuidad y costo | [`Plataforma_MES_ERP_y_SCADA.md`](Plataforma_MES_ERP_y_SCADA.md) |
-| Justificación técnica y económica de la celda robotizada R-501 (diseño completo y etapa posterior) | [`Justificacion_Celda_Robotizada_R501.md`](Justificacion_Celda_Robotizada_R501.md) |
+| Parámetros de proceso: temperaturas, tiempos y velocidades | [`parametros-de-proceso.md`](parametros-de-proceso.md) |
+| Recetas y lotes según ISA-88, con el programa diario de dos lotes | [`recetas-y-lotes-isa88.md`](recetas-y-lotes-isa88.md) |
+| Modelo físico y modelo procedimental ISA-88 | [`modelo-isa88-linea-yogur.md`](modelo-isa88-linea-yogur.md) |
+| Arquitectura de automatización ISA-95 | [`arquitectura-isa95.md`](arquitectura-isa95.md) |
+| Flujo de información entre OT e IT | [`flujo-informacion-ot-it.md`](flujo-informacion-ot-it.md) |
+| Equipos, sensores, actuadores, variables, estrategia de control y comunicaciones | [`equipos-sensores-actuadores-variables-comunicaciones.md`](equipos-sensores-actuadores-variables-comunicaciones.md) |
+| Plataforma Cremia MES/ERP en Huawei Cloud y SCADA en Node-RED: diseño, continuidad y costo | [`plataforma-mes-erp-y-scada.md`](plataforma-mes-erp-y-scada.md) |
+| Justificación técnica y económica de la celda robotizada R-501 (diseño completo y etapa posterior) | [`justificacion-celda-robotizada-r501.md`](justificacion-celda-robotizada-r501.md) |
 
 ## Decisiones de diseño vigentes
 

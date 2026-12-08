@@ -5,7 +5,7 @@
 
 > **Alcance:** proceso productivo de la línea de yogur con la propuesta implementada, para las tres referencias: YB-200 (bolsa de 200 ml), YV-150 (vaso de 150 ml con preparado de fruta al 8 %) y YV-300 (vaso de 300 ml con trozos de fruta al 12 %). Lote de 550 L de leche cruda y dos lotes por día. Los equipos, las etiquetas y las unidades U1 a U8 son las del modelo físico ISA-88 y del inventario de equipos; las cantidades y los parámetros son los del documento de recetas y lotes.
 
-Esta EDT descompone el **producto** (el yogur que sale de la línea), no el proyecto. La EDT del proyecto, con las horas de ingeniería y el cronograma, está en [`EDTs/Proyecto`](../Proyecto/4_EDT_Proyecto_TDI_Yogur.md).
+Esta EDT descompone el **producto** (el yogur que sale de la línea), no el proyecto. La EDT del proyecto, con las horas de ingeniería y el cronograma, está en [`edts/proyecto`](../proyecto/edt-proyecto-tdi-yogur.md).
 
 ---
 

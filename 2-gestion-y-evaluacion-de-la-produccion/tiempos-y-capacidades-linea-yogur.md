@@ -15,11 +15,11 @@ Para el estado actual se identificaron todas las operaciones de la fabricación 
 
 ### Diagrama de bloques del proceso
 
-![Diagrama de bloques del proceso](imagenes/diagrama_de_bloques.png)
+![Diagrama de bloques del proceso](imagenes/diagrama-de-bloques.png)
 
 ### Diagrama de flujo
 
-![Diagrama de flujo](imagenes/diagrama_de_flujo.png)
+![Diagrama de flujo](imagenes/diagrama-de-flujo.png)
 
 ### Cursograma analítico del estado actual
 

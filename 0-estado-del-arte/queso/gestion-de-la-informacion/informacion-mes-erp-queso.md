@@ -2,7 +2,7 @@
 
 > **Alcance:** información que la línea de queso campesino necesita para gestionar la producción (órdenes, lotes, recetas, cantidades, calidad, paradas, trazabilidad e indicadores) y su relación conceptual con los sistemas MES y ERP según ISA-95.
 
-> **Documentos relacionados:** `Modelo_ISA88_Queso.md` (recetas y lotes), `PID_Queso.md` (instrumentos) y `VSM_e_Indicadores_Queso.md` (indicadores).
+> **Documentos relacionados:** `modelo-isa88-queso.md` (recetas y lotes), `pid-queso.md` (instrumentos) y `vsm-e-indicadores-queso.md` (indicadores).
 
 ---
 

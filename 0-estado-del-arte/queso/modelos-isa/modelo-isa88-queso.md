@@ -2,7 +2,7 @@
 
 > **Alcance:** modelo físico, modelo procedimental y recetas de la línea de queso campesino, según ANSI/ISA-88.01 (IEC 61512-1). Cubre la celda de proceso de quesería y las unidades compartidas de recepción y tratamiento térmico que la alimentan.
 
-> **Documentos relacionados:** `Proceso_Queso_Campesino.md`, `Receta_y_Parametros_Queso.md` y `PID_Queso.md`.
+> **Documentos relacionados:** `proceso-queso-campesino.md`, `receta-y-parametros-queso.md` y `pid-queso.md`.
 
 ---
 
@@ -16,7 +16,7 @@
 | Celda de proceso | **CP-200 Elaboración de queso campesino** |
 | Unidad | Ver tabla 1.1 |
 | Módulo de equipo | Ver tabla 1.2 |
-| Módulo de control | Lazos e instrumentos del P&ID (`PID_Queso.md`) |
+| Módulo de control | Lazos e instrumentos del P&ID (`pid-queso.md`) |
 
 ```mermaid
 graph TD
@@ -65,7 +65,7 @@ graph TD
 | U-501 | Encajonadora y robot paletizador | 10 cajas/min | Discreta (compartida) |
 | U-502 | Cámara de producto terminado | 2–6 °C | Almacenamiento (compartida) |
 
-> **Nota (actual vs. propuesto):** las capacidades de este modelo físico (p. ej., U-204 con 800 kg por ciclo y U-203 con moldeadora automática) corresponden a la línea **propuesta**; la situación inicial (2 prensas y moldeo manual) se analiza en `Cuello_de_Botella_Queso.md`.
+> **Nota (actual vs. propuesto):** las capacidades de este modelo físico (p. ej., U-204 con 800 kg por ciclo y U-203 con moldeadora automática) corresponden a la línea **propuesta**; la situación inicial (2 prensas y moldeo manual) se analiza en `cuello-de-botella-queso.md`.
 
 ### 1.2 Módulos de equipo y de control de la unidad U-201 (tina quesera)
 

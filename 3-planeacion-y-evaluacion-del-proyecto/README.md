@@ -4,13 +4,13 @@ Entregables del proyecto para la línea de yogur (versión vigente, diciembre de
 
 | Entregable | Documento |
 | :--- | :--- |
-| Propuesta empresarial: roles, contribuciones, salarios, margen y modelo de negocio | [`empresa/Propuesta_Empresarial.md`](empresa/Propuesta_Empresarial.md) |
-| Propuesta económica y comercial: presupuesto, flujo de caja, indicadores y oferta | [`Propuesta_Economica_y_Comercial.md`](Propuesta_Economica_y_Comercial.md) |
-| Presupuesto en Excel: supuestos, inversión, ingeniería, producción, operación, flujo de caja, sensibilidad y financiación, con fórmulas y gráficos | [`Presupuesto_TDI_Yogur.xlsx`](Presupuesto_TDI_Yogur.xlsx) |
-| Propuesta de valor y gestión del cambio | [`Propuesta_de_valor_y_gestion_del_cambio.md`](Propuesta_de_valor_y_gestion_del_cambio.md) |
-| EDT del proyecto | [`EDTs/Proyecto/4_EDT_Proyecto_TDI_Yogur.md`](EDTs/Proyecto/4_EDT_Proyecto_TDI_Yogur.md) |
-| Cronograma del proyecto (26 semanas) | [`Cronograma_Proyecto_TDI_Yogur.md`](Cronograma_Proyecto_TDI_Yogur.md) |
-| EDT del proceso de yogur | [`EDTs/Proceso/EDT_Proceso_Yogur.md`](EDTs/Proceso/EDT_Proceso_Yogur.md) |
+| Propuesta empresarial: roles, contribuciones, salarios, margen y modelo de negocio | [`empresa/propuesta-empresarial.md`](empresa/propuesta-empresarial.md) |
+| Propuesta económica y comercial: presupuesto, flujo de caja, indicadores y oferta | [`propuesta-economica-y-comercial.md`](propuesta-economica-y-comercial.md) |
+| Presupuesto en Excel: supuestos, inversión, ingeniería, producción, operación, flujo de caja, sensibilidad y financiación, con fórmulas y gráficos | [`presupuesto-tdi-yogur.xlsx`](presupuesto-tdi-yogur.xlsx) |
+| Propuesta de valor y gestión del cambio | [`propuesta-de-valor-y-gestion-del-cambio.md`](propuesta-de-valor-y-gestion-del-cambio.md) |
+| EDT del proyecto | [`edts/proyecto/edt-proyecto-tdi-yogur.md`](edts/proyecto/edt-proyecto-tdi-yogur.md) |
+| Cronograma del proyecto (26 semanas) | [`cronograma-proyecto-tdi-yogur.md`](cronograma-proyecto-tdi-yogur.md) |
+| EDT del proceso de yogur | [`edts/proceso/edt-proceso-yogur.md`](edts/proceso/edt-proceso-yogur.md) |
 | Acta del 26 de septiembre de 2026 | [`actas-de-reunion/2026-09-26.md`](actas-de-reunion/2026-09-26.md) |
 | Acta del 10 de octubre de 2026 | [`actas-de-reunion/2026-10-10.md`](actas-de-reunion/2026-10-10.md) |
 | Acta del 11 de octubre de 2026 | [`actas-de-reunion/2026-10-11.md`](actas-de-reunion/2026-10-11.md) |
@@ -47,7 +47,7 @@ Las actas registran las decisiones hasta el 11 de octubre de 2026. Para el cierr
 
 ## Carpetas
 
-- `EDTs`: estructuras de desglose del trabajo.
+- `edts`: estructuras de desglose del trabajo.
 - `imagenes`: gráficos financieros de composición de la inversión, flujo de caja y sensibilidad del VPN.
 - `empresa/logo`: logo de Cremia Automations.
 - `actas-de-reunion`: actas de reunión.

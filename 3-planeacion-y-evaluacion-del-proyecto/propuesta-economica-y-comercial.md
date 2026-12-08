@@ -277,7 +277,7 @@ La celda robotizada de encanastado y paletizado (robot ABB, unos COP 180 millone
 - **Valor evaluado:** el extremo alto de los dos rangos, USD 7.000 (COP 28,7 millones) y USD 2.000 al año (COP 8,2 millones), con USD 1 = COP 4.100.
 - **Tratamiento:** la licencia no lleva montaje ni mantenimiento preventivo y se deprecia a cinco años con el software. Su precio se confirma con el distribuidor de Rockwell Automation en la procura (paquete 1.4.1).
 
-La tabla siguiente detalla los 20 rubros y cómo se llega a la inversión total; el desglose de cotizaciones de referencia por rubro (proveedor, origen, moneda, Incoterm FOB/DDP, flete y nacionalización) se encuentra en la hoja `Cotizaciones` de [`Presupuesto_TDI_Yogur.xlsx`](Presupuesto_TDI_Yogur.xlsx):
+La tabla siguiente detalla los 20 rubros y cómo se llega a la inversión total; el desglose de cotizaciones de referencia por rubro (proveedor, origen, moneda, Incoterm FOB/DDP, flete y nacionalización) se encuentra en la hoja `Cotizaciones` de [`presupuesto-tdi-yogur.xlsx`](presupuesto-tdi-yogur.xlsx):
 
 <!-- tabla:capex -->
 | N.º | Rubro tecnológico o maquinaria cotizada | Valor estimado (millones de COP) |
@@ -327,7 +327,7 @@ Agrupada por tipo de gasto, la inversión se reparte así:
 | **Total** | | **1.495,5** | **100 %** |
 <!-- /tabla:capex_grupos -->
 
-![Composición de la inversión por grupo de gasto](imagenes/inversion_composicion.png)
+![Composición de la inversión por grupo de gasto](imagenes/inversion-composicion.png)
 
 Los valores de los equipos son estimaciones de orden de magnitud, hechas con catálogos y cotizaciones de referencia de proveedores del sector lácteo. La cotización formal de cada rubro es parte del paquete de procura de la EDT (1.4.1).
 
@@ -460,7 +460,7 @@ Valores en millones de COP:
 
 El gráfico muestra lo mismo en forma visual: las barras son el flujo de cada año y la línea, el acumulado. La inversión se recupera cuando la línea cruza el cero, cerca del final del año 4.
 
-![Flujo de caja anual y acumulado después de impuestos](imagenes/flujo_de_caja.png)
+![Flujo de caja anual y acumulado después de impuestos](imagenes/flujo-de-caja.png)
 
 ## 9. Indicadores financieros
 
@@ -514,7 +514,7 @@ El volumen se expresa como el porcentaje de la producción de la propuesta que e
 | Solo preparación y bolsas: 600 lotes de YB-200 sin línea de vasos (inversión de 1.205,6) | −310,0 | 6,6 % | 4,6 años |
 <!-- /tabla:sensibilidad -->
 
-![VPN después de impuestos en cada escenario de sensibilidad](imagenes/sensibilidad_vpn.png)
+![VPN después de impuestos en cada escenario de sensibilidad](imagenes/sensibilidad-vpn.png)
 
 **Qué nos dice la tabla.**
 

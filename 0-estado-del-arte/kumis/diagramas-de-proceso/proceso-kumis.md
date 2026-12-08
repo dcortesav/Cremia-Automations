@@ -107,7 +107,7 @@ Leche ≈1.829 kg + azúcar ≈175 kg + LPD ≈52 kg + pectina ≈3 kg + esencia
 
 ## 3. Maquinaria y equipos
 
-El tag es el del P&ID (`PID_Kumis.md`). Los equipos marcados con **(P)** son propuestas de este equipo que no figuran en la propuesta inicial.
+El tag es el del P&ID (`pid-kumis.md`). Los equipos marcados con **(P)** son propuestas de este equipo que no figuran en la propuesta inicial.
 
 | # | Área | Equipo | Tag | Función | Instrumentación y actuadores principales |
 |---|---|---|---|---|---|
@@ -141,7 +141,7 @@ El tag es el del P&ID (`PID_Kumis.md`). Los equipos marcados con **(P)** son pro
 | E28 | Frío | Cámara frigorífica de 2–4 °C | CF-701 | Maduración de 24 a 48 h | Temperatura y humedad |
 | E29 | Servicios | Central CIP con mix-proof | CIP-901 | Limpieza automática | Conductividad, turbidez, temperatura, caudal |
 
-> **Equipos del P&ID no listados aquí:** el P&ID incluye además las bombas P-102 (alimentación a tratamiento), P-401 (alimentación del Triblender) y P-402 (alimentación del pasteurizador), que se omiten en esta tabla para no duplicar la lista (ver `PID_Kumis.md` §2).
+> **Equipos del P&ID no listados aquí:** el P&ID incluye además las bombas P-102 (alimentación a tratamiento), P-401 (alimentación del Triblender) y P-402 (alimentación del pasteurizador), que se omiten en esta tabla para no duplicar la lista (ver `pid-kumis.md` §2).
 
 ---
 
@@ -376,13 +376,13 @@ Producción de Kumis (Línea 3)
 
 ## 10.1 P&ID de la línea
 
-Planos P&ID-L3-001 y P&ID-L3-002 (ANSI/ISA-5.1), en dos hojas: recepción, estandarización, formulación y tratamiento térmico (hoja 1); fermentación, envasado, fin de línea y maduración (hoja 2). La lista de equipos, el índice de 58 instrumentos y válvulas y los lazos de control están en [PID_Kumis.md](../diagramas-de-instrumentacion/PID_Kumis.md).
+Planos P&ID-L3-001 y P&ID-L3-002 (ANSI/ISA-5.1), en dos hojas: recepción, estandarización, formulación y tratamiento térmico (hoja 1); fermentación, envasado, fin de línea y maduración (hoja 2). La lista de equipos, el índice de 58 instrumentos y válvulas y los lazos de control están en [pid-kumis.md](../diagramas-de-instrumentacion/pid-kumis.md).
 
-![P&ID Línea 3 Kumis, hoja 1](../diagramas-de-instrumentacion/imagenes/PID_Kumis_Hoja1.svg)
+![P&ID Línea 3 Kumis, hoja 1](../diagramas-de-instrumentacion/imagenes/pid-kumis-hoja1.svg)
 
-![P&ID Línea 3 Kumis, hoja 2](../diagramas-de-instrumentacion/imagenes/PID_Kumis_Hoja2.svg)
+![P&ID Línea 3 Kumis, hoja 2](../diagramas-de-instrumentacion/imagenes/pid-kumis-hoja2.svg)
 
-La tabla siguiente resume los lazos principales; el listado completo (12 lazos) está en `PID_Kumis.md` §4.
+La tabla siguiente resume los lazos principales; el listado completo (12 lazos) está en `pid-kumis.md` §4.
 
 | Lazo | Variable controlada | Variable manipulada | Observación |
 |---|---|---|---|

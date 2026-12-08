@@ -10,11 +10,11 @@ Documentación de ingeniería de la línea 3 (kumis), leche fermentada mesófila
 
 | Carpeta | Documento | Contenido |
 |---|---|---|
-| [`diagramas-de-instrumentacion/`](diagramas-de-instrumentacion) | [`PID_Kumis.md`](diagramas-de-instrumentacion/PID_Kumis.md) | P&ID (ANSI/ISA-5.1) en dos hojas: equipos, índice de instrumentos, lazos de control y notas de diseño |
-| [`diagramas-de-proceso/`](diagramas-de-proceso) | [`Proceso_Kumis.md`](diagramas-de-proceso/Proceso_Kumis.md) | Proceso de producción: materia prima, maquinaria, secuencia, DOP, cursograma, EDT, puntos de control y recursos compartidos |
-| | [`Receta_y_Parametros_Kumis.md`](diagramas-de-proceso/Receta_y_Parametros_Kumis.md) | Receta, dosificación y parámetros de proceso por referencia |
-| | [`Cuello_de_Botella_Kumis.md`](diagramas-de-proceso/Cuello_de_Botella_Kumis.md) | Análisis de capacidad y propuesta de mejora de la línea |
-| [`gestion-de-la-informacion/`](gestion-de-la-informacion) | [`Informacion_MES_ERP_Kumis.md`](gestion-de-la-informacion/Informacion_MES_ERP_Kumis.md) | Necesidades de información de la línea y su relación con MES y ERP según ISA-95 |
+| [`diagramas-de-instrumentacion/`](diagramas-de-instrumentacion) | [`pid-kumis.md`](diagramas-de-instrumentacion/pid-kumis.md) | P&ID (ANSI/ISA-5.1) en dos hojas: equipos, índice de instrumentos, lazos de control y notas de diseño |
+| [`diagramas-de-proceso/`](diagramas-de-proceso) | [`proceso-kumis.md`](diagramas-de-proceso/proceso-kumis.md) | Proceso de producción: materia prima, maquinaria, secuencia, DOP, cursograma, EDT, puntos de control y recursos compartidos |
+| | [`receta-y-parametros-kumis.md`](diagramas-de-proceso/receta-y-parametros-kumis.md) | Receta, dosificación y parámetros de proceso por referencia |
+| | [`cuello-de-botella-kumis.md`](diagramas-de-proceso/cuello-de-botella-kumis.md) | Análisis de capacidad y propuesta de mejora de la línea |
+| [`gestion-de-la-informacion/`](gestion-de-la-informacion) | [`informacion-mes-erp-kumis.md`](gestion-de-la-informacion/informacion-mes-erp-kumis.md) | Necesidades de información de la línea y su relación con MES y ERP según ISA-95 |
 
 ## Planos P&ID
 

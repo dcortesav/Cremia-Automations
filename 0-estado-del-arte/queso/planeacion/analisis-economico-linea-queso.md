@@ -2,7 +2,7 @@
 
 > **Alcance:** flujo de caja e indicadores financieros (VPN, TIR, periodo de recuperación y relación beneficio/costo) de la automatización de la línea de queso campesino. Es el aporte de la línea 2 al análisis económico general del proyecto.
 
-> **Base documental:** `Presupuesto_Linea_Queso.md` (inversión) y `VSM_e_Indicadores_Queso.md` (producción antes y después).
+> **Base documental:** `presupuesto-linea-queso.md` (inversión) y `vsm-e-indicadores-queso.md` (producción antes y después).
 
 > **Nota:** el margen por kilogramo, la rampa de ventas y la tasa de descuento son supuestos de la propuesta inicial. La sección 5 muestra cómo cambian los resultados al variarlos.
 
@@ -12,14 +12,14 @@
 
 | Supuesto | Valor | Fuente |
 |---|---|---|
-| Inversión total | COP 2.832,5 millones | `Presupuesto_Linea_Queso.md` |
-| Producción conforme actual | 2.544 kg/día (2.650 kg con 96 % de calidad) | `VSM_e_Indicadores_Queso.md` |
-| Producción conforme propuesta | 4.597 kg/día (4.667 kg con 98,5 % de calidad) | `VSM_e_Indicadores_Queso.md` |
+| Inversión total | COP 2.832,5 millones | `presupuesto-linea-queso.md` |
+| Producción conforme actual | 2.544 kg/día (2.650 kg con 96 % de calidad) | `vsm-e-indicadores-queso.md` |
+| Producción conforme propuesta | 4.597 kg/día (4.667 kg con 98,5 % de calidad) | `vsm-e-indicadores-queso.md` |
 | Producción adicional | 2.053 kg/día → **615.900 kg/año** (300 días) | Diferencia |
 | Margen de contribución por kg adicional | COP 5.000 | Supuesto conservador |
 | Rampa de ventas del volumen adicional | 40 %, 60 %, 80 %, 100 % y 100 % en los años 1 a 5 | Supuesto |
 | Ahorro en mano de obra | 6 operarios por turno × 2 turnos × COP 2,8 millones/mes = COP 403,2 millones/año | VSM: de 14 a 8 operarios por turno |
-| Operación y mantenimiento | COP 141,6 millones/año (5 % de la inversión) | `Presupuesto_Linea_Queso.md` |
+| Operación y mantenimiento | COP 141,6 millones/año (5 % de la inversión) | `presupuesto-linea-queso.md` |
 | Horizonte de evaluación | 5 años | |
 | Tasa de descuento | 15 % anual | Supuesto |
 

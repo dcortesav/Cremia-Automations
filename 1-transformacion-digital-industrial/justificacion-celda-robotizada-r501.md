@@ -48,7 +48,7 @@ Lo que se difiere a una etapa posterior es la compra y la instalación, que qued
 
 ## 2. Evaluación etapa por etapa (U1 a U8)
 
-Según el modelo físico y procedimental ANSI/ISA-88 ([Modelo_ISA88_Linea_Yogur.md](Modelo_ISA88_Linea_Yogur.md)), la línea tiene ocho unidades, de U1 a U8. Esta sección explica por qué un robot no aporta valor en las siete primeras y por qué en U8 es prematuro con el régimen de 2 lotes/día (600 lotes/año y 6.505 unidades conformes/día en promedio).
+Según el modelo físico y procedimental ANSI/ISA-88 ([modelo-isa88-linea-yogur.md](modelo-isa88-linea-yogur.md)), la línea tiene ocho unidades, de U1 a U8. Esta sección explica por qué un robot no aporta valor en las siete primeras y por qué en U8 es prematuro con el régimen de 2 lotes/día (600 lotes/año y 6.505 unidades conformes/día en promedio).
 
 ### 2.1 Unidad por unidad
 
@@ -107,7 +107,7 @@ Es la única unidad donde un robot sería técnicamente posible, pero con 2 lote
 
 ## 3. Análisis económico
 
-La evaluación vigente está en [Propuesta_Economica_y_Comercial.md](../3-planeacion-y-evaluacion-del-proyecto/Propuesta_Economica_y_Comercial.md) y en `herramientas/resultados.md`, y se calcula con `herramientas/modelo.py`. Usa pesos de 2026 sin IVA, una tasa de descuento del 15 %, un impuesto de renta del 35 % y un horizonte de 5 años. Con los 20 rubros, la línea base es esta:
+La evaluación vigente está en [propuesta-economica-y-comercial.md](../3-planeacion-y-evaluacion-del-proyecto/propuesta-economica-y-comercial.md) y en `herramientas/resultados.md`, y se calcula con `herramientas/modelo.py`. Usa pesos de 2026 sin IVA, una tasa de descuento del 15 %, un impuesto de renta del 35 % y un horizonte de 5 años. Con los 20 rubros, la línea base es esta:
 
 | Concepto | Valor |
 | :--- | :--- |
@@ -201,7 +201,7 @@ flowchart LR
 
 ### 4.3 Integración OT: red EtherNet/IP y señales en el PLC-01
 
-La arquitectura de control ([Equipos_Sensores_Actuadores_Variables_Comunicaciones.md](Equipos_Sensores_Actuadores_Variables_Comunicaciones.md) y [2_Arquitectura_ISA95.md](2_Arquitectura_ISA95.md)) ya incluye las reservas de R-501 en el diseño completo:
+La arquitectura de control ([equipos-sensores-actuadores-variables-comunicaciones.md](equipos-sensores-actuadores-variables-comunicaciones.md) y [arquitectura-isa95.md](arquitectura-isa95.md)) ya incluye las reservas de R-501 en el diseño completo:
 
 | Recurso de control | Diseño completo | Conectado en el proyecto | Reservado para R-501 | Para qué sirve |
 | :--- | :--- | :--- | :--- | :--- |
@@ -220,7 +220,7 @@ La celda se diseña como celda cerrada de robot industrial, según ISO 10218-1, 
 
 ### 4.5 Simulación, análisis de riesgos y trazabilidad en la EDT
 
-La ingeniería de la celda está en dos paquetes de la EDT del proyecto ([4_EDT_Proyecto_TDI_Yogur.md](../3-planeacion-y-evaluacion-del-proyecto/EDTs/Proyecto/4_EDT_Proyecto_TDI_Yogur.md)):
+La ingeniería de la celda está en dos paquetes de la EDT del proyecto ([edt-proyecto-tdi-yogur.md](../3-planeacion-y-evaluacion-del-proyecto/edts/proyecto/edt-proyecto-tdi-yogur.md)):
 
 - **Paquete 1.3.4: Estación de encanastado y análisis de riesgos** (semanas 3–9, 60 h, a cargo de Ana María Orozco). Entrega:
   - el diseño detallado de la estación U8, con la operación actual con MA-501 y la reserva de espacio y servicios para R-501;
@@ -244,14 +244,14 @@ R-501 se compra e instala solo cuando la plataforma Cremia MES/ERP muestre que l
 
 **Documentación del repositorio Cremia Automations (versión vigente, diciembre de 2026):**
 
-- [`Equipos_Sensores_Actuadores_Variables_Comunicaciones.md`](Equipos_Sensores_Actuadores_Variables_Comunicaciones.md)
-- [`Modelo_ISA88_Linea_Yogur.md`](Modelo_ISA88_Linea_Yogur.md)
-- [`Recetas_y_Lotes_ISA88.md`](Recetas_y_Lotes_ISA88.md)
-- [`2_Arquitectura_ISA95.md`](2_Arquitectura_ISA95.md)
-- [`VSM del estado propuesto e indicadores - Línea de yogur.md`](../2-gestion-y-evaluacion-de-la-produccion/VSM%20del%20estado%20propuesto%20e%20indicadores%20-%20L%C3%ADnea%20de%20yogur.md)
-- [`Propuesta_Economica_y_Comercial.md`](../3-planeacion-y-evaluacion-del-proyecto/Propuesta_Economica_y_Comercial.md)
-- [`Cronograma_Proyecto_TDI_Yogur.md`](../3-planeacion-y-evaluacion-del-proyecto/Cronograma_Proyecto_TDI_Yogur.md)
-- [`4_EDT_Proyecto_TDI_Yogur.md`](../3-planeacion-y-evaluacion-del-proyecto/EDTs/Proyecto/4_EDT_Proyecto_TDI_Yogur.md)
+- [`equipos-sensores-actuadores-variables-comunicaciones.md`](equipos-sensores-actuadores-variables-comunicaciones.md)
+- [`modelo-isa88-linea-yogur.md`](modelo-isa88-linea-yogur.md)
+- [`recetas-y-lotes-isa88.md`](recetas-y-lotes-isa88.md)
+- [`arquitectura-isa95.md`](arquitectura-isa95.md)
+- [`vsm-estado-propuesto-e-indicadores.md`](../2-gestion-y-evaluacion-de-la-produccion/vsm-estado-propuesto-e-indicadores.md)
+- [`propuesta-economica-y-comercial.md`](../3-planeacion-y-evaluacion-del-proyecto/propuesta-economica-y-comercial.md)
+- [`cronograma-proyecto-tdi-yogur.md`](../3-planeacion-y-evaluacion-del-proyecto/cronograma-proyecto-tdi-yogur.md)
+- [`edt-proyecto-tdi-yogur.md`](../3-planeacion-y-evaluacion-del-proyecto/edts/proyecto/edt-proyecto-tdi-yogur.md)
 - [`herramientas/resultados.md`](../herramientas/resultados.md) y [`herramientas/modelo.py`](../herramientas/modelo.py)
 
 **Normas técnicas y sanitarias:**

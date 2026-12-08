@@ -1,4 +1,4 @@
-// Genera las variantes del logo de Cremia Automations — ejecutar: node generar_logo.js
+// Genera las variantes del logo de Cremia Automations — ejecutar: node generar-logo.js
 const fs = require("fs");
 const AZUL = "#0b4f6c", CELESTE = "#3aa6c9", CREMA = "#f6f1e3";
 // Isotipo: gota de leche con un engranaje interior y un nodo de datos
@@ -20,7 +20,7 @@ const texto = (x, y, tinta, acento) => `
   <text x="${x}" y="${y}" font-size="64" font-weight="700" fill="${tinta}" letter-spacing="1">Cremia</text>
   <text x="${x + 3}" y="${y + 38}" font-size="24" font-weight="600" fill="${acento}" letter-spacing="9">AUTOMATIONS</text>`;
 
-fs.writeFileSync(__dirname + "/logo_horizontal.svg", svg(520, 180, isotipo(90, 88, 1.25, "#ffffff", AZUL, CELESTE) + texto(175, 96, AZUL, CELESTE), "#ffffff"));
-fs.writeFileSync(__dirname + "/logo_horizontal_oscuro.svg", svg(520, 180, isotipo(90, 88, 1.25, AZUL, CREMA, CELESTE) + texto(175, 96, CREMA, CELESTE), AZUL));
+fs.writeFileSync(__dirname + "/logo-horizontal.svg", svg(520, 180, isotipo(90, 88, 1.25, "#ffffff", AZUL, CELESTE) + texto(175, 96, AZUL, CELESTE), "#ffffff"));
+fs.writeFileSync(__dirname + "/logo-horizontal-oscuro.svg", svg(520, 180, isotipo(90, 88, 1.25, AZUL, CREMA, CELESTE) + texto(175, 96, CREMA, CELESTE), AZUL));
 fs.writeFileSync(__dirname + "/isotipo.svg", svg(200, 200, isotipo(100, 98, 1.5, "#ffffff", AZUL, CELESTE), "#ffffff"));
 console.log("ok");

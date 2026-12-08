@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Reflexión del equipo de Cremia Automations sobre el aprendizaje basado en problemas y las habilidades transversales." />
+    <meta name="description" content="Análisis y reflexión grupal e individual sobre el proceso de aprendizaje y el uso de inteligencia artificial generativa en Cremia Automations." />
     <title>Aprendizajes | Cremia Automations</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +21,7 @@
           <a href="empresa.html">Empresa</a>
           <a href="diagnostico.html">Diagnóstico</a>
           <a href="solucion.html">Solución</a>
+          <a href="demostracion.html">Demostración</a>
           <a href="valor.html">Valor y personas</a>
           <a href="plan.html">Plan y finanzas</a>
           <a href="aprendizajes.html" aria-current="page">Aprendizajes</a>
@@ -31,36 +32,118 @@
     <main>
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow"><span class="eyebrow-line"></span> Aprendizajes del equipo</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Análisis y reflexión sobre el proceso de aprendizaje</p>
           <h1 class="page-title">Lo que aprendimos<br /><span>resolviendo un problema real.</span></h1>
-          <p class="page-lede">El proyecto se trabajó con aprendizaje basado en problemas: partir del caso de una planta real, proponer una solución y defenderla ante el cliente y los docentes.</p>
+          <p class="page-lede">Síntesis grupal e individual de la gestión del proyecto, el trabajo colaborativo, el proceso de aprendizaje, las recomendaciones para futuros trabajos de Aprendizaje Basado en Problemas orientado a Proyectos (PBL) y el uso crítico de inteligencia artificial generativa.</p>
         </div>
       </section>
 
-      <section class="learning-section section">
+      <section class="learning-section section" style="padding-top: 20px;">
         <div class="container">
-          <div class="learning-grid">
-            <article><h3>Del dato al criterio</h3><p>Aprendimos a partir de un caso medido (601 minutos por lote, 5,06 % de no conformes) y a justificar cada decisión con un cálculo: el tamaño del intercambiador, el número de lotes, el costo de la ingeniería. Cuando un número no cuadraba entre documentos, entendimos que el problema no era de forma sino de fondo.</p></article>
-            <article><h3>Trabajo en equipo</h3><p>Seis personas trabajando en paralelo sobre documentos que dependen unos de otros. Aprendimos a acordar una sola fuente para cada cifra, a revisar el trabajo de los demás y a repartir la carga para que nadie quedara saturado.</p></article>
-            <article><h3>Comunicación para cada público</h3><p>La retroalimentación de la primera entrega nos mostró que el cliente necesita saber qué gana, no todos los detalles técnicos. Ahora separamos lo que se presenta a los dueños de lo que se documenta para la ingeniería.</p></article>
-            <article><h3>Gestión del tiempo y del alcance</h3><p>Un plazo corto no sirve si no cabe el trabajo. Al decidir desarrollar nuestro propio software y prever la importación de los equipos, el proyecto pasó a 26 semanas; repartimos las horas semana a semana, con los festivos, para que nadie pasara de su jornada, y dejamos la celda robotizada para una etapa posterior.</p></article>
-            <article><h3>Una sola fuente para cada cifra</h3><p>Todas las cifras salen de un archivo de parámetros y de un modelo en Python que calcula la producción, el programa diario y las finanzas; un verificador busca cifras viejas en los documentos. Así, cambiar un supuesto no deja contradicciones entre la parte técnica y la económica.</p></article>
-            <article><h3>Uso responsable de la inteligencia artificial</h3><p>Usamos herramientas de IA para redactar borradores y generar diagramas. Aprendimos que su salida debe verificarse: varias inconsistencias de la primera entrega venían de textos generados que nadie había contrastado con nuestros cálculos. Ahora cada cifra se revisa contra su fuente y cada diagrama se simplifica hasta lo que el equipo puede explicar.</p></article>
-            <article><h3>La transformación digital es de las personas</h3><p>Diseñar la tecnología fue solo una parte. Entendimos que el proyecto funciona si los operarios, el jefe de producción y la gerencia adoptan la nueva forma de trabajar, y que eso se planea igual que la ingeniería.</p></article>
+
+          <!-- 1. REFLEXIÓN GRUPAL: GESTIÓN DEL PROYECTO Y TRABAJO COLABORATIVO -->
+          <p class="eyebrow"><span class="eyebrow-line"></span> Componentes 1 y 2 · Redacción grupal</p>
+          <h2>Gestión del proyecto y trabajo colaborativo</h2>
+          <div class="learning-grid" style="margin-top: 24px;">
+            <article><h3>Gestión del proyecto y alcance</h3><p>El equipo planeó el proyecto a 26 semanas con balanceo semanal de carga descontando festivos, ajustó el alcance tras la entrega intermedia (desarrollo propio de SCADA y MES/ERP, licencia de Studio 5000 para la planta y compra diferida de la celda R-501) y mantuvo seguimiento por actas e indicadores.</p></article>
+            <article><h3>Trabajo colaborativo por módulos</h3><p>Seis integrantes trabajaron en paralelo sobre módulos interdependientes (estado del arte, arquitectura OT–IT, VSM y simulación en Tecnomatix, planeación financiera, gemelo digital en NX/Studio 5000, RobotStudio y SCADA en Node-RED), unificando las cifras en un único modelo determinístico en Python.</p></article>
+            <article><h3>Del dato al criterio ingenieril</h3><p>Partir de un caso medido (601 minutos por lote, 5,06 % de producto no conforme) obligó a justificar cada decisión con balance de materia, capacidad de equipos y sensibilidad financiera, verificando los resultados contra pruebas automáticas y simulaciones.</p></article>
           </div>
+
+          <!-- ESPACIO RESERVADO #7: Ampliar reflexión grupal de cierre e interacción con docentes -->
+          <div class="placeholder-slot">
+            <span class="slot-tag">Espacio reservado #7 · Ampliación de reflexión grupal (Gestión y Trabajo Colaborativo)</span>
+            <p>[Complementar aquí la reflexión grupal de cierre sobre las dinámicas de reunión en la recta final, la adaptación técnica durante la integración de los 3 portátiles y la interacción con el equipo docente facilitador.]</p>
+          </div>
+
+          <!-- 2. USO DE INTELIGENCIA ARTIFICIAL GENERATIVA (15 % DE LA NOTA) -->
+          <p class="eyebrow" style="margin-top: 56px;"><span class="eyebrow-line"></span> Componente 5 · Redacción grupal e individual (15 %)</p>
+          <h2>Uso de inteligencia artificial generativa en el proyecto</h2>
+          <p class="note">Resumen estructurado según los 7 elementos de la guía del curso; el detalle completo con ejemplos y análisis extendido se entrega en el documento PDF único cargado en Classroom.</p>
+
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Integrante</th><th>Reflexión individual</th></tr></thead>
+              <thead>
+                <tr><th style="width: 24%;">Aspecto evaluado</th><th>Síntesis crítica del equipo (perspectiva grupal)</th></tr>
+              </thead>
               <tbody>
-                <tr><td>David Santiago Cortés Ávila</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>Ana María Orozco Reyes</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>Jesús Alberto Rivera Molina</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>David Felipe Cárdenas Cubides</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>Cristian Stiven Hoyos Peralta</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>José Andrés Zapata Piñeros</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
+                <tr><td><strong>Herramientas utilizadas</strong></td><td><em>[Espacio reservado #8A: indicar exactamente qué herramientas o modelos de IA generativa utilizó el equipo y en qué fases.]</em></td></tr>
+                <tr><td><strong>Ámbitos de aplicación</strong></td><td>Estructuración de documentación técnica y del sitio web, programación de scripts de cálculo y verificación en Python, diseño preliminar de lógica en SimTalk 2.0 (Tecnomatix) y apoyo en lógica secuencial GRAFCET–Ladder y análisis normativo.</td></tr>
+                <tr><td><strong>Propósitos y formas de utilización</strong></td><td><em>[Espacio reservado #8B: explicar necesidades que motivaron su uso y estrategias concretas de interacción y refinamiento iterativo.]</em></td></tr>
+                <tr><td><strong>Alcance de sus aportes</strong></td><td><em>[Espacio reservado #8C: diferenciar claramente qué borradores o código inicial apoyó la IA y qué decisiones técnicas, diseños y validaciones realizó el equipo.]</em></td></tr>
+                <tr><td><strong>Verificación y validación</strong></td><td>Todo cálculo numérico se validó en Python contra una fuente única (<code>herramientas/parametros.yaml</code>, <code>modelo.py</code>, <code>generar_excel.py --verificar</code> y 28 pruebas unitarias) y un verificador de consistencia; los modelos de Tecnomatix se calibraron contra los VSM con desvíos menores al 2 % y el Ladder se valida contra NX MCD y Logix Emulate.</td></tr>
+                <tr><td><strong>Fortalezas y limitaciones</strong></td><td><em>[Espacio reservado #8D: documentar beneficios observados y errores o alucinaciones detectadas durante la contrastación técnica.]</em></td></tr>
+                <tr><td><strong>Impacto en el aprendizaje</strong></td><td><em>[Espacio reservado #8E: valorar cómo incidió en la comprensión de conceptos, autonomía y desarrollo del criterio de ingeniería.]</em></td></tr>
               </tbody>
             </table>
           </div>
+
+          <!-- ESPACIO RESERVADO #8F: 1 o 2 ejemplos concretos representativos del uso de IA -->
+          <div class="placeholder-slot">
+            <span class="slot-tag">Espacio reservado #8F · Ejemplos representativos de uso y validación de IA</span>
+            <p>[Describir brevemente 1 o 2 ejemplos concretos del proyecto donde se usó IA generativa, cómo se contrastó/corrigió su salida y qué aprendió el equipo de ese ejercicio.]</p>
+          </div>
+
+          <!-- 3. REFLEXIONES INDIVIDUALES (6 INTEGRANTES) -->
+          <p class="eyebrow" style="margin-top: 56px;"><span class="eyebrow-line"></span> Componentes 3, 4 y 5 · Redacción individual</p>
+          <h2>Reflexión individual por integrante</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 19%;">Integrante y rol</th>
+                  <th style="width: 29%;">Proceso de aprendizaje (conocimientos, dificultades y logros)</th>
+                  <th style="width: 26%;">Uso individual de IA generativa</th>
+                  <th style="width: 26%;">Recomendaciones para futuros trabajos PBL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>David Santiago Cortés Ávila</strong><br /><span style="color: var(--muted); font-size: .8rem;">Gerente de proyecto · Integración</span></td>
+                  <td><em>[Espacio reservado #9 · David Cortés: proceso de aprendizaje]</em></td>
+                  <td><em>[Espacio reservado #9 · David Cortés: uso crítico de IA]</em></td>
+                  <td><em>[Espacio reservado #9 · David Cortés: recomendaciones PBL]</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Ana María Orozco Reyes</strong><br /><span style="color: var(--muted); font-size: .8rem;">Simulación y mejora · Celda R-501</span></td>
+                  <td><em>[Espacio reservado #9 · Ana Orozco: proceso de aprendizaje]</em></td>
+                  <td><em>[Espacio reservado #9 · Ana Orozco: uso crítico de IA]</em></td>
+                  <td><em>[Espacio reservado #9 · Ana Orozco: recomendaciones PBL]</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Jesús Alberto Rivera Molina</strong><br /><span style="color: var(--muted); font-size: .8rem;">Arquitectura digital · Tecnomatix</span></td>
+                  <td><em>[Espacio reservado #9 · Jesús Rivera: proceso de aprendizaje]</em></td>
+                  <td><em>[Espacio reservado #9 · Jesús Rivera: uso crítico de IA]</em></td>
+                  <td><em>[Espacio reservado #9 · Jesús Rivera: recomendaciones PBL]</em></td>
+                </tr>
+                <tr>
+                  <td><strong>David Felipe Cárdenas Cubides</strong><br /><span style="color: var(--muted); font-size: .8rem;">Gestión de producción · NX y Studio 5000</span></td>
+                  <td><em>[Espacio reservado #9 · David Cárdenas: proceso de aprendizaje]</em></td>
+                  <td><em>[Espacio reservado #9 · David Cárdenas: uso crítico de IA]</em></td>
+                  <td><em>[Espacio reservado #9 · David Cárdenas: recomendaciones PBL]</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Cristian Stiven Hoyos Peralta</strong><br /><span style="color: var(--muted); font-size: .8rem;">Financiero y comercial · Módulo 3</span></td>
+                  <td><em>[Espacio reservado #9 · Cristian Hoyos: proceso de aprendizaje]</em></td>
+                  <td><em>[Espacio reservado #9 · Cristian Hoyos: uso crítico de IA]</em></td>
+                  <td><em>[Espacio reservado #9 · Cristian Hoyos: recomendaciones PBL]</em></td>
+                </tr>
+                <tr>
+                  <td><strong>José Andrés Zapata Piñeros</strong><br /><span style="color: var(--muted); font-size: .8rem;">Procesos e instrumentación · Módulo 1</span></td>
+                  <td><em>[Espacio reservado #9 · José Andrés Zapata: proceso de aprendizaje]</em></td>
+                  <td><em>[Espacio reservado #9 · José Andrés Zapata: uso crítico de IA]</em></td>
+                  <td><em>[Espacio reservado #9 · José Andrés Zapata: recomendaciones PBL]</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ESPACIO RESERVADO #10: Documento PDF de Classroom y autorización voluntaria -->
+          <div class="placeholder-slot">
+            <span class="slot-tag">Espacio reservado #10 · Documento PDF único (Classroom) y autorización voluntaria</span>
+            <p>[Confirmar la entrega del PDF completo <em>Análisis y Reflexión sobre el Proceso de Aprendizaje</em> en Classroom (y enlazarlo aquí si también se aloja en GitHub) e incluir, si el equipo así lo decide, la nota de autorización voluntaria para uso académico/divulgación científica por parte del equipo docente.]</p>
+          </div>
+
         </div>
       </section>
     </main>

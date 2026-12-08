@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Demostraciones y evidencias técnicas de Tecnomatix Plant Simulation, Siemens NX MCD, PLC Studio 5000, ABB RobotStudio, SCADA en Node-RED y comunicaciones industriales." />
+    <title>Demostración y evidencias | Cremia Automations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true, theme: 'neutral', flowchart: { htmlLabels: true, useMaxWidth: true } });</script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html" aria-label="Cremia Automations, ir al inicio">
+          <img src="images/logos-and-banners/logo_horizontal.svg" alt="Cremia Automations" />
+        </a>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="empresa.html">Empresa</a>
+          <a href="diagnostico.html">Diagnóstico</a>
+          <a href="solucion.html">Solución</a>
+          <a href="demostracion.html" aria-current="page">Demostración</a>
+          <a href="valor.html">Valor y personas</a>
+          <a href="plan.html">Plan y finanzas</a>
+          <a href="aprendizajes.html">Aprendizajes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Evidencias de ingeniería y validación</p>
+          <h1 class="page-title">Simulación, control<br /><span>e integración OT–IT.</span></h1>
+          <p class="page-lede">Resultados de eventos discretos en Tecnomatix Plant Simulation, gemelo mecatrónico en Siemens NX MCD, secuencia GRAFCET a Ladder en Studio 5000, celda robotizada R-501 en ABB RobotStudio, supervisión SCADA en Node-RED bajo ISA-101 y enlace entre los tres portátiles.</p>
+          <nav class="sub-nav" aria-label="Secciones de demostración">
+            <a href="#video">Video y repositorio</a>
+            <a href="#tecnomatix">Tecnomatix (Módulo 2)</a>
+            <a href="#nx">Digital Factory · NX</a>
+            <a href="#plc">PLC · Studio 5000</a>
+            <a href="#robot">Celda R-501 · ABB</a>
+            <a href="#scada">SCADA y comunicaciones</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 20px;">
+        <div class="container">
+
+          <!-- 1. VIDEO YOUTUBE Y REPOSITORIO -->
+          <article class="demo-block" id="video">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Sustentación audiovisual y archivos fuente</p>
+            <h2>Video de sustentación y repositorio</h2>
+            <p>Esta página complementa al video de sustentación con las tablas verificadas, los diagramas de control y los enlaces directos a cada módulo en el repositorio.</p>
+            <!-- ESPACIO RESERVADO #1: Enlace o reproductor embebido del video de YouTube (30-45 min) -->
+            <div class="placeholder-slot">
+              <span class="slot-tag">Espacio reservado #1 · Video de YouTube (30–45 min)</span>
+              <p>[Insertar aquí enlace accesible e iframe embebido del video final en YouTube con participación de los 6 integrantes, visión global de alcance/tiempos/costos, demostraciones de NX, Logix Emulate, RobotStudio, Node-RED y Tecnomatix, y cierre reflexivo.]</p>
+            </div>
+            <p class="note">Repositorio completo con archivos fuente, modelo determinístico y verificador: <a href="https://github.com/dcortesav/Cremia-Automations">github.com/dcortesav/Cremia-Automations</a>.</p>
+          </article>
+
+          <!-- 2. TECNOMATIX PLANT SIMULATION -->
+          <article class="demo-block" id="tecnomatix">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Gestión y evaluación de la producción</p>
+            <h2>Simulación en Tecnomatix Plant Simulation</h2>
+            <p>Se construyeron dos modelos 2D de eventos discretos en Siemens Tecnomatix Plant Simulation 2606 (2606.0008): el estado actual (1 lote/día en bolsa YB-200) y el estado propuesto (2 lotes/día, ciclo de 10 lotes en 5 días con 5 YB-200, 3 YV-150 y 2 YV-300, T-301 libre a las 7:25 tras transferir por E-301, exclusión mutua en CIP-901 y retención C6 en T-302 entre 12–15 °C y 80–90 °Th). Ambos modelos reproducen los VSM con desviaciones menores al 2 %.</p>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Indicador</th><th>Estado actual (simulado)</th><th>Estado propuesto (simulado)</th><th>Cambio</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Escala y mezcla</td><td>1 lote/día (YB-200)</td><td>2 lotes/día (5 YB-200, 3 YV-150 y 2 YV-300 en 5 días)</td><td><strong>+100 % de leche</strong></td></tr>
+                  <tr><td>Producción conforme (<em>throughput</em>)</td><td>2.905 bolsas conformes/día</td><td>6.502 uds conformes/día (32.511 en 5 días)</td><td><strong>+124 %</strong></td></tr>
+                  <tr><td>OEE de la estación EMP-401 (área de envasado)</td><td>66,2 % (91,6 × 76 × 95,2)</td><td>81,0 % (91,4 × 90 × 98,5; meta: 82 %)</td><td><strong>+14,8 pp</strong></td></tr>
+                  <tr><td>Producto no conforme</td><td>4,83 %</td><td>1,55 %</td><td><strong>−68 %</strong></td></tr>
+                  <tr><td>Tiempo de entrega (MLT) promedio</td><td>27,05 h (1.622,7 min)</td><td>19,4 h (lote 1: 9,9 h; lote 2: 28,9 h)</td><td><strong>−28 %</strong></td></tr>
+                  <tr><td>Takt del envasado</td><td>9,9 s por bolsa conforme</td><td>3,9 s por unidad conforme (ocupación del 54 %)</td><td><strong>−61 %</strong></td></tr>
+                  <tr><td>Productividad</td><td>726 uds/operario·día (4 op.)</td><td>1.300 uds/operario·día (5 op.)</td><td><strong>+79 %</strong></td></tr>
+                  <tr><td>Conflictos entre CIP-901 y T-302</td><td>No aplica</td><td>0 (incluso con incubación de 300 min)</td><td><strong>Validado</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Sensibilidad en ExperimentManager (240 min frente a 300 min, 3 réplicas por escenario)</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Escenario</th><th>Incubación</th><th>Unidades conformes en 5 días</th><th>Conflictos CIP-901 / T-302</th><th>Tiempo extra máx. E y K (tras 17:30)</th><th>Tiempo extra máx. S (tras 19:00)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Exp 1 (base)</td><td>240 min</td><td>32.498,7 (6.500/día; rango 32.484–32.511)</td><td><strong>0</strong></td><td>0 min</td><td>0 min</td></tr>
+                  <tr><td>Exp 2 (máximo)</td><td>300 min</td><td>32.498,7 (6.500/día; rango 32.484–32.511)</td><td><strong>0</strong></td><td><strong>45,0 min</strong> (rango 39,5–55,4 min)</td><td><strong>19,0 min</strong> (exacto)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- ESPACIO RESERVADO #2: Capturas PNG de Tecnomatix Plant Simulation -->
+            <div class="placeholder-slot">
+              <span class="slot-tag">Espacio reservado #2 · Capturas de Tecnomatix Plant Simulation</span>
+              <p>[Insertar aquí capturas PNG del layout 2D del Modelo 1, Modelo 2, gráficas de utilización/cuello de botella (BottleneckAnalyzer) y/o clip corto de la corrida.]</p>
+            </div>
+
+            <p class="note">Archivos en GitHub: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/simulacion-tecnomatix-resultados.md">resultados de simulación</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/vsm-estado-actual-e-indicadores.md">VSM actual</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/vsm-estado-propuesto-e-indicadores.md">VSM propuesto</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/simulacion-tecnomatix/modelo1-estado-actual.spp">modelo1-estado-actual.spp</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/simulacion-tecnomatix/modelo2-estado-propuesto.spp">modelo2-estado-propuesto.spp</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/simulacion-tecnomatix/modelo2-estado-propuesto-experiment-manager.htm">reporte ExperimentManager</a>.</p>
+          </article>
+
+          <!-- 3. DIGITAL FACTORY - SIEMENS NX MCD -->
+          <article class="demo-block" id="nx">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Digital Factory · Portátil 1</p>
+            <h2>Gemelo digital en Siemens NX MCD</h2>
+            <p>La celda de envasado, empaque y manejo de cajas en Siemens NX Mechatronics Concept Designer integra las dos líneas de envase (bolsas y vasos) y tres bandas transportadoras coordinadas por el PLC-01 vía OPC DA (una cuarta banda enlaza hacia la etapa de paletizado en ABB RobotStudio).</p>
+            <div class="badge-row">
+              <span class="badge">5 sensores virtuales</span>
+              <span class="badge">12 actuadores virtuales</span>
+              <span class="badge">17 elementos en NX MCD (supera el mínimo de 12)</span>
+              <span class="badge">2 recetas: vasos y bolsas</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Subsistema en NX MCD</th><th>Sensores virtuales (NX → PLC)</th><th>Actuadores virtuales en NX</th><th>Mando desde PLC (OPC DA)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Máquina de bolsas (EMP-401)</td><td><strong>1</strong> · conteo de bolsas que salen (<code>Sensor_Salida_Bolsas</code>)</td><td><strong>3</strong> · bajar bolsa, llenar bolsa y cortar/sellar bolsa</td><td><code>Bolsas</code> (habilita ciclo de máquina)</td></tr>
+                  <tr><td>Máquina de vasos (LL-402)</td><td><strong>1</strong> · conteo de vasos que salen (<code>Sensor_Salida_Vasos</code>)</td><td><strong>6</strong> · dejar vasos, llenar vasos, poner tapas y mecanismo recogedor (3 actuadores)</td><td><code>Vasos</code> (habilita ciclo de máquina)</td></tr>
+                  <tr><td>Bandas transportadoras (1, 2 y 3)</td><td><strong>3</strong> · entre banda 1 y 2 (<code>Sensor_Ini_Banda2</code>), final banda 2 (<code>Sensor_Fin_Banda2</code>) y final banda 3 (<code>Sensor_Fin_Banda3</code>)</td><td><strong>3</strong> · motor <code>Banda_1</code>, motor <code>Banda_2</code> y motor <code>Banda_3</code></td><td><code>Banda_1</code>, <code>Banda_2</code>, <code>Banda_3</code></td></tr>
+                  <tr><td><strong>Total celda NX</strong></td><td><strong>5 sensores virtuales</strong></td><td><strong>12 actuadores virtuales</strong></td><td><strong>5 entradas + 5 salidas OPC DA</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- ESPACIO RESERVADO #3: Capturas / video de NX MCD y confirmación final de actuadores -->
+            <div class="placeholder-slot">
+              <span class="slot-tag">Espacio reservado #3 · Evidencias de Siemens NX MCD (Portátil 1)</span>
+              <p>[Insertar aquí capturas del ensamblaje en NX MCD, listado de señales en Signal Adapter, enlace a video corto de operación con ambas recetas y confirmación final del número de actuadores en el recogedor de vasos.]</p>
+            </div>
+          </article>
+
+          <!-- 4. PLC - STUDIO 5000 / LOGIX EMULATE -->
+          <article class="demo-block" id="plc">
+            <p class="eyebrow"><span class="eyebrow-line"></span> PLC – Logix Emulate · Portátil 1</p>
+            <h2>GRAFCET de control y conversión a Ladder</h2>
+            <p>La lógica del controlador separa dos modos mutuamente excluyentes (vasos y bolsas) que comparten la banda de transporte hacia la caja (<code>Banda_2</code>) y la banda de evacuación de cajas llenas (<code>Banda_3</code>), bajo enclavamiento de paro operativo y paro de emergencia (<code>E_STOP</code>).</p>
+
+            <div class="diagram-card">
+              <pre class="mermaid">
+flowchart TD
+    E0(["E0 · Reposo<br/>Salidas = 0 · Esperando inicio desde SCADA"]) -->|"ON_Vasos AND NOT ON_Bolsas AND NOT E_STOP"| E1["E1 · Modo Vasos en marcha<br/>Activa Vasos + Banda_1 + Banda_2<br/>Cuenta Count_02 y Count_04"]
+    E0 -->|"ON_Bolsas AND NOT ON_Vasos AND NOT E_STOP"| E2["E2 · Modo Bolsas en marcha<br/>Activa Bolsas + Banda_2 (sin Banda_1)<br/>Cuenta Count_01 y Count_03"]
+    E1 -->|"Count_04.DN (meta_vasos alcanzada)"| E3["E3 · Cierre de llenado<br/>Apaga Vasos/Bolsas, Banda_1 y Banda_2"]
+    E2 -->|"Count_03.DN (meta_bolsas alcanzada)"| E3
+    E3 -->|"Transición inmediata"| E4["E4 · Evacuación de caja llena<br/>Activa Banda_3 hasta Sensor_Fin_Banda3 (o TON 5 s)"]
+    E4 -->|"Sensor_Fin_Banda3 OR TON_Evac_B3.DN"| E5["E5 · Fin de ciclo<br/>Incrementa Count_05 (cajas), resetea contadores de unidad"]
+    E5 --> E0
+    E1 -.->|"OFF_vasos OR E_STOP"| E0
+    E2 -.->|"OFF_Bolsas OR E_STOP"| E0
+    E4 -.->|"E_STOP"| E0
+              </pre>
+            </div>
+
+            <!-- ESPACIO RESERVADO #4: Evidencia paso a paso de GRAFCET a Ladder en Logix Emulate (EXIGIDO EN WEB) -->
+            <div class="placeholder-slot">
+              <span class="slot-tag">Espacio reservado #4 · Conversión GRAFCET → Ladder en Studio 5000 / Logix Emulate (Obligatorio en página web)</span>
+              <p>[Insertar aquí las capturas paso a paso de la traducción del GRAFCET a los escalones (rungs) en Ladder dentro de Studio 5000 / Logix Emulate (Slot 2), tabla de Controller Tags definitiva, validación en línea PLC–NX, clip corto y enlace al archivo <code>.L5X</code> / <code>.ACD</code> en el repositorio.]</p>
+            </div>
+          </article>
+
+          <!-- 5. CELDA ROBOTIZADA R-501 - ABB ROBOTSTUDIO -->
+          <article class="demo-block" id="robot">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Celda robotizada R-501 · Portátil 2</p>
+            <h2>Diseño, alternativas, simulación en RobotStudio y criterio de etapa posterior</h2>
+            <p>La celda robotizada R-501 (robot paletizador de 4 ejes <strong>ABB IRB 460</strong>, herramienta de vacío multifunción para canastas y cajas, huella de 3,8 × 3,4 m y seguridad categoría 3 / PL d bajo ISO 10218-1/-2 e ISO 13849-1) se diseña completa y se simula en RobotStudio, dejando reservadas sus interfaces físicas y de control para compra en una etapa posterior cuando el volumen supere los 2 lotes diarios.</p>
+
+            <h3>Análisis de alternativas y justificación económica</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Criterio</th><th>Alternativa elegida (fase inicial): mesa MA-501 + 1 operario</th><th>Alternativa diferida (etapa 2): celda R-501 (ABB IRB 460)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Estado en el alcance</td><td>Compra, montaje y puesta en marcha en las 26 semanas</td><td>Diseño (paquete 1.3.4), simulación 3D (1.7.2) y reservas de espacio/OT</td></tr>
+                  <tr><td>Inversión directa</td><td>COP 6,0 millones (mesa acumuladora MA-501)</td><td>COP 180,0 M equipos (COP 210,0 M con montaje del 8 % y contingencia del 8 %)</td></tr>
+                  <tr><td>Capacidad frente a U8</td><td>Suficiente: envasado promedia 225 min/día (54 % del turno); cadencias de 0,21 canastas/min y 1,45–1,55 cajas/min</td><td>Hasta 10 ciclos/min (utilización &lt; 20 % con 2 lotes/día); sigue requiriendo al operario en cuarto frío</td></tr>
+                  <tr><td>Impacto en rentabilidad</td><td><strong>VPN COP 189,4 M</strong> (TIR 18,9 %, 3,9 años; equilibrio 91,5 %)</td><td>VPN cae a <strong>COP 44,5 M</strong> (y a <strong>−COP 101,2 M</strong> al 90 % de vasos; equilibrio 98,0 %)</td></tr>
+                  <tr><td>Alternativa cobot descartada</td><td colspan="2">Se evaluó frente a celda colaborativa abierta: descartada por carga por canasta (~26,8 kg) y ambiente húmedo de lavado sanitario; se especificó celda industrial cerrada PL d con vallado, puerta con bloqueo mecánico y cortinas de luz con <em>muting</em>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Interfaces reservadas en PLC-01: 3 entradas digitales (<code>ZS-501</code>, puerta de vallado y paro de emergencia) y nodo #20 EtherNet/IP; variables OPC UA en Portátil 2: <code>bStart</code>, <code>bStop</code>, <code>nEstado</code> y <code>nCiclos</code>. Compensación de altitud a 2.600 msnm (~74 kPa): +35 % en área de ventosas y caudal de vacío. Documento completo: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/1-transformacion-digital-industrial/justificacion-celda-robotizada-r501.md">justificacion-celda-robotizada-r501.md</a>.</p>
+
+            <!-- ESPACIO RESERVADO #5: Simulación en RobotStudio, código RAPID y matriz de riesgos -->
+            <div class="placeholder-slot">
+              <span class="slot-tag">Espacio reservado #5 · Simulación en ABB RobotStudio, código RAPID y riesgos</span>
+              <p>[Insertar aquí capturas y/o video corto de la celda en RobotStudio (paletizado YB-200 / YV-150 / YV-300), el código RAPID principal (<code>T_ROB1/Module1</code>) y la matriz de análisis de riesgos (ISO 12100 / ISO 10218-2) con sus medidas de mitigación.]</p>
+            </div>
+          </article>
+
+          <!-- 6. SCADA NODE-RED Y COMUNICACIONES INDUSTRIALES -->
+          <article class="demo-block" id="scada">
+            <p class="eyebrow"><span class="eyebrow-line"></span> SCADA – Node-RED (ISA-101) y Comunicaciones · 3 Portátiles</p>
+            <h2>Supervisión HMI e integración entre los tres portátiles</h2>
+            <p>Para la validación en banco, los tres módulos computacionales intercambian variables, recetas, conteos y comandos bidireccionales <code>START/STOP</code> mediante protocolos industriales estándar.</p>
+
+            <div class="diagram-card">
+              <pre class="mermaid">
+flowchart LR
+    subgraph P1["Portátil 1 · Control y Gemelo"]
+        NX["Siemens NX MCD<br/>(5 sensores · 12 actuadores)"]
+        PLC["PLC Studio 5000 / Logix Emulate<br/>(127.0.0.1 · Slot 2)"]
+        NR1["Node-RED Puente Local"]
+        NX <-->|"OPC DA (RSLinx)"| PLC
+        PLC <-->|"EtherNet/IP"| NR1
+    end
+    subgraph P2["Portátil 2 · Celda R-501"]
+        ABB["ABB RobotStudio<br/>(IRB 460 · T_ROB1)"]
+    end
+    subgraph P3["Portátil 3 · SCADA HMI"]
+        MQ["Broker MQTT"]
+        SCADA["Node-RED SCADA (ISA-101)<br/>Estados, lotes, recetas, alarmas, tendencias e históricos"]
+        MQ <-->|"Pub/Sub"| SCADA
+    end
+    NR1 <-->|"MQTT (G1amp/NX-robot_Studio/...)"| MQ
+    SCADA <-->|"OPC UA (bStart, bStop, nEstado, nCiclos)"| ABB
+              </pre>
+            </div>
+
+            <h3>Mapa de tópicos MQTT (Portátil 1 ↔ Portátil 3)</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Variable / señal</th><th>Tópico MQTT</th><th>Tipo</th><th>Origen</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Estado máquina de bolsas / envasadora vasos</td><td><code>G1amp/NX-robot_Studio/plc/on_maquina_bolsas</code> · <code>.../on_envasadora</code></td><td>bool</td><td>PLC</td></tr>
+                  <tr><td>Conteo salida de máquinas</td><td><code>G1amp/NX-robot_Studio/plc/count_bolsas</code> · <code>.../count_vasos</code></td><td>int</td><td>PLC</td></tr>
+                  <tr><td>Conteo final de banda 2 y cajas evacuadas</td><td><code>.../plc/count_bolsas_final_banda</code> · <code>.../count_vasos_final_banda</code> · <code>.../contador_cajas_finales</code></td><td>int</td><td>PLC</td></tr>
+                  <tr><td>Comandos de inicio desde SCADA</td><td><code>G1amp/NX-robot_Studio/scada/inicio_bolsas_salida</code> · <code>.../inicio_vasos_salida</code></td><td>bool</td><td>SCADA</td></tr>
+                  <tr><td>Consignas de meta por caja (receta)</td><td><code>G1amp/NX-robot_Studio/scada/meta_bolsas</code> · <code>.../meta_vasos</code></td><td>int</td><td>SCADA</td></tr>
+                  <tr><td>Comandos de apagado operativo</td><td><code>G1amp/NX-robot_Studio/scada/apagado_bolsas</code> · <code>.../apagado_vasos</code></td><td>bool</td><td>SCADA</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- ESPACIO RESERVADO #6: Capturas del SCADA Node-RED ISA-101, pruebas START/STOP y valor agregado -->
+            <div class="placeholder-slot">
+              <span class="slot-tag">Espacio reservado #6 · Capturas HMI SCADA en Node-RED y pruebas bidireccionales</span>
+              <p>[Insertar aquí capturas de las pantallas HMI diseñadas bajo ISA-101 (estados, variables, lotes, recetas, alarmas, tendencias, históricos e indicadores), flujos de Node-RED y evidencia de respuesta observable ante comandos START/STOP tanto en NX como en ABB RobotStudio (más módulo MES/ERP o analítica si se presenta como valor agregado).]</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+      <div class="next-page"><div class="container"><a href="valor.html">Siguiente: Valor y personas <span aria-hidden="true">→</span></a></div></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <a class="footer-brand" href="index.html">Cremia<span>.</span></a>
+        <p>Ingeniería que transforma. Proyecto Integrador APM 2026-2S, Universidad Nacional de Colombia.</p>
+        <div class="footer-links"><a href="https://github.com/dcortesav/Cremia-Automations">Repositorio en GitHub</a><span class="footer-mail">info@cremia.automation</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

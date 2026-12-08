@@ -23,6 +23,7 @@
           <a href="empresa.html">Empresa</a>
           <a href="diagnostico.html">Diagnóstico</a>
           <a href="solucion.html" aria-current="page">Solución</a>
+          <a href="demostracion.html">Demostración</a>
           <a href="valor.html">Valor y personas</a>
           <a href="plan.html">Plan y finanzas</a>
           <a href="aprendizajes.html">Aprendizajes</a>
@@ -110,7 +111,7 @@ flowchart TB
 flowchart TD
     PU1["PU1 Recepción y carga · U1 y U3<br/>análisis por cantina y carga de 550 L desde TK-101 o TK-102"] --> PU2["PU2 Preparación de la base · U2 y U3<br/>precalentar, estandarizar sólidos, dosificar azúcar y estabilizante,<br/>homogeneizar, pasteurizar a 85–90 °C y enfriar a 43 °C"]
     PU2 --> PU3["PU3 Fermentación · U3<br/>inocular 7 g de cultivo e incubar a 43 °C hasta pH 4,5 (lote 1) o 4,6 (lote 2)"]
-    PU3 --> PU4["PU4 Acondicionamiento · U3, U4 y U5<br/>romper el coágulo, saborizar y enfriar:<br/>lote 1 en placas; lote 2 en la chaqueta con agua helada"]
+    PU3 --> PU4["PU4 Acondicionamiento · U3, U4 y U5<br/>romper el coágulo, saborizar, enfriar y retener en T-302<br/>hasta confirmar 80–90 °Th (lote 1 placas · lote 2 chaqueta)"]
     PU4 --> REF{"Referencia del lote"}
     REF -->|YB-200| B["PU5 Bolsas · U6<br/>EMP-401: 200 ml, 124 min por lote"]
     REF -->|YV-150| V1["PU5 Vasos · U7<br/>fruta al 8 %; LL-402: 150 ml, 117 min"]
@@ -155,7 +156,7 @@ flowchart TD
           </div>
           <ul>
             <li><strong>TIC-301</strong><span>Temperatura del tanque: rango dividido sobre vapor y agua; de noche, agua helada para enfriar el lote 2.</span></li>
-            <li><strong>TIC-302</strong><span>Salida del intercambiador: PID con prealimentación del caudal.</span></li>
+            <li><strong>TIC-302</strong><span>Salida del intercambiador: PID con prealimentación del caudal estimado desde la frecuencia del variador de P-301.</span></li>
             <li><strong>FFC-403</strong><span>Fruta: control de relación del 8 % o 12 % con la velocidad de la llenadora.</span></li>
             <li><strong>WIC-201/202/206</strong><span>Dosificación por peso en dos velocidades.</span></li>
           </ul>
@@ -189,7 +190,7 @@ flowchart TD
           </div>
         </div>
       </section>
-      <div class="next-page"><div class="container"><a href="valor.html">Siguiente: Valor y personas <span aria-hidden="true">→</span></a></div></div>
+      <div class="next-page"><div class="container"><a href="demostracion.html">Siguiente: Demostración y evidencias <span aria-hidden="true">→</span></a></div></div>
     </main>
 
     <footer class="site-footer">

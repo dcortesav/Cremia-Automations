@@ -61,6 +61,10 @@ El presupuesto completo, con fórmulas y gráficos, está en [`presupuesto-tdi-y
 | [`1-transformacion-digital-industrial`](1-transformacion-digital-industrial) | Parámetros de proceso, recetas y lotes, modelos ISA-88, arquitectura ISA-95, flujo de información OT/IT, equipos e instrumentación, plataforma Cremia MES/ERP con SCADA en Node-RED y justificación de la celda robotizada R-501 |
 | [`2-gestion-y-evaluacion-de-la-produccion`](2-gestion-y-evaluacion-de-la-produccion) | Tiempos y capacidades, VSM del estado actual y del propuesto, simulación en Tecnomatix Plant Simulation (modelos `.spp`, KPIs y análisis de sensibilidad) y necesidades de información del MES y del ERP |
 | [`3-planeacion-y-evaluacion-del-proyecto`](3-planeacion-y-evaluacion-del-proyecto) | Empresa, EDT del proyecto, [EDT del proceso productivo](3-planeacion-y-evaluacion-del-proyecto/edts/proceso/edt-proceso-yogur.md), cronograma, presupuesto (también en Excel), análisis económico, propuesta de valor y gestión del cambio |
+| [`4-celda-robotizada`](4-celda-robotizada) | Celda robotizada ABB RobotStudio (Portátil 2), programa RAPID, diseño de seguridad y flujo Node-RED OPC UA ↔ MQTT |
+| [`5-digital-factory-nx`](5-digital-factory-nx) | Gemelo digital en Siemens NX MCD (`AMP2.0.prt`), máquinas funcionales de bolsas y vasos, secuencias, inventario exacto de sensores/actuadores/juntas virtuales y enlace OPC DA |
+| [`6-plc-logix-emulate`](6-plc-logix-emulate) | GRAFCET (IEC 60848), traducción paso a paso a Ladder en Studio 5000 Logix Emulate v32.11 (`NX_final.pdf`, 21 rungs), diccionario de tags, mapeo MQTT/OPC DA y validación PLC–NX |
+| [`7-scada-y-bonus`](7-scada-y-bonus) | SCADA en Node-RED Dashboard 2.0 (ISA-101, alarmas, recetas, históricos y OEE) y plataforma Cremia MES/ERP desplegada en Huawei Cloud |
 | [`herramientas`](herramientas) | Fuente única de cifras (`parametros.yaml`), modelo de producción, programa diario y finanzas, generadores de tablas, gráficos y Excel, y verificador de consistencia |
 | [`docs`](docs) | Página web del proyecto |
 

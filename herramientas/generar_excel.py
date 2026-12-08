@@ -35,11 +35,11 @@ SALIDA = RAIZ / "3-planeacion-y-evaluacion-del-proyecto" / "Presupuesto_TDI_Yogu
 # --------------------------------------------------------------------------- estilo
 FUENTE = "Arial"
 AZUL, NEGRO, VERDE, BLANCO = "0000FF", "000000", "008000", "FFFFFF"
-F_TITULO = Font(name=FUENTE, size=14, bold=True, color="1F3864")
-F_SUB = Font(name=FUENTE, size=11, bold=True, color="1F3864")
+F_TITULO = Font(name=FUENTE, size=14, bold=True, color=NEGRO)
+F_SUB = Font(name=FUENTE, size=11, bold=True, color=NEGRO)
 F_NOTA = Font(name=FUENTE, size=9, italic=True, color="595959")
 F_TEXTO = Font(name=FUENTE, size=10)
-RELLENO_ENC = PatternFill("solid", fgColor="1F3864")
+RELLENO_ENC = PatternFill("solid", fgColor="95B3D7")   # azul claro clásico de Excel (Énfasis 1, claro 40 %)
 RELLENO_TOTAL = PatternFill("solid", fgColor="D9E1F2")
 RELLENO_CLAVE = PatternFill("solid", fgColor="FFF2CC")
 RELLENO_SECCION = PatternFill("solid", fgColor="F2F2F2")
@@ -125,7 +125,7 @@ def poner(ws, ref, valor, fmt=None, negrita=False, relleno=None, alinear=None, b
 def encabezado(ws, fila, textos, col0=1):
     for i, t in enumerate(textos):
         c = ws.cell(row=fila, column=col0 + i, value=t)
-        c.font = Font(name=FUENTE, size=10, bold=True, color=BLANCO)
+        c.font = Font(name=FUENTE, size=10, bold=True, color=NEGRO)
         c.fill = RELLENO_ENC
         c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         c.border = BORDE
@@ -185,6 +185,53 @@ def grafico_ejes(ch):
     ch.y_axis.delete = False
 
 
+# --------------------------------------------------------------------------- cotizaciones de referencia
+# Por rubro: proveedor, origen, alcance, moneda, Incoterm, precio base, flete y seguro, importación y
+# transporte (M COP) y observación. None en el precio base: se toma el valor de la hoja Inversión.
+COTIZACIONES_META = {
+    1: ("Ingeniería Láctea Sabana / Mettler Toledo", "Colombia (Bogotá) / Suiza", "Nacional", "COP", "DDP Planta Guasca",
+        67.5, 0.0, 2.5, "Estimación sector lácteo (tolvas DS-201/202, bombas P-203/204, celdas WT-201/202/205). Confirmar en paquete 1.4.1."),
+    2: ("Endress+Hauser / Siemens", "Suiza / Alemania (FOB Hamburgo)", "Importado", "USD", "FOB Puerto origen",
+        46.5, 3.5, 7.0, "Estimación catálogo sanitario 3-A/EHEDG (PT100, nivel, pH AT-301, caudal, presión). Confirmar en paquete 1.4.1."),
+    3: ("Alfa Laval / Festo / Bürkert", "Dinamarca / Alemania (FOB Hamburgo)", "Importado", "USD", "FOB Puerto origen",
+        28.5, 2.0, 4.5, "Estimación catálogo industrial (válvulas modulantes TV-301/302/303, desvío sanitario y neumática). Confirmar en 1.4.1."),
+    4: ("Alfa Laval / SPX Flow (APV) / Fristam", "Suecia / Alemania (FOB Hamburgo)", "Importado", "USD", "FOB Puerto origen",
+        49.0, 3.5, 7.5, "Estimación sanitaria AISI 316L (E-301 1.500 L/h, bomba lóbulos P-301, P-101 3 m³/h). Confirmar en 1.4.1."),
+    5: ("Frío Industrial Sabana / Copeland-Bitzer", "Colombia (Bogotá)", "Nacional", "COP", "DDP Planta Guasca",
+        57.5, 0.0, 2.5, "Estimación fabricante nacional con compresor importado (CH-901 15 kW y banco agua helada 2 °C). Confirmar en 1.4.1."),
+    6: ("Fabricante maquinaria láctea (ej. Trepko / Hamba)", "Unión Europea / Asia (FOB Puerto origen)", "Importado", "USD", "FOB Puerto origen",
+        131.0, 10.0, 19.0, "Estimación orden de magnitud para LL-402 (45 vasos/min, 150 y 300 ml misma boca). Equipo crítico; OC semana 4."),
+    7: ("SPX Flow / Fabricante sanitario nacional", "Colombia (Medellín / Bogotá)", "Nacional", "COP", "DDP Planta Guasca",
+        28.8, 0.0, 1.2, "Estimación referencia sanitaria (bomba dosificadora fruta P-403 y mezclador estático MX-403). Confirmar en 1.4.1."),
+    8: ("Mettler Toledo Garvens / Minebea Intec", "Alemania (FOB Hamburgo)", "Importado", "USD", "FOB Puerto origen",
+        65.5, 4.5, 10.0, "Estimación catálogo industrial (CK-401 bolsas y CK-402 vasos, hasta 60 und/min con rechazo neumático). Confirmar en 1.4.1."),
+    9: ("Intralox / Fabricante sanitario nacional", "Colombia (Bogotá)", "Nacional", "COP", "DDP Planta Guasca",
+        38.4, 0.0, 1.6, "Estimación ensamble local con banda modular grado alimenticio (CV-401, CV-402, CV-501 en AISI 304/316). Confirmar en 1.4.1."),
+    10: ("Rockwell Automation / Rittal / Fortinet", "EE. UU. / Alemania (FOB Miami / Distr. Colombia)", "Importado", "USD", "FOB Puerto origen",
+         68.5, 4.0, 10.5, "Estimación distribuidor autorizado (CompactLogix 5380, 2 E/S remotas, tableros Rittal IP66, PowerFlex, Stratix 5700, firewall DMZ)."),
+    11: ("Advantech / Schneider Electric / Moxa", "Taiwán / EE. UU. (FOB Miami)", "Importado", "USD", "FOB Puerto origen",
+         24.8, 1.5, 3.7, "Estimación catálogo OT (2 PC industriales Node-RED, 2 paneles HMI-01/02 IP65, UPS, router 4G, equipo de salto). Confirmar en 1.4.1."),
+    12: ("Huawei Cloud (ECS + OBS)", "Nube pública (Región Latinoamérica)", "Servicio nube", "USD", "Suscripción nube",
+         6.0, 0.0, 0.0, "Suscripción directa durante las 26 semanas del proyecto (entornos desarrollo, pruebas y producción en un mismo ECS)."),
+    13: ("Inoxcol / Fabricante sanitario nacional", "Colombia (Bogotá / Sabana)", "Nacional", "COP", "DDP Planta Guasca",
+         48.0, 0.0, 2.0, "Estimación fabricante nacional en AISI 316L (CIP-901 dos tanques automatizados). Confirmar en paquete 1.4.1."),
+    14: ("GEA Niro Soavi / SPX Flow APV", "Italia / Dinamarca (FOB Génova / Hamburgo)", "Importado", "USD", "FOB Puerto origen",
+         77.5, 6.0, 11.5, "Estimación sanitaria (H-301 dos etapas, 1.500 L/h, 200 bar, motor 11 kW). Equipo de largo plazo; OC semana 4."),
+    15: ("Fabricante sanitario nacional / Mettler Toledo", "Colombia (Bogotá)", "Nacional", "COP", "DDP Planta Guasca",
+         19.2, 0.0, 0.8, "Estimación ensamble nacional con celdas de carga certificadas (DS-206, 20 kg/lote). Confirmar en paquete 1.4.1."),
+    16: ("Videojet / Domino Printing", "EE. UU. / Reino Unido (FOB Miami)", "Importado", "USD", "FOB Puerto origen",
+         20.5, 1.5, 3.0, "Estimación codificación continua (CD-401 bolsas y CD-402 vasos, 60 und/min, enlace MES). Confirmar en 1.4.1."),
+    17: ("Instalaciones Sanitarias Sabana / Bürkert", "Colombia (Bogotá)", "Nacional", "COP", "DDP Planta Guasca",
+         9.5, 0.0, 0.5, "Estimación suministro local y accesorios sanitarios para agua helada en chaqueta de T-301 (TV-304, XV-904)."),
+    18: ("Fabricante lácteo nacional / Packo-DeLaval", "Colombia (Sabana de Bogotá)", "Nacional", "COP", "DDP Planta Guasca",
+         28.5, 0.0, 1.5, "Estimación tanque enfriador comercial 1.000 L (4 kW) con válvulas XV-101/102 para conservar lote 2 a 4 °C."),
+    19: ("Taller metalmecánico sanitario local", "Colombia (Bogotá)", "Nacional", "COP", "DDP Planta Guasca",
+         5.7, 0.0, 0.3, "Estimación fabricación local en acero inoxidable AISI 304 sanitario (MA-501, acumulador 2 min para encajonado manual)."),
+    20: ("Rockwell Automation (ref. plc.company 2026)", "EE. UU. (entrega electrónica)", "Licencia digital", "USD", "Licencia electrónica",
+         None, 0.0, 0.0, "Precio referencia edición Professional USD 5.000–7.000/puesto (plc.company, extremo alto USD 7.000). Confirmar con distribuidor en 1.4.1."),
+}
+
+
 # --------------------------------------------------------------------------- libro
 def construir(p: dict, r: dict) -> Workbook:
     wb = Workbook()
@@ -194,6 +241,7 @@ def construir(p: dict, r: dict) -> Workbook:
     res.title = "Resumen"
     S = wb.create_sheet("Supuestos")
     INV = wb.create_sheet("Inversión")
+    COT = wb.create_sheet("Cotizaciones")
     ING = wb.create_sheet("Ingeniería")
     PRO = wb.create_sheet("Producción")
     OPE = wb.create_sheet("Operación")
@@ -736,6 +784,66 @@ def construir(p: dict, r: dict) -> Workbook:
     R["clase_sw"], R["clase_eq"], R["vasos_capex"] = iv("C51"), iv("C52"), iv("C49")
     INV.freeze_panes = "C5"
 
+    # ======================================================================= Cotizaciones
+    titulo(COT, "Cotizaciones de referencia y costos de importación (20 rubros)",
+           "Origen, moneda, Incoterm, flete y nacionalización en millones de COP, sin IVA. "
+           "Las cotizaciones formales se piden en el paquete 1.4.1.")
+    anchos(COT, [8, 42, 30, 26, 15, 10, 20, 15, 14, 17, 16, 14, 46])
+    encabezado(COT, 4, ["N.º", "Rubro", "Proveedor / marca de referencia", "Origen", "Alcance", "Moneda", "Incoterm",
+                        "Precio base FOB / Ex-Works (M COP)", "Flete y seguro (M COP)",
+                        "Arancel, nacionalización y transporte a Guasca (M COP)",
+                        "Total puesto en planta (M COP)", "Diferencia con Inversión", "Observaciones"])
+    COT.row_dimensions[4].height = 42
+    for i, (k, d) in enumerate(rub.items()):
+        fr = rf0 + i
+        prov, orig, alc, mon, inco, fob, flete, nac, obs = COTIZACIONES_META[int(k)]
+        poner(COT, f"A{fr}", k, alinear="center", color=NEGRO)
+        poner(COT, f"B{fr}", d["nombre"])
+        poner(COT, f"C{fr}", prov)
+        poner(COT, f"D{fr}", orig)
+        poner(COT, f"E{fr}", alc, alinear="center")
+        poner(COT, f"F{fr}", mon, alinear="center")
+        poner(COT, f"G{fr}", inco, alinear="center")
+        poner(COT, f"H{fr}", f"='Inversión'!C{fr}" if fob is None else fob, MM)
+        poner(COT, f"I{fr}", flete, MM)
+        poner(COT, f"J{fr}", nac, MM)
+        poner(COT, f"K{fr}", f"=H{fr}+I{fr}+J{fr}", MM, negrita=True)
+        poner(COT, f"L{fr}", f"=K{fr}-'Inversión'!C{fr}", MM2)
+        poner(COT, f"M{fr}", obs)
+    tot_cot = rf1 + 1
+    assert tot_cot == 25
+    poner(COT, f"A{tot_cot}", "Total", negrita=True, relleno=RELLENO_TOTAL)
+    poner(COT, f"B{tot_cot}", "Equipos, hardware, nube y licencia (los 20 rubros de la inversión)",
+          negrita=True, relleno=RELLENO_TOTAL)
+    for cc in "CDEFGM":
+        poner(COT, f"{cc}{tot_cot}", None, relleno=RELLENO_TOTAL)
+    for cc, fm in (("H", MM), ("I", MM), ("J", MM), ("K", MM), ("L", MM2)):
+        poner(COT, f"{cc}{tot_cot}", f"=SUM({cc}{rf0}:{cc}{rf1})", fm, True, RELLENO_TOTAL)
+    comentar(COT, f"L{tot_cot}", "Control: tiene que dar cero. Lo puesto en planta cuadra con la hoja Inversión.")
+
+    info_cot = tot_cot + 2
+    fila_robot = [
+        ("A", "R-501", None, "center"),
+        ("B", "Celda robotizada de encanastado y paletizado R-501 (etapa posterior, NO suma a la inversión)", None, None),
+        ("C", "ABB Robotics (IRB 460) + integrador local", None, None),
+        ("D", "Suecia / China (FOB), integración en Bogotá", None, None),
+        ("E", "Importado (etapa 2)", None, "center"),
+        ("F", "USD", None, "center"),
+        ("G", "FOB Puerto origen", None, "center"),
+        ("H", 148.0, MM, None),
+        ("I", 10.0, MM, None),
+        ("J", 22.0, MM, None),
+        ("K", f"=H{info_cot}+I{info_cot}+J{info_cot}", MM, None),
+        ("L", None, None, None),
+        ("M", "Solo informativo, no entra en la inversión inicial (unos 180,0 M en equipos; 210,0 M con montaje y "
+              "contingencia). Se deja reservado el nodo #20 de EtherNet/IP.", None, None),
+    ]
+    for cc, v, fm, al in fila_robot:
+        poner(COT, f"{cc}{info_cot}", v, fm, cc == "K", RELLENO_SECCION, al)
+    nota(COT, f"A{info_cot + 2}", "Los rubros importados ya incluyen flete internacional, seguro, arancel, "
+                                  "nacionalización y transporte hasta Guasca (Cundinamarca).")
+    COT.freeze_panes = "C5"
+
     # ======================================================================= Flujo de caja
     titulo(FLU, "Flujo de caja del proyecto",
            "Solo lo que cambia frente a hoy (flujo incremental). Millones de COP de 2026.")
@@ -1086,6 +1194,7 @@ def construir_resumen(ws, R, wb):
     guia = [
         ("Supuestos", "Los datos de entrada: precios, costos, personal, tasas y crédito."),
         ("Inversión", "En qué se gasta la inversión: equipos, software, ingeniería, montaje y contingencia."),
+        ("Cotizaciones", "Origen, moneda, condición de entrega (FOB/DDP), transporte e importación de los 20 rubros."),
         ("Ingeniería", "Las horas de cada integrante por paquete, las tarifas y los dos contratos."),
         ("Producción", "Cuánto se produce y se vende hoy y con la propuesta."),
         ("Operación", "Lo que cuesta cada año mantener la propuesta andando."),
@@ -1190,6 +1299,8 @@ def verificar(ruta: Path = SALIDA) -> int:
     esperado = {
         ("Inversión", "C31"): b["cap"]["total"],
         ("Inversión", "C26"): b["cap"]["equipos"],
+        ("Cotizaciones", "K25"): b["cap"]["equipos"],
+        ("Cotizaciones", "L25"): 0.0,
         ("Inversión", "C27"): b["cap"]["ingenieria"],
         ("Inversión", "C28"): b["cap"]["montaje"],
         ("Inversión", "C30"): b["cap"]["contingencia"],

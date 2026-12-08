@@ -308,7 +308,7 @@ La calibración se hace teniendo en cuenta que no se espera que el gemelo digita
 > **Nota sobre la calidad.** En el gemelo digital no se modeló la el rechazo por calidad debido a la alta complejidad de esta implementación. Por ello, el indicador de calidad se modela como un paseo suave acotado en el rango **[85 %, 95 %]**.
 
 > Indicadores\
-> ![indicadores](./imagenes/23-scada-OEE.png)
+> ![indicadores](./imagenes/23-scada-oee.png)
 
 ---
 

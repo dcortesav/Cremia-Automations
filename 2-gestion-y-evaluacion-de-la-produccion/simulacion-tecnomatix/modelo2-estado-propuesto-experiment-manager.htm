@@ -1,0 +1,1080 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="generator" content="Plant Simulation 2606.0008">
+<base target="_blank">
+<title>ExperimentManager (2026-12-06 18:58)</title>
+<style id="defaultCSS">
+body {
+margin:            0;
+}
+html {
+scroll-behavior: smooth;
+}
+h1, h2, h3, h4, h5, h6 {
+padding:    1px 5px 3px;
+}
+h1 {
+padding:   0 0 0 5px;
+}
+h2 {
+padding:   0 5px 0;
+}
+h3 {
+padding:   1px 5px 0;
+}
+body {
+color: black;
+background-color: white;
+background-position: left top;
+background-repeat:   repeat;
+font-family: 'Segoe UI', Helvetica, 'Open Sans', sans-serif;
+font-size: 15px;
+}
+h1 {
+color: #00557c;
+background-color: #ccf2f8;
+font-family: 'Segoe UI', Helvetica, 'Open Sans', sans-serif;
+font-size: 21px;
+font-style: italic;
+border-top: 2px solid #006e9d;
+border-right: 2px solid #006e9d;
+border-bottom: 2px solid #006e9d;
+border-left: 2px solid #006e9d;
+}
+h2 {
+color: #006e9d;
+font-family: 'Segoe UI', Helvetica, 'Open Sans', sans-serif;
+font-size: 19px;
+font-style: italic;
+border-top: none;
+border-right: none;
+border-bottom: 1px solid #006e9d;
+border-left: 8px solid #006e9d;
+}
+h3 {
+color: #006e9d;
+font-family: 'Segoe UI', Helvetica, 'Open Sans', sans-serif;
+font-size: 17px;
+font-style: italic;
+border-top-style: none;
+border-right-style: none;
+border-bottom: 1px solid #006e9d;
+border-left: 4px solid #006e9d;
+}
+h4 {
+color: #006e9d;
+font-family: 'Segoe UI', Helvetica, 'Open Sans', sans-serif;
+font-size: 16px;
+font-style: italic;
+border-top-style: none;
+border-right-style: none;
+border-bottom: 1px solid #006e9d;
+border-left: 1px solid #006e9d;
+}
+h5 {
+color: #006e9d;
+font-family: 'Segoe UI', Helvetica, 'Open Sans', sans-serif;
+font-size: 15px;
+font-style: italic;
+border-top-style: none;
+border-right-style: none;
+border-bottom: 1px dotted #006e9d;
+border-left: 1px dotted #006e9d;
+}
+h6 {
+color: #006e9d;
+font-family: 'Segoe UI', Helvetica, 'Open Sans', sans-serif;
+font-size: 15px;
+font-style: italic;
+border-top-style: none;
+border-right-style: none;
+border-bottom: 1px dotted #006e9d;
+border-left-style: none;
+}
+figure {
+display:        inline-block;
+margin:         1em;
+vertical-align: text-top;
+}
+figure img {
+border:     1px solid black;
+box-shadow: 0 10px 6px -6px #777;
+}
+figure table {
+box-shadow: 10px 10px 6px -6px #777;
+}
+figcaption {
+padding-top: 0.25em;
+font-size:   11pt;
+text-align:  left;
+}
+blockquote {
+margin:      0;
+margin-left: 40px;
+padding:     0.4em;
+}
+table {
+display:          inline-block;
+border:           1px solid #464646;
+padding:          0;
+caption-side:     top;
+border-collapse:  collapse;
+border-spacing:   0;
+empty-cells:      show;
+font-size:        10pt;
+text-align:       left;
+box-shadow:       10px 10px 6px -6px #777;
+}
+table caption {
+border:     none;
+font-size:  11pt;
+}
+table thead {
+border: 1px solid #464646;
+}
+table tbody {
+border: 1px solid #464646;
+}
+table tr {
+border: 1px solid #464646;
+}
+table tr:nth-child(even) {
+background-color:#F0F0F0;
+}
+table th {
+background-color: #DCDCDC;
+color:            #1E1E1E;
+border:           1px solid #464646;
+}
+table th, table td {
+padding: 0.05em 0.2em;
+}
+table td {
+border:  1px solid #464646;
+}
+table th.header.column.index {
+text-align:  center !important;
+}
+table th.row.index {
+text-align:  left !important;
+}
+table th.statistics.data.cell {
+text-align:  right !important;
+}
+table tbody tr:hover th,
+table tbody tr:hover td {background-color: transparent;
+}
+table tbody tr:hover {
+background-color: #A3D0DC;
+}
+h1:first-child,
+h2:first-child,
+h3:first-child,
+h4:first-child,
+h5:first-child,
+h6:first-child,
+figure:first-child,
+table:first-child {
+margin-top: 0;
+}
+a {
+text-decoration: none;
+color: #005f87;
+}
+a:visited{
+color: #005f87;
+}
+a:hover {
+text-decoration: underline;
+}
+button {
+border:     none;
+padding:    0;
+width:      auto;
+height:     auto;
+background: transparent;
+}
+button img {
+border: none;
+}
+nav #toc {
+margin-top:  0;
+font-weight: bold;
+}
+nav #toc ul {
+list-style:  disc;
+}
+nav #toc .toc2, nav #toc .toc3, nav #toc .toc4 {
+padding:     0.3em 0 0.3em 0.3em;
+font-weight: normal;
+}
+nav #toc li {
+padding-left: 0.4em;
+text-indent:  -0.8em;
+}
+nav #toc .toc2 li, nav #toc .toc3 li, nav #toc .toc4 li {
+padding-left: 0.6em;
+text-indent:  -0.8em;
+}
+nav #toc li a {
+white-space:     normal;
+text-decoration: none;
+color:           #000000;
+}
+nav #toc li a:hover {
+text-decoration: underline;
+}
+footer {
+font-size:   11px;
+font-weight: bold;
+text-align:  center;
+}
+.error-generate {
+background-color: #FA142D;
+color:            white;
+border:           1pt solid black;
+margin:           2pt;
+}
+.Network .objectImage {
+border: 1px solid black;
+}
+.NwChart {
+display: inline-block;
+}
+.NwChart svg {
+border:     1px solid black;
+box-shadow: 0 10px 6px -6px #777;
+}
+.NwCheckbox.Checked.Before::before {
+content: "✓ ";
+color:   green;
+}
+.NwCheckbox.Checked.After:after {
+content: " ✓";
+color:   green;
+}
+.NwCheckbox.Unchecked.Before::before {
+content: "✗ ";
+color:   red;
+}
+.NwCheckbox.Unchecked.After:after {
+content: " ✗";
+color:   red;
+}
+.NwGanttChart rect {
+stroke-width:    1;
+stroke:          rgb(100,100,100);
+shape-rendering: crispEdges;
+}
+.NwGanttChart svg {
+display:      block;
+}
+.NwGanttChart svg text {
+font-family: 'Segoe UI', 'Open Sans', Verdana, Arial, Helvetica, sans-serif;
+font-size:    10pt;
+}
+.NwGanttChart .GanttHeader table {
+display:          table;
+border:           0 none;
+background-color: rgb(240,240,240);
+box-shadow:       none;
+}
+.NwGanttChart .GanttHeader tr:hover {
+background-color: transparent;
+}
+.NwGanttChart .GanttHeader tr {
+border:       0 none;
+height:       24px;
+font-family: 'Segoe UI', 'Open Sans', Verdana, Arial, Helvetica, sans-serif;
+font-size:    10pt;
+}
+.NwGanttChart .GanttHeader td {
+padding:      0 5px 0 5px;
+overflow:     hidden;
+white-space:  nowrap;
+}
+.NwGanttChart .GanttHeader tbody {
+border:       0 none;
+}
+.Comment {
+quotes:           "⚠" "" "‘" "’";
+border-left:      10px solid #FFB900;
+border-bottom:     1px solid #FFB900;
+background-color: #FFF09B;
+vertical-align:   middle;
+}
+.Comment::before {
+color:          #FAA50A;
+content:        open-quote;
+font-size:      2em;
+vertical-align: middle;
+}
+.Comment:after {
+content: close-quote;
+}
+#left {
+position:         fixed;
+float:            left;
+z-index:          1000;
+margin-top:       0;
+background-color: #F0F0F0;
+border-right:     1px solid #006e9d;
+border-bottom:    1px solid #006e9d;
+padding:          0.4em;
+padding-left:     0.8em;
+width:            15em;
+height:           calc(100% - (28px + 1.6em));
+}
+#left header {
+background-image:      url(none);
+background-size:       contain;
+background-repeat:     no-repeat;
+background-attachment: scroll;
+background-clip:       padding-box;
+background-origin:     padding-box;
+background-position:   top center;
+height:                0px;
+}
+nav {
+height:     calc(100% - 0px -  0px + 0.4em);
+overflow-y: auto;
+}
+#left ul {
+padding:      0;
+padding-left: 0.4em;
+font-size:    9pt;
+list-style:   none;
+}
+#left #buttons {
+margin:        8px 0;
+border-top:    1px solid #006e9d;
+border-bottom: 1px solid #006e9d;
+padding:       2px 0;
+}
+#content {
+margin:      0;
+margin-left: 232px;
+margin-left: 15.8em;
+padding:     1em;
+}
+#footerContainer {
+float:            left;
+position:         fixed;
+bottom:           0;
+z-index:          10000;
+border-right:     1px solid #006e9d;
+padding:          0.4em;
+padding-left:     0.8em;
+width:            15em;
+height:           27px;
+vertical-align:   middle;
+color:            white;
+background-color: #55A0B9;
+}
+@media print {
+body {
+background-image: none;
+background-color: white;
+font-family:      Cambria, Constancia, Georgia, 'Times New Roman', serif;
+font-size:        10pt;
+color:            black;
+}
+h1, h2, h3, h4, h5, h6 {
+border:    1pt solid #006e9d;
+padding:   1pt 4pt 2pt;
+font-size: 11pt;
+}
+h1 {
+border-width: 2pt;
+padding:      0pt 0pt 0pt 4pt;
+font-size:    16pt;
+}
+h2 {
+border-left-width: 6pt;
+padding:           0pt 4pt 0pt;
+font-size:         14pt;
+}
+h3 {
+border-left-width: 3pt;
+padding:           1pt 4pt 0pt;
+font-size:         13pt;
+}
+h4 {
+font-size: 12pt;
+}
+figure img {
+box-shadow: none;
+}
+figure table {
+box-shadow: none;
+}
+table {
+font-family: 'Segoe UI', Helvetica, sans-serif;
+font-size:   8pt;
+box-shadow:  none;
+}
+a:link, a:visited {
+background:      transparent;
+font-weight:     bold;
+text-decoration: none;
+color:           #640A00;
+}
+a[href ^= "opendialog:"] {
+font-weight: inherit;
+color:       inherit;
+}
+p {
+orphans: 3;
+widows:  3;
+}
+#content {
+background-color: inherit;
+margin-left:      0;
+padding:          0;
+border-left:      none;
+}
+.NwChart svg {
+box-shadow: none;
+}
+.noprint {
+display: none;
+}
+}
+</style>
+
+</head>
+<body>
+<div id="left" class="noprint">
+<header></header>
+
+<nav tabindex="4">
+<ul id="toc"><li><a target="_self" href="#headLine1"></a><ul class="toc2"><li><a target="_self" href="#headLine2">Overview</a></li>
+<li><a target="_self" href="#headLine3">Values of experiments</a><ul class="toc3"><li><a target="_self" href="#headLine4">Input values (Model parameters)</a></li>
+<li><a target="_self" href="#headLine5">Output values (Results of the simulation study)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a target="_self" href="#headLine6">Statistical Evaluations</a><ul class="toc2"><li><a target="_self" href="#headLine7">Statistics of output values</a><ul class="toc3"><li><a target="_self" href="#headLine8">Evaluations of the output value 'root.Tag_Uds_Conformes'</a></li>
+<li><a target="_self" href="#headLine9">Evaluations of the output value 'root.Tag_Conflictos_Recursos'</a></li>
+<li><a target="_self" href="#headLine10">Evaluations of the output value 'root.Tag_MaxExtra_EK_min'</a></li>
+<li><a target="_self" href="#headLine11">Evaluations of the output value 'root.Tag_MaxExtra_S_min'</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+<div id="footerContainer" class="noprint">
+<footer id="footer">
+<a style="color: white;" href="https://www.siemens.com/plm/PlantSimulation" target="_blank">Plant&nbsp;Simulation&nbsp;2606</a><br><a style="color: white;" href="https://www.siemens.com/plm" target="_blank">Siemens&nbsp;Digital&nbsp;Industries&nbsp;Software</a>
+</footer>
+</div>
+<div id="content"><main tabindex="5">
+<img class="objectImage" src="data:image/png;base64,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" style="width: 100%; max-width: 943px;" alt="">
+<h1 id="headLine1"></h1>
+<ul>
+<li>Model file: Modelo2_Estado_Propuesto.spp</li>
+<li>ExperimentManager: .Models.Model.ExperimentManager</li>
+<li>Generated on: 2026-12-06</li>
+</ul>
+<h2 id="headLine2">Overview</h2>
+Overview of all executed experiments, their parametrizations and the mean values of the target values.<br>
+The number of decimal places of the results is -1.<br>
+<figure>
+<table class="List2D" style="color: #000000; background-color: #ffffff">
+<colgroup><col><col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th class="header column index" style="text-align:center">Experiment</th><th class="header column index" style="text-align:center">root.Param_Incubacion_min</th><th class="header column index" style="text-align:center">root.Tag_Uds_Conformes</th><th class="header column index" style="text-align:center">root.Tag_Conflictos_Recursos</th><th class="header column index" style="text-align:center">root.Tag_MaxExtra_EK_min</th><th class="header column index" style="text-align:center">root.Tag_MaxExtra_S_min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="data row index" style="text-align:center">Exp 1</th><td class="data cell real" style="text-align:right">240</td><td class="data cell real" style="text-align:right">32498.6666666667</td><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right">0</td>
+</tr>
+<tr>
+<th class="data row index" style="text-align:center">Exp 2</th><td class="data cell real" style="text-align:right">300</td><td class="data cell real" style="text-align:right">32498.6666666667</td><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right">45.0343207542859</td><td class="data cell real" style="text-align:right">19</td>
+</tr>
+</tbody>
+</table>
+</figure>
+<br>
+Simulation effort: 2 experiments with 6 observations<br>
+No special charts
+<h2 id="headLine3">Values of experiments</h2>
+<h3 id="headLine4">Input values (Model parameters)</h3>
+<figure>
+<table class="List2D" style="color: #000000; background-color: #ffffff">
+<colgroup><col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th class="header column index" style="text-align:left">Input values</th><th class="header column index" style="text-align:left">set by</th><th class="header column index" style="text-align:left">Original Value</th><th class="header column index" style="text-align:left">Inherited</th><th class="header column index" style="text-align:left">Technical Notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="data row index" style="text-align:left">root.Param_Incubacion_min</th><td class="data cell string" style="text-align:center">Tab</td><td class="data cell string" style="text-align:right"></td><td class="data cell string" style="text-align:center"></td><td class="data cell string">root.Param_Incubacion_min</td>
+</tr>
+</tbody>
+</table>
+</figure>
+<br>
+The input values are set by either the Table <b>ExpTable</b> or by actions of rules.
+<h3 id="headLine5">Output values (Results of the simulation study)</h3>
+<figure>
+<table class="List2D" style="color: #000000; background-color: #ffffff">
+<colgroup><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th class="header column index" style="text-align:left">Target value</th><th class="header column index" style="text-align:left">evaluated by</th><th class="header column index" style="text-align:left">Technical Notation</th><th class="header column index" style="text-align:left">High Values are Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="data row index" style="text-align:left">root.Tag_Uds_Conformes</th><td class="data cell string" style="text-align:center">Tab</td><td class="data cell string">root.Tag_Uds_Conformes</td><td class="data cell string" style="text-align:center"></td>
+</tr>
+<tr>
+<th class="data row index" style="text-align:left">root.Tag_Conflictos_Recursos</th><td class="data cell string" style="text-align:center">Tab</td><td class="data cell string">root.Tag_Conflictos_Recursos</td><td class="data cell string" style="text-align:center"></td>
+</tr>
+<tr>
+<th class="data row index" style="text-align:left">root.Tag_MaxExtra_EK_min</th><td class="data cell string" style="text-align:center">Tab</td><td class="data cell string">root.Tag_MaxExtra_EK_min</td><td class="data cell string" style="text-align:center"></td>
+</tr>
+<tr>
+<th class="data row index" style="text-align:left">root.Tag_MaxExtra_S_min</th><td class="data cell string" style="text-align:center">Tab</td><td class="data cell string">root.Tag_MaxExtra_S_min</td><td class="data cell string" style="text-align:center"></td>
+</tr>
+</tbody>
+</table>
+</figure>
+<br>
+The Output values are evaluated by the table <b>DetailedResults</b> or by conditions of rules.
+<h1 id="headLine6">Statistical Evaluations</h1>
+<ul>
+<li>Statistical reliability<br>
+Observations per experiment: 3<br>
+Confidence level (%): 95</li>
+</ul>
+<h2 id="headLine7">Statistics of output values</h2>
+<h3 id="headLine8">Evaluations of the output value 'root.Tag_Uds_Conformes'</h3>
+Confidence Interval Chart <br>
+
+<figure style="display: block; margin-bottom: 20px;">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI'; border:2px solid black; width: 782px; height: 86px; box-shadow: 10px 10px 6px -6px #777;">
+<rect x="0" y="0" height="50" width="782" fill="#dcdcdc"></rect>
+<rect x="0" y="0" height="86" width="100" fill="#dcdcdc"></rect>
+<line x1="0" y1="50" x2="782" y2="50" stroke="black" stroke-width="1"></line>
+<line x1="100" y1="0" x2="100" y2="86" stroke="black" stroke-width="1"></line>
+<text fill="black" font-size="14" font-weight="bold" x="12" y="32">Experiment</text>
+<g transform="translate(107,0)">
+<text fill="black" font-size="12" transform="translate(2,42) rotate(-25)">32464.76</text>
+<line x1="0" y1="45" x2="0" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="0" y1="50" x2="0" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="12" y1="50" x2="12" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="24" y1="50" x2="24" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="36" y1="50" x2="36" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="48" y1="50" x2="48" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(62,42) rotate(-25)">32471.54</text>
+<line x1="60" y1="45" x2="60" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="60" y1="50" x2="60" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="72" y1="50" x2="72" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="84" y1="50" x2="84" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="96" y1="50" x2="96" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="108" y1="50" x2="108" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(122,42) rotate(-25)">32478.32</text>
+<line x1="120" y1="45" x2="120" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="120" y1="50" x2="120" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="132" y1="50" x2="132" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="144" y1="50" x2="144" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="156" y1="50" x2="156" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="168" y1="50" x2="168" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(182,42) rotate(-25)">32485.1</text>
+<line x1="180" y1="45" x2="180" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="180" y1="50" x2="180" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="192" y1="50" x2="192" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="204" y1="50" x2="204" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="216" y1="50" x2="216" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="228" y1="50" x2="228" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(242,42) rotate(-25)">32491.88</text>
+<line x1="240" y1="45" x2="240" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="240" y1="50" x2="240" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="252" y1="50" x2="252" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="264" y1="50" x2="264" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="276" y1="50" x2="276" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="288" y1="50" x2="288" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(302,42) rotate(-25)">32498.67</text>
+<line x1="300" y1="45" x2="300" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="300" y1="50" x2="300" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="312" y1="50" x2="312" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="324" y1="50" x2="324" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="336" y1="50" x2="336" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="348" y1="50" x2="348" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(362,42) rotate(-25)">32505.45</text>
+<line x1="360" y1="45" x2="360" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="360" y1="50" x2="360" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="372" y1="50" x2="372" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="384" y1="50" x2="384" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="396" y1="50" x2="396" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="408" y1="50" x2="408" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(422,42) rotate(-25)">32512.23</text>
+<line x1="420" y1="45" x2="420" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="420" y1="50" x2="420" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="432" y1="50" x2="432" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="444" y1="50" x2="444" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="456" y1="50" x2="456" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="468" y1="50" x2="468" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(482,42) rotate(-25)">32519.01</text>
+<line x1="480" y1="45" x2="480" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="480" y1="50" x2="480" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="492" y1="50" x2="492" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="504" y1="50" x2="504" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="516" y1="50" x2="516" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="528" y1="50" x2="528" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(542,42) rotate(-25)">32525.79</text>
+<line x1="540" y1="45" x2="540" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="540" y1="50" x2="540" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="552" y1="50" x2="552" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="564" y1="50" x2="564" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="576" y1="50" x2="576" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="588" y1="50" x2="588" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(602,42) rotate(-25)">32532.58</text>
+<line x1="600" y1="45" x2="600" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="600" y1="50" x2="600" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="612" y1="50" x2="612" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="624" y1="50" x2="624" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="636" y1="50" x2="636" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="648" y1="50" x2="648" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+</g>
+<g transform="translate(0,52)">
+<text fill="black" font-size="14" font-weight="bold" x="0" y="14">Exp 1</text>
+<line x1="516.114076086368" y1="5" x2="516.114076086368" y2="13" style="stroke:blue;stroke-width:1"></line>
+<line x1="277.242720329067" y1="5" x2="277.242720329067" y2="13" style="stroke:blue;stroke-width:1"></line>
+<rect fill="#598DFF" x="107" y="7" width="600" height="4"></rect>
+<line x1="406.99999999971" y1="5" x2="406.99999999971" y2="13" style="stroke:red;stroke-width:1"></line>
+<line x1="277.242720329067" y1="9" x2="516.114076086368" y2="9" style="stroke:blue;stroke-width:1"></line>
+<line x1="0" y1="18" x2="782" y2="18" stroke="black" stroke-width="1"></line>
+</g>
+<g transform="translate(0,70)">
+<text fill="black" font-size="14" font-weight="bold" x="0" y="14">Exp 2</text>
+<line x1="516.114076086368" y1="5" x2="516.114076086368" y2="13" style="stroke:blue;stroke-width:1"></line>
+<line x1="277.242720329067" y1="5" x2="277.242720329067" y2="13" style="stroke:blue;stroke-width:1"></line>
+<rect fill="#598DFF" x="107" y="7" width="600" height="4"></rect>
+<line x1="406.99999999971" y1="5" x2="406.99999999971" y2="13" style="stroke:red;stroke-width:1"></line>
+<line x1="277.242720329067" y1="9" x2="516.114076086368" y2="9" style="stroke:blue;stroke-width:1"></line>
+<line x1="0" y1="18" x2="782" y2="18" stroke="black" stroke-width="1"></line>
+</g>
+</svg>
+</figure>
+<br>Detailed Results<br>
+<figure>
+<table class="List2D" style="color: #000000; background-color: #ffffff">
+<colgroup><col><col><col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th class="header column index" style="text-align:left">Experiment</th><th class="header column index" style="text-align:left">root.Tag_Uds_Conformes</th><th class="header column index" style="text-align:left">Standard Deviation</th><th class="header column index" style="text-align:left">Minimum</th><th class="header column index" style="text-align:left">Maximum</th><th class="header column index" style="text-align:left">Left interval bound</th><th class="header column index" style="text-align:left">Right interval bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="data row index" style="text-align:center">Exp 1</th><td class="data cell real" style="text-align:right">32498.6666666667</td><td class="data cell real" style="text-align:right">13.6503968167178</td><td class="data cell real" style="text-align:right">32484</td><td class="data cell real" style="text-align:right">32511</td><td class="data cell real" style="text-align:right">32464.7572011541</td><td class="data cell real" style="text-align:right">32532.5761321793</td>
+</tr>
+<tr>
+<th class="data row index" style="text-align:center">Exp 2</th><td class="data cell real" style="text-align:right">32498.6666666667</td><td class="data cell real" style="text-align:right">13.6503968167178</td><td class="data cell real" style="text-align:right">32484</td><td class="data cell real" style="text-align:right">32511</td><td class="data cell real" style="text-align:right">32464.7572011541</td><td class="data cell real" style="text-align:right">32532.5761321793</td>
+</tr>
+</tbody>
+</table>
+</figure>
+<br>
+Table of the p-values of the T-test of the output value 'root.Tag_Uds_Conformes'<br>
+<figure>
+<table class="List2D" style="color: #000000; background-color: #ffffff">
+<colgroup><col><col></colgroup>
+<thead>
+<tr>
+<th class="header column index" style="text-align:center"></th><th class="header column index" style="text-align:center">Exp 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="data row index" style="text-align:center">Exp 1</th><td class="data cell string" style="text-align:center">1</td>
+</tr>
+</tbody>
+</table>
+</figure>
+
+<h3 id="headLine9">Evaluations of the output value 'root.Tag_Conflictos_Recursos'</h3>
+Confidence Interval Chart <br>
+
+<figure style="display: block; margin-bottom: 20px;">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI'; border:2px solid black; width: 760px; height: 86px; box-shadow: 10px 10px 6px -6px #777;">
+<rect x="0" y="0" height="50" width="760" fill="#dcdcdc"></rect>
+<rect x="0" y="0" height="86" width="100" fill="#dcdcdc"></rect>
+<line x1="0" y1="50" x2="760" y2="50" stroke="black" stroke-width="1"></line>
+<line x1="100" y1="0" x2="100" y2="86" stroke="black" stroke-width="1"></line>
+<text fill="black" font-size="14" font-weight="bold" x="12" y="32">Experiment</text>
+<g transform="translate(107,0)">
+<text fill="black" font-size="12" transform="translate(2,42) rotate(-60)"></text>
+<line x1="0" y1="45" x2="0" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="0" y1="50" x2="0" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="12" y1="50" x2="12" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="24" y1="50" x2="24" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="36" y1="50" x2="36" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="48" y1="50" x2="48" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(62,42) rotate(-60)"></text>
+<line x1="60" y1="45" x2="60" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="60" y1="50" x2="60" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="72" y1="50" x2="72" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="84" y1="50" x2="84" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="96" y1="50" x2="96" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="108" y1="50" x2="108" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(122,42) rotate(-60)"></text>
+<line x1="120" y1="45" x2="120" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="120" y1="50" x2="120" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="132" y1="50" x2="132" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="144" y1="50" x2="144" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="156" y1="50" x2="156" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="168" y1="50" x2="168" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(182,42) rotate(-60)"></text>
+<line x1="180" y1="45" x2="180" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="180" y1="50" x2="180" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="192" y1="50" x2="192" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="204" y1="50" x2="204" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="216" y1="50" x2="216" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="228" y1="50" x2="228" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(242,42) rotate(-60)"></text>
+<line x1="240" y1="45" x2="240" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="240" y1="50" x2="240" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="252" y1="50" x2="252" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="264" y1="50" x2="264" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="276" y1="50" x2="276" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="288" y1="50" x2="288" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(302,42) rotate(-60)"></text>
+<line x1="300" y1="45" x2="300" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="300" y1="50" x2="300" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="312" y1="50" x2="312" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="324" y1="50" x2="324" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="336" y1="50" x2="336" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="348" y1="50" x2="348" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(362,42) rotate(-60)"></text>
+<line x1="360" y1="45" x2="360" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="360" y1="50" x2="360" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="372" y1="50" x2="372" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="384" y1="50" x2="384" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="396" y1="50" x2="396" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="408" y1="50" x2="408" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(422,42) rotate(-60)"></text>
+<line x1="420" y1="45" x2="420" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="420" y1="50" x2="420" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="432" y1="50" x2="432" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="444" y1="50" x2="444" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="456" y1="50" x2="456" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="468" y1="50" x2="468" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(482,42) rotate(-60)"></text>
+<line x1="480" y1="45" x2="480" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="480" y1="50" x2="480" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="492" y1="50" x2="492" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="504" y1="50" x2="504" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="516" y1="50" x2="516" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="528" y1="50" x2="528" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(542,42) rotate(-60)"></text>
+<line x1="540" y1="45" x2="540" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="540" y1="50" x2="540" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="552" y1="50" x2="552" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="564" y1="50" x2="564" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="576" y1="50" x2="576" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="588" y1="50" x2="588" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(602,42) rotate(-60)"></text>
+<line x1="600" y1="45" x2="600" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="600" y1="50" x2="600" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="612" y1="50" x2="612" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="624" y1="50" x2="624" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="636" y1="50" x2="636" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="648" y1="50" x2="648" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+</g>
+</svg>
+</figure>
+<br>Detailed Results<br>
+<figure>
+<table class="List2D" style="color: #000000; background-color: #ffffff">
+<colgroup><col><col><col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th class="header column index" style="text-align:left">Experiment</th><th class="header column index" style="text-align:left">root.Tag_Conflictos_Recursos</th><th class="header column index" style="text-align:left">Standard Deviation</th><th class="header column index" style="text-align:left">Minimum</th><th class="header column index" style="text-align:left">Maximum</th><th class="header column index" style="text-align:left">Left interval bound</th><th class="header column index" style="text-align:left">Right interval bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="data row index" style="text-align:center">Exp 1</th><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td>
+</tr>
+<tr>
+<th class="data row index" style="text-align:center">Exp 2</th><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
+</figure>
+<br>
+The analysis of variance is impossible.<br>
+At least two experiments with random output for 'root.Tag_Conflictos_Recursos' are needed.
+<h3 id="headLine10">Evaluations of the output value 'root.Tag_MaxExtra_EK_min'</h3>
+Confidence Interval Chart <br>
+
+<figure style="display: block; margin-bottom: 20px;">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI'; border:2px solid black; width: 760px; height: 86px; box-shadow: 10px 10px 6px -6px #777;">
+<rect x="0" y="0" height="50" width="760" fill="#dcdcdc"></rect>
+<rect x="0" y="0" height="86" width="100" fill="#dcdcdc"></rect>
+<line x1="0" y1="50" x2="760" y2="50" stroke="black" stroke-width="1"></line>
+<line x1="100" y1="0" x2="100" y2="86" stroke="black" stroke-width="1"></line>
+<text fill="black" font-size="14" font-weight="bold" x="12" y="32">Experiment</text>
+<g transform="translate(107,0)">
+<text fill="black" font-size="12" transform="translate(2,42) rotate(-60)">0</text>
+<line x1="0" y1="45" x2="0" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="0" y1="50" x2="0" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="12" y1="50" x2="12" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="24" y1="50" x2="24" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="36" y1="50" x2="36" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="48" y1="50" x2="48" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(62,42) rotate(-60)">6.73</text>
+<line x1="60" y1="45" x2="60" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="60" y1="50" x2="60" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="72" y1="50" x2="72" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="84" y1="50" x2="84" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="96" y1="50" x2="96" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="108" y1="50" x2="108" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(122,42) rotate(-60)">13.47</text>
+<line x1="120" y1="45" x2="120" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="120" y1="50" x2="120" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="132" y1="50" x2="132" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="144" y1="50" x2="144" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="156" y1="50" x2="156" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="168" y1="50" x2="168" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(182,42) rotate(-60)">20.2</text>
+<line x1="180" y1="45" x2="180" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="180" y1="50" x2="180" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="192" y1="50" x2="192" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="204" y1="50" x2="204" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="216" y1="50" x2="216" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="228" y1="50" x2="228" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(242,42) rotate(-60)">26.94</text>
+<line x1="240" y1="45" x2="240" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="240" y1="50" x2="240" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="252" y1="50" x2="252" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="264" y1="50" x2="264" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="276" y1="50" x2="276" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="288" y1="50" x2="288" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(302,42) rotate(-60)">33.67</text>
+<line x1="300" y1="45" x2="300" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="300" y1="50" x2="300" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="312" y1="50" x2="312" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="324" y1="50" x2="324" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="336" y1="50" x2="336" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="348" y1="50" x2="348" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(362,42) rotate(-60)">40.41</text>
+<line x1="360" y1="45" x2="360" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="360" y1="50" x2="360" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="372" y1="50" x2="372" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="384" y1="50" x2="384" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="396" y1="50" x2="396" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="408" y1="50" x2="408" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(422,42) rotate(-60)">47.14</text>
+<line x1="420" y1="45" x2="420" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="420" y1="50" x2="420" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="432" y1="50" x2="432" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="444" y1="50" x2="444" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="456" y1="50" x2="456" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="468" y1="50" x2="468" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(482,42) rotate(-60)">53.87</text>
+<line x1="480" y1="45" x2="480" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="480" y1="50" x2="480" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="492" y1="50" x2="492" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="504" y1="50" x2="504" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="516" y1="50" x2="516" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="528" y1="50" x2="528" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(542,42) rotate(-60)">60.61</text>
+<line x1="540" y1="45" x2="540" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="540" y1="50" x2="540" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="552" y1="50" x2="552" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="564" y1="50" x2="564" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="576" y1="50" x2="576" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="588" y1="50" x2="588" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(602,42) rotate(-60)">67.34</text>
+<line x1="600" y1="45" x2="600" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="600" y1="50" x2="600" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="612" y1="50" x2="612" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="624" y1="50" x2="624" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="636" y1="50" x2="636" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="648" y1="50" x2="648" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+</g>
+<g transform="translate(0,52)">
+<text fill="black" font-size="14" font-weight="bold" x="0" y="14">Exp 1</text>
+<line x1="107" y1="5" x2="107" y2="13" style="stroke:blue;stroke-width:1"></line>
+<line x1="107" y1="5" x2="107" y2="13" style="stroke:blue;stroke-width:1"></line>
+<rect fill="#598DFF" x="107" y="7" width="0" height="4"></rect>
+<line x1="107" y1="5" x2="107" y2="13" style="stroke:red;stroke-width:1"></line>
+<line x1="107" y1="9" x2="107" y2="9" style="stroke:blue;stroke-width:1"></line>
+<line x1="0" y1="18" x2="760" y2="18" stroke="black" stroke-width="1"></line>
+</g>
+<g transform="translate(0,70)">
+<text fill="black" font-size="14" font-weight="bold" x="0" y="14">Exp 2</text>
+<line x1="600.573029225224" y1="5" x2="600.573029225224" y2="13" style="stroke:blue;stroke-width:1"></line>
+<line x1="459.345311644876" y1="5" x2="459.345311644876" y2="13" style="stroke:blue;stroke-width:1"></line>
+<rect fill="#598DFF" x="309.468386281726" y="7" width="397.531613718274" height="4"></rect>
+<line x1="508.234193140863" y1="5" x2="508.234193140863" y2="13" style="stroke:red;stroke-width:1"></line>
+<line x1="459.345311644876" y1="9" x2="600.573029225224" y2="9" style="stroke:blue;stroke-width:1"></line>
+<line x1="0" y1="18" x2="760" y2="18" stroke="black" stroke-width="1"></line>
+</g>
+</svg>
+</figure>
+<br>Detailed Results<br>
+<figure>
+<table class="List2D" style="color: #000000; background-color: #ffffff">
+<colgroup><col><col><col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th class="header column index" style="text-align:left">Experiment</th><th class="header column index" style="text-align:left">root.Tag_MaxExtra_EK_min</th><th class="header column index" style="text-align:left">Standard Deviation</th><th class="header column index" style="text-align:left">Minimum</th><th class="header column index" style="text-align:left">Maximum</th><th class="header column index" style="text-align:left">Left interval bound</th><th class="header column index" style="text-align:left">Right interval bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="data row index" style="text-align:center">Exp 1</th><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td>
+</tr>
+<tr>
+<th class="data row index" style="text-align:center">Exp 2</th><td class="data cell real" style="text-align:right">45.0343207542859</td><td class="data cell real" style="text-align:right">8.98073100408021</td><td class="data cell real" style="text-align:right">39.5470576838736</td><td class="data cell real" style="text-align:right">55.3983845190126</td><td class="data cell real" style="text-align:right">22.7249481880843</td><td class="data cell real" style="text-align:right">67.3436933204876</td>
+</tr>
+</tbody>
+</table>
+</figure>
+<br>
+The analysis of variance is impossible.<br>
+At least two experiments with random output for 'root.Tag_MaxExtra_EK_min' are needed.
+<h3 id="headLine11">Evaluations of the output value 'root.Tag_MaxExtra_S_min'</h3>
+Confidence Interval Chart <br>
+
+<figure style="display: block; margin-bottom: 20px;">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI'; border:2px solid black; width: 760px; height: 86px; box-shadow: 10px 10px 6px -6px #777;">
+<rect x="0" y="0" height="50" width="760" fill="#dcdcdc"></rect>
+<rect x="0" y="0" height="86" width="100" fill="#dcdcdc"></rect>
+<line x1="0" y1="50" x2="760" y2="50" stroke="black" stroke-width="1"></line>
+<line x1="100" y1="0" x2="100" y2="86" stroke="black" stroke-width="1"></line>
+<text fill="black" font-size="14" font-weight="bold" x="12" y="32">Experiment</text>
+<g transform="translate(107,0)">
+<text fill="black" font-size="12" transform="translate(2,42) rotate(-60)">0</text>
+<line x1="0" y1="45" x2="0" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="0" y1="50" x2="0" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="12" y1="50" x2="12" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="24" y1="50" x2="24" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="36" y1="50" x2="36" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="48" y1="50" x2="48" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(62,42) rotate(-60)">2.09</text>
+<line x1="60" y1="45" x2="60" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="60" y1="50" x2="60" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="72" y1="50" x2="72" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="84" y1="50" x2="84" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="96" y1="50" x2="96" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="108" y1="50" x2="108" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(122,42) rotate(-60)">4.18</text>
+<line x1="120" y1="45" x2="120" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="120" y1="50" x2="120" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="132" y1="50" x2="132" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="144" y1="50" x2="144" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="156" y1="50" x2="156" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="168" y1="50" x2="168" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(182,42) rotate(-60)">6.27</text>
+<line x1="180" y1="45" x2="180" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="180" y1="50" x2="180" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="192" y1="50" x2="192" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="204" y1="50" x2="204" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="216" y1="50" x2="216" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="228" y1="50" x2="228" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(242,42) rotate(-60)">8.36</text>
+<line x1="240" y1="45" x2="240" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="240" y1="50" x2="240" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="252" y1="50" x2="252" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="264" y1="50" x2="264" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="276" y1="50" x2="276" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="288" y1="50" x2="288" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(302,42) rotate(-60)">10.45</text>
+<line x1="300" y1="45" x2="300" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="300" y1="50" x2="300" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="312" y1="50" x2="312" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="324" y1="50" x2="324" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="336" y1="50" x2="336" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="348" y1="50" x2="348" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(362,42) rotate(-60)">12.54</text>
+<line x1="360" y1="45" x2="360" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="360" y1="50" x2="360" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="372" y1="50" x2="372" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="384" y1="50" x2="384" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="396" y1="50" x2="396" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="408" y1="50" x2="408" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(422,42) rotate(-60)">14.63</text>
+<line x1="420" y1="45" x2="420" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="420" y1="50" x2="420" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="432" y1="50" x2="432" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="444" y1="50" x2="444" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="456" y1="50" x2="456" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="468" y1="50" x2="468" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(482,42) rotate(-60)">16.72</text>
+<line x1="480" y1="45" x2="480" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="480" y1="50" x2="480" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="492" y1="50" x2="492" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="504" y1="50" x2="504" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="516" y1="50" x2="516" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="528" y1="50" x2="528" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(542,42) rotate(-60)">18.81</text>
+<line x1="540" y1="45" x2="540" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="540" y1="50" x2="540" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="552" y1="50" x2="552" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="564" y1="50" x2="564" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="576" y1="50" x2="576" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="588" y1="50" x2="588" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<text fill="black" font-size="12" transform="translate(602,42) rotate(-60)">20.9</text>
+<line x1="600" y1="45" x2="600" y2="50" style="stroke:black;stroke-width:1"></line>
+<line x1="600" y1="50" x2="600" y2="86" style="stroke:#c8c8c8;stroke-width:1;"></line>
+<line x1="612" y1="50" x2="612" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="624" y1="50" x2="624" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="636" y1="50" x2="636" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+<line x1="648" y1="50" x2="648" y2="86" style="stroke:#c8c8c8;stroke-width:1;stroke-dasharray: 5 5"></line>
+</g>
+<g transform="translate(0,52)">
+<text fill="black" font-size="14" font-weight="bold" x="0" y="14">Exp 1</text>
+<rect fill="#598DFF" x="107" y="7" width="0" height="4"></rect>
+<line x1="107" y1="5" x2="107" y2="13" style="stroke:red;stroke-width:1"></line>
+<line x1="0" y1="18" x2="760" y2="18" stroke="black" stroke-width="1"></line>
+</g>
+<g transform="translate(0,70)">
+<text fill="black" font-size="14" font-weight="bold" x="0" y="14">Exp 2</text>
+<rect fill="#598DFF" x="652.454545454545" y="7" width="0" height="4"></rect>
+<line x1="652.454545454545" y1="5" x2="652.454545454545" y2="13" style="stroke:red;stroke-width:1"></line>
+<line x1="0" y1="18" x2="760" y2="18" stroke="black" stroke-width="1"></line>
+</g>
+</svg>
+</figure>
+<br>Detailed Results<br>
+<figure>
+<table class="List2D" style="color: #000000; background-color: #ffffff">
+<colgroup><col><col><col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th class="header column index" style="text-align:left">Experiment</th><th class="header column index" style="text-align:left">root.Tag_MaxExtra_S_min</th><th class="header column index" style="text-align:left">Standard Deviation</th><th class="header column index" style="text-align:left">Minimum</th><th class="header column index" style="text-align:left">Maximum</th><th class="header column index" style="text-align:left">Left interval bound</th><th class="header column index" style="text-align:left">Right interval bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="data row index" style="text-align:center">Exp 1</th><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td>
+</tr>
+<tr>
+<th class="data row index" style="text-align:center">Exp 2</th><td class="data cell real" style="text-align:right">19</td><td class="data cell real" style="text-align:right">0</td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td><td class="data cell real" style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
+</figure>
+<br>
+The analysis of variance is impossible.<br>
+At least two experiments with random output for 'root.Tag_MaxExtra_S_min' are needed.<br>
+<br>
+</main>
+</div>
+
+
+</body></html>

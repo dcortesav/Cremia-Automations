@@ -39,7 +39,7 @@ ENTREGABLES = {
     "1.3.5": ("Plano de distribución con TK-102", "1.3.1"),
     "1.4.1": ("Cuadro comparativo de proveedores", "Ingeniería conceptual de la oferta"),
     "1.4.2": ("Órdenes emitidas en la semana 4, plan de entregas y nacionalización", "1.3.1, 1.4.1"),
-    "1.4.3": ("Protocolos FAT firmados", "1.4.2"),
+    "1.4.3": ("Protocolos FAT ejecutados por el fabricante y aprobados de forma remota, por videoconferencia", "1.4.2"),
     "1.5.1": ("Programa de fases, lazos PID, enfriamiento nocturno y enclavamientos probado en el emulador", "1.3.2, 1.2.4"),
     "1.5.2": ("Programa de envasado, peso y transporte probado", "1.3.2"),
     "1.5.3": ("Guía de estilo y pantallas de HMI-01 y HMI-02", "1.2.4"),
@@ -56,7 +56,7 @@ ENTREGABLES = {
     "1.6.9": ("Compras, requerimiento de materiales, costo por lote y exportación al facturador (versión 2)", "1.6.8"),
     "1.6.10": ("Tablero diario y reportes aprobados por la gerencia (versión 2)", "1.6.6, 1.6.9"),
     "1.6.11": ("Informes de pruebas unitarias, de integración, de carga y de seguridad; manuales", "1.6.2"),
-    "1.7.1": ("Gemelo digital con sensores y actuadores virtuales", "1.2.2"),
+    "1.7.1": ("Gemelo digital en Siemens NX Mechatronics Concept Designer y Tecnomatix con sensores y actuadores virtuales", "1.2.2"),
     "1.7.2": ("Simulación de las líneas de bolsas y vasos y del encajonado manual", "1.3.4"),
     "1.7.3": ("Informe de validación con lotes, recetas y cortes de internet simulados", "1.5.1–1.5.5, 1.6.3–1.6.5, 1.6.7, 1.7.1"),
     "1.8.1": ("Equipos, TK-102, tuberías y soportes instalados", "1.3.5; 1.4.3 para los equipos importados"),
@@ -69,8 +69,8 @@ ENTREGABLES = {
     "1.9.4": ("Registros de puntos críticos, curvas de enfriamiento nocturno y primeros lotes liberados por registro de proceso", "1.9.3"),
     "1.10.1": ("Plan de gestión del cambio, comunicaciones y medición de adopción", "1.1.1"),
     "1.10.2": ("Personal capacitado y evaluado por rol, en el gemelo digital y en la plataforma", "1.7.3"),
-    "1.10.3": ("Procedimientos operativos, planos finales, manuales y depósito del código fuente", "1.9.2"),
-    "1.10.4": ("Seis semanas de acompañamiento con producción, acta de entrega y metas de adopción medidas", "1.9.4, 1.10.2, 1.10.3"),
+    "1.10.3": ("Procedimientos operativos, planos finales, manuales, depósito del código fuente y programa del PLC entregado con la licencia de Studio 5000 de la planta activada", "1.7.3, 1.9.2"),
+    "1.10.4": ("Acompañamiento con producción en las semanas 22–26 (la estabilización dura seis semanas, de la 21 a la 26, y la semana 21 se dedica al arranque y la validación), acta de entrega y metas de adopción medidas; el paquete cubre las semanas 22–26", "1.9.4, 1.10.2, 1.10.3"),
 }
 
 
@@ -97,33 +97,33 @@ def tablas(r: dict) -> dict[str, str]:
     T = {}
 
     # --- EDT
-    filas = ["| Código | Entregable | Paquetes | Horas | Semanas | Millones de COP |", "| --- | --- | --- | --- | --- | --- |"]
+    filas = ["| Código | Entregable | Paquetes | Horas | Semanas | Valor (millones de COP) |", "| :--- | :--- | ---: | ---: | :---: | ---: |"]
     for c, x in ing["cuentas"].items():
         cods = [k for k in pqs if M.cuenta_de(k) == c]
         filas.append(f"| {c} | {x['nombre']} | {x['paquetes']} | {M.m(x['horas'], 0)} | {_rango(cods, pqs)} | {M.m(x['valor'], 2)} |")
     filas.append(f"| **Total** | | **{sum(x['paquetes'] for x in ing['cuentas'].values())}** | **{M.m(ing['horas'], 0)}** | **1–{p['equipo_cremia']['semanas_proyecto']}** | **{M.m(ing['valor'], 2)}** |")
     T["edt_resumen"] = "\n".join(filas)
 
-    filas = ["| Integrante | Rol | Horas | Ocupación | Semana más cargada |", "| --- | --- | --- | --- | --- |"]
+    filas = ["| Integrante | Rol | Horas | Ocupación | Semana más cargada |", "| :--- | :--- | ---: | ---: | ---: |"]
     for k, x in ing["personas"].items():
         filas.append(f"| {x['nombre']} | {x['rol']} | {M.m(x['horas'], 0)} | {M.pct(x['ocupacion'], 0)} | {M.m(max(carga[k]), 0)} h |")
     filas.append(f"| **Total** | | **{M.m(ing['horas'], 0)}** | **{M.pct(ing['ocupacion'], 0)}** | |")
     T["edt_personas"] = "\n".join(filas)
 
     filas = ["| Código | Paquete de trabajo | Entregable verificable | Responsable (horas) | Horas | Semanas | Depende de |",
-             "| --- | --- | --- | --- | --- | --- | --- |"]
+             "| :--- | :--- | :--- | :--- | ---: | :---: | :--- |"]
     for c, x in pqs.items():
         ent, dep = ENTREGABLES[c]
         filas.append(f"| {c} | {x['nombre']} | {ent} | {_resp(x['h'])} | {M.m(x['horas'], 0)} | {x['semanas']} | {dep} |")
     T["edt_diccionario"] = "\n".join(filas)
 
-    filas = ["| Integrante | Tipo de valor | Horas | Tarifa (COP/h) | Factor sobre su costo | Millones de COP |", "| --- | --- | --- | --- | --- | --- |"]
+    filas = ["| Integrante | Tipo de valor | Horas | Tarifa (COP/h) | Factor sobre su costo | Valor (millones de COP) |", "| :--- | :--- | ---: | ---: | ---: | ---: |"]
     for k, x in ing["personas"].items():
         filas.append(f"| {x['nombre']} | {x['tipo']} | {M.m(x['horas'], 0)} | {M.m(x['tarifa'], 0)} | {M.m(x['factor'], 2)} | {M.m(x['valor'], 2)} |")
-    filas.append(f"| **Total** | | **{M.m(ing['horas'], 0)}** | **{M.m(ing['tarifa_promedio'], 0)} en promedio** | | **{M.m(ing['valor'], 2)}** |")
+    filas.append(f"| **Total** | | **{M.m(ing['horas'], 0)}** | **{M.m(ing['tarifa_promedio'], 0)}** en promedio | | **{M.m(ing['valor'], 2)}** |")
     T["tarifas"] = "\n".join(filas)
 
-    filas = ["| Cuenta de la EDT | Actividad | Horas | Millones de COP |", "| --- | --- | --- | --- |"]
+    filas = ["| Cuenta de la EDT | Actividad | Horas | Valor (millones de COP) |", "| :--- | :--- | ---: | ---: |"]
     for c, x in ing["cuentas"].items():
         filas.append(f"| {c} | {x['nombre']} | {M.m(x['horas'], 0)} | {M.m(x['valor'], 2)} |")
     filas.append(f"| | **Total** | **{M.m(ing['horas'], 0)}** | **{M.m(ing['valor'], 2)}** |")
@@ -131,19 +131,19 @@ def tablas(r: dict) -> dict[str, str]:
 
     alcance = {"1. Diseño, procura y gestión de compras": "1.1.1, 1.1.3 y cuentas 1.2 a 1.4",
                "2. Implementación, software, puesta en marcha y adopción": "1.1.2, 1.1.4 y cuentas 1.5 a 1.10"}
-    filas = ["| Contrato | Paquetes de la EDT | Semanas | Horas | Millones de COP |", "| --- | --- | --- | --- | --- |"]
+    filas = ["| Contrato | Paquetes de la EDT | Semanas | Horas | Valor (millones de COP) |", "| :--- | :--- | :---: | ---: | ---: |"]
     for n, x in ing["contratos"].items():
         filas.append(f"| {n} | {alcance[n]} | {x['semanas']} | {M.m(x['horas'], 0)} | {M.m(x['valor'])} |")
     filas.append(f"| **Total** | | **1–{p['equipo_cremia']['semanas_proyecto']}** | **{M.m(ing['horas'], 0)}** | **{M.m(ing['valor'])}** |")
     T["contratos"] = "\n".join(filas)
 
-    filas = ["| Hito | Semana | Porcentaje | Millones de COP |", "| --- | --- | --- | --- |"]
+    filas = ["| Hito | Semana | Porcentaje | Valor (millones de COP) |", "| :--- | :---: | ---: | ---: |"]
     for nombre, sem, pc in p["finanzas"]["pagos_hitos"]:
         filas.append(f"| {nombre} | {sem} | {M.pct(pc, 0)} | {M.m(pc * cap['total'])} |")
     filas.append(f"| **Total** | | **100 %** | **{M.m(cap['total'])}** |")
     T["pagos"] = "\n".join(filas)
 
-    filas = ["| Código | Actividad | Semanas | Inicio | Fin |", "| --- | --- | --- | --- | --- |"]
+    filas = ["| Código | Actividad | Semanas | Inicio | Fin |", "| :--- | :--- | :---: | :---: | :---: |"]
     for c, x in ing["cuentas"].items():
         cods = [k for k in pqs if M.cuenta_de(k) == c]
         rg = _rango(cods, pqs)
@@ -160,12 +160,12 @@ def tablas(r: dict) -> dict[str, str]:
     T["cronograma"] = "\n".join(filas)
 
     # --- economía
-    filas = ["| N.º | Rubro tecnológico o maquinaria cotizada | Valor estimado (millones de COP) |", "| --- | --- | --- |"]
+    filas = ["| N.º | Rubro tecnológico o maquinaria cotizada | Valor estimado (millones de COP) |", "| :---: | :--- | ---: |"]
     for k, x in p["capex"]["rubros"].items():
         filas.append(f"| {k} | {x['nombre']} | {M.m(x['valor'])} |")
     filas += [f"| | **Subtotal de equipos y software** | **{M.m(cap['equipos'])}** |",
               f"| | Servicios de ingeniería de Cremia Automations ({M.m(ing['horas'], 0)} h en dos contratos, con tarifa por integrante) | {M.m(cap['ingenieria'])} |",
-              f"| | Montaje mecánico y eléctrico por contratistas certificados ({M.pct(p['capex']['montaje_pct'], 0)} de los equipos físicos) | {M.m(cap['montaje'])} |",
+              f"| | Montaje mecánico y eléctrico por contratistas certificados ({M.pct(p['capex']['montaje_pct'], 0)} de los equipos físicos, sin la nube ni la licencia) | {M.m(cap['montaje'])} |",
               f"| | **Subtotal** | **{M.m(cap['subtotal'])}** |",
               f"| | Contingencia del proyecto ({M.pct(p['capex']['contingencia_pct'], 0)}) | {M.m(cap['contingencia'])} |",
               f"| | **Inversión total** | **{M.m(cap['total'])}** |",
@@ -174,10 +174,14 @@ def tablas(r: dict) -> dict[str, str]:
     T["capex"] = "\n".join(filas)
 
     g = cap["grupos"]
-    filas = ["| Grupo | Rubros | Millones de COP | Participación |", "| --- | --- | --- | --- |"]
-    grupos = [("Equipos de proceso", "proceso", "1, 3, 4, 5, 7, 13, 14, 15, 17 y 18"),
-              ("Envasado, inspección y transporte", "envasado", "6, 8, 9, 16 y 19"),
-              ("Instrumentación, control, nodo de borde y nube", None, "2, 10, 11 y 12")]
+    filas = ["| Grupo | Rubros | Valor (millones de COP) | Participación |", "| :--- | :--- | ---: | ---: |"]
+    def _lista(grupos_rub):
+        ks = [str(k) for k, x in p["capex"]["rubros"].items() if x["grupo"] in grupos_rub]
+        return ", ".join(ks[:-1]) + " y " + ks[-1] if len(ks) > 1 else ks[0]
+    grupos = [("Equipos de proceso", "proceso", _lista({"proceso"})),
+              ("Envasado, inspección y transporte", "envasado", _lista({"envasado"})),
+              ("Instrumentación, control, nodo de borde, nube y licencia del PLC", None,
+               _lista({"instrumentacion", "control"}))]
     for nombre, clave, rub in grupos:
         v = g[clave] if clave else g["instrumentacion"] + g["control"]
         filas.append(f"| {nombre} | {rub} | {M.m(v)} | {M.pct(v / cap['total'])} |")
@@ -187,7 +191,7 @@ def tablas(r: dict) -> dict[str, str]:
     filas.append(f"| **Total** | | **{M.m(cap['total'])}** | **100 %** |")
     T["capex_grupos"] = "\n".join(filas)
 
-    filas = ["| Concepto operativo anual | Millones de COP por año |", "| --- | --- |",
+    filas = ["| Concepto operativo anual | Millones de COP por año |", "| :--- | ---: |",
              f"| Margen de contribución anual con la propuesta (600 lotes, unidades conformes) | {M.m(prod['propuesta']['margen'])} |",
              f"| Margen de contribución actual de la planta (300 lotes, unidades conformes) | {M.m(-prod['actual']['margen'])} |",
              f"| **Margen de contribución adicional** | **{M.m(prod['margen_adicional'])}** |"]
@@ -198,7 +202,7 @@ def tablas(r: dict) -> dict[str, str]:
 
     F = b["filas"]
     fila = lambda nombre, clave, signo=1: "| " + nombre + " | — | " + " | ".join(M.m(signo * x[clave]) for x in F) + " |"
-    filas = ["| Concepto financiero | Año 0 | Año 1 | Año 2 | Año 3 | Año 4 | Año 5 |", "| --- | --- | --- | --- | --- | --- | --- |",
+    filas = ["| Concepto financiero | Año 0 | Año 1 | Año 2 | Año 3 | Año 4 | Año 5 |", "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
              f"| Inversión y parada por montaje | {M.m(b['despues'][0])} | — | — | — | — | — |",
              fila("Margen adicional (rampa de ventas)", "margen"),
              fila("Costos de operación", "opex", -1),
@@ -216,7 +220,7 @@ def tablas(r: dict) -> dict[str, str]:
     filas.append("| Flujo acumulado después de impuestos | " + " | ".join(M.m(x) for x in acum) + " |")
     T["flujo"] = "\n".join(filas)
 
-    filas = ["| Indicador | Después de impuestos (principal) | Antes de impuestos |", "| --- | --- | --- |",
+    filas = ["| Indicador | Después de impuestos (principal) | Antes de impuestos |", "| :--- | ---: | ---: |",
              f"| VPN al 15 % | COP {M.m(b['vpn'])} millones | COP {M.m(b['vpn_antes'])} millones |",
              f"| TIR | {M._fmt_tir(b['tir'])} | {M._fmt_tir(b['tir_antes'])} |",
              f"| Periodo de recuperación | {M._fmt_rec(b['rec'])} | {M._fmt_rec(b['rec_antes'])} |",
@@ -225,7 +229,7 @@ def tablas(r: dict) -> dict[str, str]:
              f"| Vasos de equilibrio, con las bolsas al 100 % | {M.pct(r['eq_vasos'])} del plan | — |"]
     T["indicadores"] = "\n".join(filas)
 
-    filas = ["| Escenario | VPN al 15 % (millones de COP) | TIR | Recuperación |", "| --- | --- | --- | --- |"]
+    filas = ["| Escenario | VPN al 15 % (millones de COP) | TIR | Recuperación |", "| :--- | ---: | ---: | ---: |"]
     for n, s2 in r["sens"].items():
         filas.append(f"| {n} | {M.m(s2['vpn'])} | {M._fmt_tir(s2['tir'])} | {M._fmt_rec(s2['rec'])} |")
     sb = r["solo_bolsas"]
@@ -233,13 +237,13 @@ def tablas(r: dict) -> dict[str, str]:
     T["sensibilidad"] = "\n".join(filas)
 
     filas = ["| Año | Intereses | Abono a capital | Cuota | Saldo al final del año | Flujo del proyecto después de impuestos | Ahorro tributario de los intereses | Flujo después de la deuda |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+             "| :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for c in r["credito"]:
         filas.append(f"| {c['ano']} | {M.m(c['interes'])} | {M.m(c['abono'])} | {M.m(c['cuota'])} | {M.m(c['saldo'])} | {M.m(c['flujo_proyecto'])} | {M.m(c['escudo'])} | {M.m(c['despues_deuda'])} |")
     T["credito"] = "\n".join(filas)
 
     filas = ["| Referencia | Unidades llenadas al año | Unidades conformes al año | Ventas (millones de COP) | Margen de contribución (millones de COP) |",
-             "| --- | --- | --- | --- | --- |"]
+             "| :--- | ---: | ---: | ---: | ---: |"]
     for ref, x in prod["propuesta"]["refs"].items():
         filas.append(f"| {ref} | {M.m(x['llenadas_ano'], 0)} | {M.m(x['conformes_ano'], 0)} | {M.m(x['ventas'])} | {M.m(x['margen'])} |")
     pr = prod["propuesta"]

@@ -1,0 +1,625 @@
+[
+    {
+        "id": "278835bc7ce14055",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "25b61ec383649115",
+        "type": "OpcUa-Item",
+        "z": "278835bc7ce14055",
+        "item": "ns=3;s=DESTOP_Controlador_Pick_Place/RAPID/T_ROB1/Module1",
+        "datatype": "",
+        "value": "",
+        "name": "",
+        "x": 300,
+        "y": 120,
+        "wires": [
+            [
+                "20ae19ec8c837695"
+            ]
+        ]
+    },
+    {
+        "id": "20ae19ec8c837695",
+        "type": "OpcUa-Client",
+        "z": "278835bc7ce14055",
+        "endpoint": "8e92d14383d71aea",
+        "action": "browse",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": 1,
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": false,
+        "keepsessionalive": false,
+        "name": "",
+        "applicationName": "",
+        "applicationUri": "",
+        "x": 560,
+        "y": 120,
+        "wires": [
+            [
+                "e4f7f0a1c751b120"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "2aefd865d7113366",
+        "type": "inject",
+        "z": "278835bc7ce14055",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 120,
+        "wires": [
+            [
+                "25b61ec383649115"
+            ]
+        ],
+        "outputLabels": [
+            "2"
+        ]
+    },
+    {
+        "id": "e4f7f0a1c751b120",
+        "type": "debug",
+        "z": "278835bc7ce14055",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "e43387f4a7ef7e38",
+        "type": "OpcUa-Item",
+        "z": "278835bc7ce14055",
+        "item": "ns=3;s=DESTOP_Controlador_Pick_Place/RAPID/T_ROB1/Module1/bStart",
+        "datatype": "Boolean",
+        "value": "",
+        "name": "bStart",
+        "x": 350,
+        "y": 300,
+        "wires": [
+            [
+                "b8fdb4550a994949"
+            ]
+        ]
+    },
+    {
+        "id": "e38df12483c4f9b0",
+        "type": "OpcUa-Item",
+        "z": "278835bc7ce14055",
+        "item": "ns=3;s=DESTOP_Controlador_Pick_Place/RAPID/T_ROB1/Module1/bStart",
+        "datatype": "Boolean",
+        "value": "",
+        "name": "bStop",
+        "x": 350,
+        "y": 400,
+        "wires": [
+            [
+                "b8fdb4550a994949"
+            ]
+        ]
+    },
+    {
+        "id": "468fc7077f3bd056",
+        "type": "inject",
+        "z": "278835bc7ce14055",
+        "name": "bStart",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 130,
+        "y": 300,
+        "wires": [
+            [
+                "e43387f4a7ef7e38"
+            ]
+        ],
+        "outputLabels": [
+            "2"
+        ]
+    },
+    {
+        "id": "fcc28f6c91c011b4",
+        "type": "inject",
+        "z": "278835bc7ce14055",
+        "name": "bStop",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 130,
+        "y": 400,
+        "wires": [
+            [
+                "e38df12483c4f9b0"
+            ]
+        ]
+    },
+    {
+        "id": "b8fdb4550a994949",
+        "type": "OpcUa-Client",
+        "z": "278835bc7ce14055",
+        "endpoint": "8e92d14383d71aea",
+        "action": "write",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": 1,
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": false,
+        "keepsessionalive": false,
+        "name": "Escribir",
+        "applicationName": "",
+        "applicationUri": "",
+        "x": 520,
+        "y": 360,
+        "wires": [
+            [],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "aad11eda54519b9e",
+        "type": "inject",
+        "z": "278835bc7ce14055",
+        "name": "nEstado",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "num",
+        "x": 120,
+        "y": 580,
+        "wires": [
+            [
+                "434564c5316ba3fa"
+            ]
+        ]
+    },
+    {
+        "id": "debb22b4ca7d11af",
+        "type": "inject",
+        "z": "278835bc7ce14055",
+        "name": "nCiclos",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "num",
+        "x": 120,
+        "y": 660,
+        "wires": [
+            [
+                "d4fc1a6b8e17265c"
+            ]
+        ]
+    },
+    {
+        "id": "434564c5316ba3fa",
+        "type": "OpcUa-Item",
+        "z": "278835bc7ce14055",
+        "item": "ns=3;s=DESTOP_Controlador_Pick_Place/RAPID/T_ROB1/Module1/nEstado",
+        "datatype": "Float",
+        "value": "",
+        "name": "nEstado",
+        "x": 280,
+        "y": 580,
+        "wires": [
+            [
+                "808a506dbb5be5b1"
+            ]
+        ]
+    },
+    {
+        "id": "d4fc1a6b8e17265c",
+        "type": "OpcUa-Item",
+        "z": "278835bc7ce14055",
+        "item": "ns=3;s=DESTOP_Controlador_Pick_Place/RAPID/T_ROB1/Module1/nCiclos",
+        "datatype": "Float",
+        "value": "",
+        "name": "nCiclos",
+        "x": 280,
+        "y": 660,
+        "wires": [
+            [
+                "89a16d2d1f519994"
+            ]
+        ]
+    },
+    {
+        "id": "808a506dbb5be5b1",
+        "type": "OpcUa-Client",
+        "z": "278835bc7ce14055",
+        "endpoint": "8e92d14383d71aea",
+        "action": "read",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": 1,
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": false,
+        "keepsessionalive": false,
+        "name": "",
+        "applicationName": "",
+        "applicationUri": "",
+        "x": 540,
+        "y": 560,
+        "wires": [
+            [
+                "844c5969c51e9789",
+                "a3a47f9eacfd7e58"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "844c5969c51e9789",
+        "type": "debug",
+        "z": "278835bc7ce14055",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "89a16d2d1f519994",
+        "type": "OpcUa-Client",
+        "z": "278835bc7ce14055",
+        "endpoint": "8e92d14383d71aea",
+        "action": "read",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": 1,
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": false,
+        "keepsessionalive": false,
+        "name": "",
+        "applicationName": "",
+        "applicationUri": "",
+        "x": 500,
+        "y": 660,
+        "wires": [
+            [
+                "3a3935f6c230cef5",
+                "5c44d0a961c97480"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "3a3935f6c230cef5",
+        "type": "debug",
+        "z": "278835bc7ce14055",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "a3a47f9eacfd7e58",
+        "type": "mqtt out",
+        "z": "278835bc7ce14055",
+        "name": "Publicar nEstado",
+        "topic": "G1amp/NX-robot_Studio/robot/nEstado",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6649a21a5c568a7f",
+        "x": 890,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "5c44d0a961c97480",
+        "type": "mqtt out",
+        "z": "278835bc7ce14055",
+        "name": "Publicar nCiclos",
+        "topic": "G1amp/NX-robot_Studio/robot/nCiclos",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6649a21a5c568a7f",
+        "x": 760,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "a662b85373b86293",
+        "type": "mqtt in",
+        "z": "278835bc7ce14055",
+        "name": "SCADA START",
+        "topic": "G1amp/NX-robot_Studio/scada/start_robot",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "6649a21a5c568a7f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 220,
+        "wires": [
+            [
+                "e43387f4a7ef7e38"
+            ]
+        ]
+    },
+    {
+        "id": "a90abbcfa4f99e71",
+        "type": "mqtt in",
+        "z": "278835bc7ce14055",
+        "name": "SCADA STOP",
+        "topic": "G1amp/NX-robot_Studio/scada/stop_robot",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "6649a21a5c568a7f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 360,
+        "wires": [
+            [
+                "e38df12483c4f9b0"
+            ]
+        ]
+    },
+    {
+        "id": "02e861b505820a8f",
+        "type": "OpcUa-Item",
+        "z": "278835bc7ce14055",
+        "item": "ns=3;s=DESTOP_Controlador_Pick_Place/RAPID/T_ROB1/Module1/bSensorCaja",
+        "datatype": "Boolean",
+        "value": "",
+        "name": "bSensorCaja",
+        "x": 350,
+        "y": 480,
+        "wires": [
+            [
+                "b8fdb4550a994949"
+            ]
+        ]
+    },
+    {
+        "id": "34a0054bc404fc85",
+        "type": "inject",
+        "z": "278835bc7ce14055",
+        "name": "bSensorCaja",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 130,
+        "y": 520,
+        "wires": [
+            [
+                "02e861b505820a8f"
+            ]
+        ]
+    },
+    {
+        "id": "29c1cfb71b6b9801",
+        "type": "mqtt in",
+        "z": "278835bc7ce14055",
+        "name": "NX bSensorCaja",
+        "topic": "/NX-out/CV_3/final_de_carrera",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "6649a21a5c568a7f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 460,
+        "wires": [
+            [
+                "02e861b505820a8f"
+            ]
+        ]
+    },
+    {
+        "id": "8e92d14383d71aea",
+        "type": "OpcUa-Endpoint",
+        "name": "opc",
+        "endpoint": "opc.tcp://localhost:61510/ABB.IoTGateway",
+        "secpol": "Basic256Sha256",
+        "secmode": "SignAndEncrypt",
+        "none": false,
+        "login": true,
+        "usercert": false,
+        "usercertificate": "",
+        "userprivatekey": ""
+    },
+    {
+        "id": "6649a21a5c568a7f",
+        "type": "mqtt-broker",
+        "name": "mqttserver",
+        "broker": "mqtt-dashboard.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "736bfdf5ebb64266",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-opcua": "0.2.355"
+        }
+    }
+]

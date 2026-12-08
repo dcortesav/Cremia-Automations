@@ -1,13 +1,14 @@
 # Módulo 2 · Gestión y Evaluación de la Producción
 
-Entregables de la línea de yogur. Los documentos de este repositorio son la versión vigente (noviembre de 2026).
+Entregables de la línea de yogur (versión vigente, diciembre de 2026).
 
 | Entregable | Documento |
 | --- | --- |
-| Tiempos y capacidades: estado actual y estado propuesto | [`Insumo - Tiempos y capacidades de la línea de yogur.md`](Insumo%20-%20Tiempos%20y%20capacidades%20de%20la%20l%C3%ADnea%20de%20yogur.md) |
-| VSM del estado actual e indicadores (takt time, throughput, MLT, OEE) | [`VSM del estado actual e indicadores - Línea de yogur.md`](VSM%20del%20estado%20actual%20e%20indicadores%20-%20L%C3%ADnea%20de%20yogur.md) |
-| VSM del estado propuesto e indicadores | [`VSM del estado propuesto e indicadores - Línea de yogur.md`](VSM%20del%20estado%20propuesto%20e%20indicadores%20-%20L%C3%ADnea%20de%20yogur.md) |
-| Necesidades de información y funciones del MES y del ERP | [`Necesidades de información y relación con MES y ERP - Línea de yogur.md`](Necesidades%20de%20informaci%C3%B3n%20y%20relaci%C3%B3n%20con%20MES%20y%20ERP%20-%20L%C3%ADnea%20de%20yogur.md) |
+| Tiempos y capacidades: estado actual y estado propuesto | [`tiempos-y-capacidades-linea-yogur.md`](tiempos-y-capacidades-linea-yogur.md) |
+| VSM del estado actual e indicadores (takt time, throughput, MLT, OEE) | [`vsm-estado-actual-e-indicadores.md`](vsm-estado-actual-e-indicadores.md) |
+| VSM del estado propuesto e indicadores | [`vsm-estado-propuesto-e-indicadores.md`](vsm-estado-propuesto-e-indicadores.md) |
+| Necesidades de información y funciones del MES y del ERP | [`necesidades-de-informacion-mes-y-erp.md`](necesidades-de-informacion-mes-y-erp.md) |
+| Simulación en Tecnomatix Plant Simulation (resultados, modelos `.spp` y sensibilidad) | [`simulacion-tecnomatix-resultados.md`](simulacion-tecnomatix-resultados.md) · [`simulacion-tecnomatix`](simulacion-tecnomatix) |
 
 ## Indicadores
 
@@ -21,4 +22,4 @@ Entregables de la línea de yogur. Los documentos de este repositorio son la ver
 | Producto no conforme | 5,06 % | 1,5 % o menos |
 | OEE de la empacadora | ≈ 65 %: disponibilidad 90 %, rendimiento 76 % y calidad 94,9 % | Meta de 82 % |
 
-Los diagramas de bloques y de flujo del estado actual están en [`imagenes`](imagenes); el cursograma y el P&ID del estado actual están en Mermaid dentro del documento de tiempos y capacidades. La investigación de la línea de queso campesino está en [`0-estado-del-arte/queso`](../0-estado-del-arte/queso).
+Los diagramas de bloques y de flujo del estado actual están en [`imagenes`](imagenes); el cursograma y el P&ID del estado actual están en Mermaid dentro del documento de tiempos y capacidades. La investigación de las líneas exploratorias no seleccionadas está en [`0-estado-del-arte/queso`](../0-estado-del-arte/queso) y [`0-estado-del-arte/kumis`](../0-estado-del-arte/kumis).

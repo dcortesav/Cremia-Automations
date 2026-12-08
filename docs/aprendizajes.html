@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Reflexión del equipo de Cremia Automations sobre el aprendizaje basado en problemas y las habilidades transversales." />
+    <meta name="description" content="Análisis y reflexión grupal e individual sobre el proceso de aprendizaje y el uso de inteligencia artificial generativa en Cremia Automations." />
     <title>Aprendizajes | Cremia Automations</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +21,7 @@
           <a href="empresa.html">Empresa</a>
           <a href="diagnostico.html">Diagnóstico</a>
           <a href="solucion.html">Solución</a>
+          <a href="demostracion.html">Demostración</a>
           <a href="valor.html">Valor y personas</a>
           <a href="plan.html">Plan y finanzas</a>
           <a href="aprendizajes.html" aria-current="page">Aprendizajes</a>
@@ -31,36 +32,116 @@
     <main>
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow"><span class="eyebrow-line"></span> Aprendizajes del equipo</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Análisis y reflexión sobre el proceso de aprendizaje</p>
           <h1 class="page-title">Lo que aprendimos<br /><span>resolviendo un problema real.</span></h1>
-          <p class="page-lede">El proyecto se trabajó con aprendizaje basado en problemas: partir del caso de una planta real, proponer una solución y defenderla ante el cliente y los docentes.</p>
+          <p class="page-lede">Síntesis grupal e individual de la gestión del proyecto, el trabajo colaborativo, el proceso de aprendizaje, las recomendaciones para futuros trabajos de Aprendizaje Basado en Problemas orientado a Proyectos (PBL) y el uso crítico de inteligencia artificial generativa.</p>
         </div>
       </section>
 
-      <section class="learning-section section">
+      <section class="learning-section section" style="padding-top: 20px;">
         <div class="container">
-          <div class="learning-grid">
-            <article><h3>Del dato al criterio</h3><p>Aprendimos a partir de un caso medido (601 minutos por lote, 5,06 % de no conformes) y a justificar cada decisión con un cálculo: el tamaño del intercambiador, el número de lotes, el costo de la ingeniería. Cuando un número no cuadraba entre documentos, entendimos que el problema no era de forma sino de fondo.</p></article>
-            <article><h3>Trabajo en equipo</h3><p>Seis personas trabajando en paralelo sobre documentos que dependen unos de otros. Aprendimos a acordar una sola fuente para cada cifra, a revisar el trabajo de los demás y a repartir la carga para que nadie quedara saturado.</p></article>
-            <article><h3>Comunicación para cada público</h3><p>La retroalimentación de la primera entrega nos mostró que el cliente necesita saber qué gana, no todos los detalles técnicos. Ahora separamos lo que se presenta a los dueños de lo que se documenta para la ingeniería.</p></article>
-            <article><h3>Gestión del tiempo y del alcance</h3><p>Un plazo corto no sirve si no cabe el trabajo. Al decidir desarrollar nuestro propio software y prever la importación de los equipos, el proyecto pasó a 26 semanas; repartimos las horas semana a semana, con los festivos, para que nadie pasara de su jornada, y dejamos la celda robotizada para una etapa posterior.</p></article>
-            <article><h3>Una sola fuente para cada cifra</h3><p>Todas las cifras salen de un archivo de parámetros y de un modelo en Python que calcula la producción, el programa diario y las finanzas; un verificador busca cifras viejas en los documentos. Así, cambiar un supuesto no deja contradicciones entre la parte técnica y la económica.</p></article>
-            <article><h3>Uso responsable de la inteligencia artificial</h3><p>Usamos herramientas de IA para redactar borradores y generar diagramas. Aprendimos que su salida debe verificarse: varias inconsistencias de la primera entrega venían de textos generados que nadie había contrastado con nuestros cálculos. Ahora cada cifra se revisa contra su fuente y cada diagrama se simplifica hasta lo que el equipo puede explicar.</p></article>
-            <article><h3>La transformación digital es de las personas</h3><p>Diseñar la tecnología fue solo una parte. Entendimos que el proyecto funciona si los operarios, el jefe de producción y la gerencia adoptan la nueva forma de trabajar, y que eso se planea igual que la ingeniería.</p></article>
+
+          <!-- 1. REFLEXIÓN GRUPAL: GESTIÓN DEL PROYECTO Y TRABAJO COLABORATIVO -->
+          <p class="eyebrow"><span class="eyebrow-line"></span> Componentes 1 y 2 · Redacción grupal</p>
+          <h2>Gestión del proyecto y trabajo colaborativo</h2>
+          <div class="learning-grid" style="margin-top: 24px;">
+            <article><h3>Gestión del proyecto y alcance</h3><p>El equipo planeó el proyecto a 26 semanas con balanceo semanal de carga descontando festivos, ajustó el alcance tras la entrega intermedia (desarrollo propio de SCADA y MES/ERP, licencia de Studio 5000 para la planta y compra diferida de la celda R-501) y mantuvo seguimiento por actas e indicadores.</p></article>
+            <article><h3>Trabajo colaborativo por módulos</h3><p>Seis integrantes trabajaron en paralelo sobre módulos interdependientes (estado del arte, arquitectura OT–IT, VSM y simulación en Tecnomatix, planeación financiera, gemelo digital en NX/Studio 5000, RobotStudio y SCADA en Node-RED), unificando las cifras en un único modelo determinístico en Python.</p></article>
+            <article><h3>Del dato al criterio ingenieril</h3><p>Partir de un caso medido (601 minutos por lote, 5,06 % de producto no conforme) obligó a justificar cada decisión con balance de materia, capacidad de equipos y sensibilidad financiera, verificando los resultados contra pruebas automáticas y simulaciones.</p></article>
+            <article><h3>Retroalimentación docente como punto de inflexión</h3><p>Los cuestionamientos de los profesores tras la primera entrega (duración del proyecto, criterio entre control avanzado y PID, costos reales de licencias y trazabilidad de cada cifra) llevaron a crear una única fuente de verdad (<code>herramientas/parametros.yaml</code>) y a migrar de plataformas comerciales licenciadas hacia Node-RED y un MES/ERP propio en contenedores.</p></article>
+            <article><h3>Integración OT–IT y coordinación en Git</h3><p>El trabajo sobre ramas de GitHub y herramientas de transcripción de acuerdos permitió integrar frentes complejos. Al surgir desarrollos paralelos (dos versiones iniciales del MES o ajustes entre Ladder y SCADA), el equipo eligió integrar sin reemplazar —sumando el módulo ERP sobre el MES base— y evidenció la necesidad de acordar contratos de señales desde temprano.</p></article>
+            <article><h3>Balance colaborativo del cierre</h3><p>La amplitud tecnológica del proyecto exigió distribuir responsabilidades entre tres portátiles (NX + Studio 5000, RobotStudio y SCADA/Cloud), combinando aprendizaje autónomo y apoyo mutuo para que todos comprendieran la articulación completa desde el sensor hasta el nivel de gestión.</p></article>
           </div>
+
+          <!-- 2. USO DE INTELIGENCIA ARTIFICIAL GENERATIVA (15 % DE LA NOTA) -->
+          <p class="eyebrow" style="margin-top: 56px;"><span class="eyebrow-line"></span> Componente 5 · Redacción grupal e individual (15 %)</p>
+          <h2>Uso de inteligencia artificial generativa en el proyecto</h2>
+          <p class="note">Resumen estructurado según los 7 elementos de la guía del curso; el detalle completo con ejemplos y análisis extendido se entrega en el documento PDF único cargado en Classroom.</p>
+
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Integrante</th><th>Reflexión individual</th></tr></thead>
+              <thead>
+                <tr><th style="width: 24%;">Aspecto evaluado</th><th>Síntesis crítica del equipo (perspectiva grupal)</th></tr>
+              </thead>
               <tbody>
-                <tr><td>David Santiago Cortés Ávila</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>Ana María Orozco Reyes</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>Jesús Alberto Rivera Molina</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>David Felipe Cárdenas Cubides</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>Cristian Stiven Hoyos Peralta</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
-                <tr><td>José Andrés Zapata Piñeros</td><td class="pending">Pendiente: crecimiento profesional y habilidades desarrolladas.</td></tr>
+                <tr><td><strong>Herramientas utilizadas</strong></td><td>Agentes de programación y edición (<strong>Kiro CLI</strong> proporcionado por la universidad, <strong>OpenCode</strong> y <strong>Claude Code</strong>), modelos generativos (<strong>Claude / Opus 5.5</strong>, <strong>ChatGPT</strong>, <strong>Gemini</strong>, <strong>GLM 5.3</strong> y <strong>DeepSeek V4.1 Flash</strong>) y apoyo puntual de transcripción de reuniones (<strong>Tactiq</strong>).</td></tr>
+                <tr><td><strong>Ámbitos de aplicación</strong></td><td>Estructuración de documentación técnica y sitio web, scripts de cálculo y verificación en Python, desarrollo del MES/ERP (FastAPI y frontend React/TypeScript), consultas de <code>SimTalk 2.0</code> (Tecnomatix), depuración en RobotStudio/NX, revisión cruzada Ladder–SCADA y lectura guiada de normas ISA.</td></tr>
+                <tr><td><strong>Propósitos y formas de utilización</strong></td><td>Superar barreras de entrada en herramientas sin experiencia previa (React, TypeScript, Docker Compose, Siemens NX MCD o funciones específicas de RobotStudio), acelerar tareas mecánicas y depuración de fallas, resumir normas extensas antes de consultar el original y trabajar con contexto acotado del repositorio y la rúbrica.</td></tr>
+                <tr><td><strong>Alcance de sus aportes</strong></td><td>La IA aportó velocidad en código repetitivo, estructura de formularios/tablas, borradores documentales y la codificación del frontend React/TypeScript; el equipo tomó todas las decisiones de ingeniería, criterios normativos y financieros (Decreto 616/2006, alcance R-501, viabilidad) y realizó la iteración, ajuste y validación técnica.</td></tr>
+                <tr><td><strong>Verificación y validación</strong></td><td>Validación en múltiples capas: fuente única en Python (<code>parametros.yaml</code>, <code>modelo.py</code>, 28 pruebas unitarias y verificador de consistencia), <strong>113 pruebas</strong> en el MES/ERP sobre PostgreSQL en Docker más revisión visual en navegador, calibración de Tecnomatix (&lt; 2 % vs. VSM), contraste contra precios reales de fabricantes y estrategia de <em>«IA como juez»</em> en contexto fresco seguida de revisión humana.</td></tr>
+                <tr><td><strong>Fortalezas y limitaciones</strong></td><td><strong>Fortalezas:</strong> rapidez en código repetitivo, ordenamiento de información dispersa y desbloqueo técnico. <strong>Limitaciones:</strong> emite cifras y referencias con falsa seguridad (como el presupuesto inicial de licencias), desconoce acuerdos del equipo no explicitados (generando entregas desalineadas como un MES paralelo), puede sugerir sintaxis incompatible con la versión local del software y produce textos impersonales sin intervención humana.</td></tr>
+                <tr><td><strong>Impacto en el aprendizaje</strong></td><td>Facilitó abordar normas ISA y herramientas de simulación y reforzó el criterio crítico de ingeniería («saber qué preguntar y qué verificar»). De forma autocrítica, el equipo reconoce que cuando se delegó código en tecnologías sin base previa (como React/TypeScript) el aprendizaje conceptual fue más limitado, por lo que exigió comprender y sustentar cada módulo sin depender de la herramienta.</td></tr>
               </tbody>
             </table>
           </div>
+
+          <p class="eyebrow" style="margin-top: 32px;"><span class="eyebrow-line"></span> Casos representativos de contrastación</p>
+          <div class="learning-grid">
+            <article><h3>1. Contraste de costos de licencias</h3><p>Una estimación inicial apoyada por IA propuso software comercial de SCADA, MES y ERP con montos que parecían razonables. Al contrastarlos contra precios de lista reales de fabricantes tras cuestionamiento interno, se detectó que subestimaba los módulos MES y su soporte anual, motivando la migración a Node-RED y un MES/ERP propio. <em>Lección:</em> una cifra plausible no es una cifra verificada.</p></article>
+            <article><h3>2. Validación de MES/ERP e «IA como juez»</h3><p>El módulo ERP superó 113 pruebas automáticas en Docker/PostgreSQL (casos límite como despacho sin stock o leche con antibióticos) y una auditoría con otro modelo en contexto fresco; sin embargo, fue la inspección humana en el navegador la que detectó y corrigió un desbordamiento visual de tabla invisible para los tests.</p></article>
+            <article><h3>3. Revisión de Ladder y simulación</h3><p>Al contrastar el programa del PLC con las señales del SCADA, la IA planteó hipótesis sobre reinicio de contadores y comandos sostenidos que el equipo trató como lista de verificación sobre el gemelo real. Igualmente, cada consulta de sintaxis para Tecnomatix o RobotStudio se probó y depuró directamente dentro del simulador.</p></article>
+          </div>
+
+          <!-- 3. REFLEXIONES INDIVIDUALES (6 INTEGRANTES) -->
+          <p class="eyebrow" style="margin-top: 56px;"><span class="eyebrow-line"></span> Componentes 3, 4 y 5 · Redacción individual</p>
+          <h2>Reflexión individual por integrante</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 19%;">Integrante y rol</th>
+                  <th style="width: 29%;">Proceso de aprendizaje (conocimientos, dificultades y logros)</th>
+                  <th style="width: 26%;">Uso individual de IA generativa</th>
+                  <th style="width: 26%;">Recomendaciones para futuros trabajos PBL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>David Santiago Cortés Ávila</strong><br /><span style="color: var(--muted); font-size: .8rem;">Gerente de proyecto · Integración</span></td>
+                  <td>Comprendió de manera integral la articulación entre proceso, control, supervisión SCADA, gestión e ingeniería de proyectos bajo ISA-88, ISA-95 e ISA-101, fortaleciendo coordinación, análisis de viabilidad y uso de Git/GitHub. La principal dificultad fue la amplitud temática frente al tiempo disponible, compensada con autoaprendizaje y coordinación continua; se propone profundizar aún más su dominio técnico en herramientas.</td>
+                  <td>Usó Kiro CLI y OpenCode (Opus 5.5, GLM 5.3, DeepSeek V4.1 Flash) para explorar alternativas, verificar consistencia documental, depurar fallas y generar el frontend React/TypeScript con revisión humana e «IA como juez». Reconoce que en React el aprendizaje conceptual fue menor al no tener base previa, y subraya que la IA requiere criterio humano y nunca debe usarse a ciegas.</td>
+                  <td>Depurar y unificar la comunicación de expectativas del proyecto desde el inicio del semestre; ajustar la complejidad o el tamaño de los equipos (p. ej. grupos de 3 personas donde todos trabajen NX, RobotStudio y SCADA) para evitar tareas meramente administrativas y lograr un aprendizaje más profundo y equitativo, manteniendo la formación crítica en uso responsable de IA.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ana María Orozco Reyes</strong><br /><span style="color: var(--muted); font-size: .8rem;">Simulación y mejora · Celda R-501</span></td>
+                  <td>Fortaleció sus habilidades en ABB RobotStudio, aprendió Siemens Tecnomatix y adquirió conocimientos prácticos en Node-RED y protocolos industriales. Superó errores iniciales de configuración y programación al enlazar la celda robotizada con SCADA y NX MCD, comprendiendo la importancia de la coordinación entre subsistemas y desarrollando mayor aprendizaje autónomo.</td>
+                  <td>Empleó la IA como apoyo puntual para buscar información técnica, entender esquemas de conexión, aprender funciones de RobotStudio que desconocía y diagnosticar errores. Destaca que agiliza el aprendizaje, pero exige analizar y verificar cada respuesta para entender realmente la solución y evaluar si es el método más eficiente.</td>
+                  <td>Seguir profundizando de forma práctica en las plataformas de automatización y simulación para ganar mayor autonomía y experiencia en su manejo, fortaleciendo desde temprano la integración entre los módulos del proceso antes de futuros proyectos industriales.</td>
+                </tr>
+                <tr>
+                  <td><strong>Jesús Alberto Rivera Molina</strong><br /><span style="color: var(--muted); font-size: .8rem;">Arquitectura digital · Tecnomatix</span></td>
+                  <td>Lideró el estado del arte (Módulo 0), estructuró la arquitectura ISA-95 y construyó y validó los dos modelos 2D en Tecnomatix Plant Simulation (<em>Modelo 1</em>, <em>Modelo 2</em> y <code>ExperimentManager</code>), cuantificando la eliminación del bloqueo nocturno en <code>T-301</code> (&lt; 2 % de desvío frente al VSM). Superó el reto de modelar turnos, la exclusión mutua de <code>CIP-901</code> y la compuerta <code>C6</code> junto con la unificación documental del repositorio.</td>
+                  <td>Usó ChatGPT y Gemini de forma acotada para consultas de sintaxis en <code>SimTalk 2.0</code>, estructuración de tablas comparativas y verificación de formato y enlaces. Toda la lógica, tiempos y experimentos se ejecutaron y comprobaron manualmente en Plant Simulation contra los VSM, editando las redacciones para evitar textos genéricos o incompatibles con la versión 2606.</td>
+                  <td>Acordar desde el inicio una nomenclatura y un contrato único de señales y cifras para evitar reprocesos; ejecutar pruebas cortas de integración entre controlador, gemelo y SCADA semanas antes del cierre; y priorizar la validación técnica en los simuladores sobre la extensión documental.</td>
+                </tr>
+                <tr>
+                  <td><strong>David Felipe Cárdenas Cubides</strong><br /><span style="color: var(--muted); font-size: .8rem;">Gestión de producción · NX y Studio 5000</span></td>
+                  <td>Resalta la amplitud de temas abordados en la asignatura para adquirir criterio en diversas áreas de automatización y gestión de la producción, aunque señala que el cambio frecuente de temáticas entre sesiones dificultó en ocasiones mantener el hilo conductor de principio a fin.</td>
+                  <td>Destaca la utilidad de la IA para desglosar y comprender el funcionamiento de Siemens NX frente a la escasez de tutoriales enfocados en necesidades puntuales de la línea, así como para ordenar información dispersa de varios documentos y localizar objetos específicos optimizando el tiempo de desarrollo.</td>
+                  <td>Estructurar las sesiones del curso con mayor trazabilidad y continuidad entre temáticas, y definir con claridad desde el inicio del proyecto los tiempos asignados a cada tarea para dividir mejor el trabajo y evitar contratiempos cerca de la entrega final.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cristian Stiven Hoyos Peralta</strong><br /><span style="color: var(--muted); font-size: .8rem;">Financiero y comercial · Módulo 3</span></td>
+                  <td>Comprendió que en evaluación financiera el VPN o la TIR son lo último y que lo difícil es defender el origen trazable de cada supuesto («¿de dónde sale el valor de la leche?»), mirando el proyecto desde el riesgo y la sensibilidad y aceptando con transparencia qué datos requieren soporte. Trabajar en repositorio compartido le enseñó disciplina de revisión e integración entre pares.</td>
+                  <td>Tuvo una experiencia ambivalente: le ahorró mucho tiempo en fórmulas, revisiones y explicaciones, pero cuando delegó demasiado obtuvo un texto impersonal que «se veía hecho por IA». Exigió explicaciones desde cero para poder sustentar cada cifra y reorientó el trabajo a su criterio, concluyendo que el juicio y la responsabilidad siguen siendo humanos.</td>
+                  <td>Exigir trazabilidad completa de todos los supuestos numéricos desde el arranque, fomentar acuerdos explícitos antes de modificar trabajo compartido en repositorio y anteponer el criterio ingenieril («saber qué preguntar y qué verificar») frente a resultados aparentemente terminados.</td>
+                </tr>
+                <tr>
+                  <td><strong>José Andrés Zapata Piñeros</strong><br /><span style="color: var(--muted); font-size: .8rem;">Procesos e instrumentación · Módulo 1</span></td>
+                  <td>Recorrió toda la pirámide ISA-95: desde recetas ISA-88 e instrumentación (25 sensores, 22 actuadores) hasta el módulo ERP (compras, Decreto 616/2006 y ventas) sobre el MES base en Docker/PostgreSQL tras reincorporarse de una incapacidad el 30 de noviembre. Aprendió el valor de la trazabilidad de cifras (<code>parametros.yaml</code>) y de la separación OT/IT entre SCADA y MES. Su deuda pendiente: participar más en el enlace físico PLC–gemelo–robot.</td>
+                  <td>Usó Claude Code como agente de repositorio, ChatGPT para consultas y Tactiq/Gemini para actas, mediante prompts acotados y validación con 113 pruebas en Docker más revisión visual en navegador (donde detectó un error de tabla invisible para los tests). Advierte que la IA da falsa seguridad en cifras y desconoce acuerdos implícitos; mitigó el riesgo exigiendo poder explicar cada módulo sin la herramienta.</td>
+                  <td>Fijar la arquitectura tecnológica temprano y documentar cambios; usar un tablero único con dueño y fecha; acordar el contrato de señales/tópicos antes de programar; integrar pronto aunque sea con datos simulados; mantener una sola fuente de verdad; verificar siempre la IA y pedir retroalimentación parcial a docentes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ESPACIO RESERVADO #10: Documento PDF de Classroom y autorización voluntaria -->
+          <div class="placeholder-slot">
+            <span class="slot-tag">Espacio reservado #10 · Documento PDF único (Classroom) y autorización voluntaria</span>
+            <p>[Confirmar la entrega del PDF completo <em>Análisis y Reflexión sobre el Proceso de Aprendizaje</em> en Classroom (y enlazarlo aquí si también se aloja en GitHub) e incluir, si el equipo así lo decide, la nota de autorización voluntaria para uso académico/divulgación científica por parte del equipo docente.]</p>
+          </div>
+
         </div>
       </section>
     </main>

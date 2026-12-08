@@ -22,4 +22,4 @@ Entregables de la línea de yogur (versión vigente, diciembre de 2026).
 | Producto no conforme | 5,06 % | 1,5 % o menos |
 | OEE de la empacadora | ≈ 65 %: disponibilidad 90 %, rendimiento 76 % y calidad 94,9 % | Meta de 82 % |
 
-El diagrama de bloques del estado actual está en [`imagenes`](imagenes); el cursograma y el P&ID del estado actual están en Mermaid dentro del documento de tiempos y capacidades. La investigación de las líneas exploratorias no seleccionadas está en [`0-estado-del-arte/queso`](../0-estado-del-arte/queso) y [`0-estado-del-arte/kumis`](../0-estado-del-arte/kumis).
+Los diagramas de bloques y de flujo del estado actual están en [`imagenes`](imagenes); el cursograma y el P&ID del estado actual están en Mermaid dentro del documento de tiempos y capacidades. La investigación de las líneas exploratorias no seleccionadas está en [`0-estado-del-arte/queso`](../0-estado-del-arte/queso) y [`0-estado-del-arte/kumis`](../0-estado-del-arte/kumis).

@@ -115,30 +115,53 @@
           <article class="demo-block" id="nx">
             <p class="eyebrow"><span class="eyebrow-line"></span> Digital Factory · Portátil 1</p>
             <h2>Gemelo digital en Siemens NX MCD</h2>
-            <p>La celda de envasado, empaque y manejo de cajas en Siemens NX Mechatronics Concept Designer integra las dos líneas de envase (bolsas y vasos) y tres bandas transportadoras coordinadas por el PLC-01 vía OPC DA (una cuarta banda enlaza hacia la etapa de paletizado en ABB RobotStudio).</p>
+            <p>La celda de envasado, empaque y manejo de cajas en Siemens NX Mechatronics Concept Designer integra las dos líneas de envase (bolsas y vasos) y tres bandas transportadoras coordinadas en tiempo real con Studio 5000 / Logix Emulate mediante <strong>RSLinx OPC Server</strong> (<code>APM.Online</code>, actualización cada <strong>0,1 s</strong>, <strong>10 señales mapeadas</strong> + disparo de generación de caja <code>GEN_CAJA1</code>), superando ampliamente el mínimo de 12 elementos virtuales con <strong>34 objetos mecatrónicos</strong> en el árbol del modelo (5 sensores físicos de línea y 12 actuadores funcionales).</p>
             <div class="badge-row">
-              <span class="badge">5 sensores virtuales</span>
-              <span class="badge">12 actuadores virtuales</span>
-              <span class="badge">17 elementos en NX MCD (supera el mínimo de 12)</span>
-              <span class="badge">2 recetas: vasos y bolsas</span>
+              <span class="badge">5 sensores de línea + 12 actuadores (17 básicos)</span>
+              <span class="badge">34 objetos mecatrónicos totales en NX MCD</span>
+              <span class="badge">OPC DA · RSLinx (APM.Online · 0,1 s)</span>
+              <span class="badge">10 señales mapeadas NX ↔ PLC</span>
+              <span class="badge">2 secuencias: bolsas (1,9 s) y vasos (3,7 s)</span>
             </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
-                  <tr><th>Subsistema en NX MCD</th><th>Sensores virtuales (NX → PLC)</th><th>Actuadores virtuales en NX</th><th>Mando desde PLC (OPC DA)</th></tr>
+                  <tr><th>Subsistema en NX MCD</th><th>Sensor en NX → Tag PLC (OPC DA)</th><th>Actuadores virtuales en NX</th><th>Mando PLC → Señal NX (OPC DA)</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Máquina de bolsas (EMP-401)</td><td><strong>1</strong> · conteo de bolsas que salen (<code>Sensor_Salida_Bolsas</code>)</td><td><strong>3</strong> · bajar bolsa, llenar bolsa y cortar/sellar bolsa</td><td><code>Bolsas</code> (habilita ciclo de máquina)</td></tr>
-                  <tr><td>Máquina de vasos (LL-402)</td><td><strong>1</strong> · conteo de vasos que salen (<code>Sensor_Salida_Vasos</code>)</td><td><strong>6</strong> · dejar vasos, llenar vasos, poner tapas y mecanismo recogedor (3 actuadores)</td><td><code>Vasos</code> (habilita ciclo de máquina)</td></tr>
-                  <tr><td>Bandas transportadoras (1, 2 y 3)</td><td><strong>3</strong> · entre banda 1 y 2 (<code>Sensor_Ini_Banda2</code>), final banda 2 (<code>Sensor_Fin_Banda2</code>) y final banda 3 (<code>Sensor_Fin_Banda3</code>)</td><td><strong>3</strong> · motor <code>Banda_1</code>, motor <code>Banda_2</code> y motor <code>Banda_3</code></td><td><code>Banda_1</code>, <code>Banda_2</code>, <code>Banda_3</code></td></tr>
-                  <tr><td><strong>Total celda NX</strong></td><td><strong>5 sensores virtuales</strong></td><td><strong>12 actuadores virtuales</strong></td><td><strong>5 entradas + 5 salidas OPC DA</strong></td></tr>
+                  <tr><td>Máquina de bolsas (EMP-401)</td><td><strong>1</strong> · <code>bolsas</code> → <code>APM.Online.YS_101_B</code></td><td><strong>3</strong> · bajar bolsa (<code>bajar_bolsavacia</code>), dosificar/mostrar y sellar/cortar bolsa (ciclo 1,9 s)</td><td><code>APM.Online.YY_101_B</code> → <code>Bolsas_ON</code></td></tr>
+                  <tr><td>Máquina de vasos (LL-402)</td><td><strong>1</strong> · <code>salida_vasos</code> → <code>APM.Online.YS_101_V</code></td><td><strong>6</strong> · dispensador/hopper, llenado, tapado y mecanismo recogedor X/Z (ciclo 3,7 s)</td><td><code>APM.Online.YY_101_V</code> → <code>Vasos_ON</code></td></tr>
+                  <tr><td>Bandas transportadoras (1, 2 y 3)</td><td><strong>3</strong> · <code>zs1</code> → <code>ZS_101_01</code> · <code>zs2</code> → <code>ZS_101_02</code> · <code>sensorfinbanda1</code> → <code>ZS_101_03</code></td><td><strong>3</strong> · superficies de transporte motorizadas <code>BANDA_1</code>, <code>Banda2</code> y <code>banda3</code></td><td><code>CV_101_01</code> → <code>BANDA_1</code> · <code>CV_101_02</code> → <code>Banda2</code> · <code>CV_101_03</code> → <code>banda3</code></td></tr>
+                  <tr><td><strong>Total celda NX MCD</strong></td><td><strong>5 sensores de línea (NX → PLC)</strong></td><td><strong>12 actuadores virtuales funcionales (34 objetos MCD)</strong></td><td><strong>5 salidas PLC → NX (10 señales OPC DA en línea)</strong></td></tr>
                 </tbody>
               </table>
             </div>
-            <!-- ESPACIO RESERVADO #3: Capturas / video de NX MCD y confirmación final de actuadores -->
-            <div class="placeholder-slot">
-              <span class="slot-tag">Espacio reservado #3 · Evidencias de Siemens NX MCD (Portátil 1)</span>
-              <p>[Insertar aquí capturas del ensamblaje en NX MCD, listado de señales en Signal Adapter, enlace a video corto de operación con ambas recetas y confirmación final del número de actuadores en el recogedor de vasos.]</p>
+
+            <div class="evidence-grid">
+              <figure class="chart-card">
+                <img src="images/nx/zona-envasado-3-bandas.jpg" alt="Modelo 3D en Siemens NX MCD mostrando máquina de bolsas, máquina de vasos y tres bandas transportadoras" loading="lazy" />
+                <figcaption>Ensamblaje 3D en Siemens NX MCD: estación vertical de bolsas, estación de vasos con pórtico recogedor y tren de 3 bandas hasta la caja.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/nx/arbol-sensores-actuadores-nx.jpg" alt="Árbol de física mecatrónica en NX MCD con sensores de colisión, controles de posición y superficies de transporte" loading="lazy" />
+                <figcaption>Árbol mecatrónico en NX MCD (34 objetos activos): sensores de colisión, controles de posición, superficies de transporte y permutadores.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/nx/secuencia-mcd-bolsas.jpg" alt="Secuencia basada en operaciones en NX MCD para la línea de bolsas con duración de 1,90 s" loading="lazy" />
+                <figcaption>Editor de secuencias de operación en NX MCD: ciclo completo de bajada, llenado, sellado y liberación de bolsa (1,90 s).</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/nx/secuencia-mcd-vasos.jpg" alt="Secuencia basada en operaciones en NX MCD para la línea de vasos con duración de 3,70 s" loading="lazy" />
+                <figcaption>Editor de secuencias de operación en NX MCD: ciclo sincronizado de vasos, llenado, tapado y transferencia X/Z a banda (3,70 s).</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/nx/configuracion-opcda-rslinx.jpg" alt="Configuración del cliente OPC DA en Siemens NX MCD conectado a RSLinx OPC Server sobre el tópico APM.Online" loading="lazy" />
+                <figcaption>Conexión OPC DA en NX MCD contra <code>RSLinx OPC Server</code> (Local · Conectado · 0,10 s) sobre el tópico en línea <code>APM</code>.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/nx/mapeo-senales-opcda-nx-plc.jpg" alt="Mapeo completo de 10 señales entre Signal Adapter de NX MCD y tags APM.Online de Studio 5000" loading="lazy" />
+                <figcaption>Mapeo bidireccional OPC DA verificado: 5 actuadores recibidos desde <code>APM.Online</code> y 5 sensores publicados al PLC.</figcaption>
+              </figure>
             </div>
           </article>
 
@@ -146,28 +169,54 @@
           <article class="demo-block" id="plc">
             <p class="eyebrow"><span class="eyebrow-line"></span> PLC – Logix Emulate · Portátil 1</p>
             <h2>GRAFCET de control y conversión a Ladder</h2>
-            <p>La lógica del controlador separa dos modos mutuamente excluyentes (vasos y bolsas) que comparten la banda de transporte hacia la caja (<code>Banda_2</code>) y la banda de evacuación de cajas llenas (<code>Banda_3</code>), bajo enclavamiento de paro operativo y paro de emergencia (<code>E_STOP</code>).</p>
+            <p>La lógica del programa <code>APM_NX.ACD</code> (<code>taller_01:MainTask:MainProgram:MainRoutine</code>, <strong>17 escalones</strong>) implementa bajo nomenclatura ISA-5.1 el control secuencial mutuamente excluyente entre la línea de bolsas (<code>YY_101_B</code>) y la línea de vasos (<code>YY_101_V</code>), el conteo de unidades en banda y caja, y la evacuación automática de cajas llenas hacia la salida mediante <code>Banda 3</code> (<code>CV_101_03</code>), con rearme automático del lote según el <code>selector</code> de ruta activo.</p>
 
             <div class="diagram-card">
               <pre class="mermaid">
 flowchart TD
-    E0(["E0 · Reposo<br/>Salidas = 0 · Esperando inicio desde SCADA"]) -->|"ON_Vasos AND NOT ON_Bolsas AND NOT E_STOP"| E1["E1 · Modo Vasos en marcha<br/>Activa Vasos + Banda_1 + Banda_2<br/>Cuenta Count_02 y Count_04"]
-    E0 -->|"ON_Bolsas AND NOT ON_Vasos AND NOT E_STOP"| E2["E2 · Modo Bolsas en marcha<br/>Activa Bolsas + Banda_2 (sin Banda_1)<br/>Cuenta Count_01 y Count_03"]
-    E1 -->|"Count_04.DN (meta_vasos alcanzada)"| E3["E3 · Cierre de llenado<br/>Apaga Vasos/Bolsas, Banda_1 y Banda_2"]
-    E2 -->|"Count_03.DN (meta_bolsas alcanzada)"| E3
-    E3 -->|"Transición inmediata"| E4["E4 · Evacuación de caja llena<br/>Activa Banda_3 hasta Sensor_Fin_Banda3 (o TON 5 s)"]
-    E4 -->|"Sensor_Fin_Banda3 OR TON_Evac_B3.DN"| E5["E5 · Fin de ciclo<br/>Incrementa Count_05 (cajas), resetea contadores de unidad"]
-    E5 --> E0
-    E1 -.->|"OFF_vasos OR E_STOP"| E0
-    E2 -.->|"OFF_Bolsas OR E_STOP"| E0
-    E4 -.->|"E_STOP"| E0
+    E0(["E0 · Reposo y Seguridad (Rungs 0, 2, 4, 5)<br/>HS_101_EMG / STOP_B / STOP_V · RESET contadores"]) -->|"HS_101_START_B (selector = 1)"| E1["E1 · Modo Bolsas (Rungs 1, 6, 8, 13)<br/>OTL YY_101_B y CV_101_02 · OTU YY_101_V<br/>Count_01 (YS_101_B) y Count_04 (ZS_101_02)"]
+    E0 -->|"HS_101_START_V (selector = 0)"| E2["E2 · Modo Vasos (Rungs 3, 7, 10, 12, 13)<br/>OTL CV_101_01, CV_101_02 y YY_101_V · OTU YY_101_B<br/>Count_02 (YS_101_V), Count_06 (ZS_101_01) y Count_04"]
+    E1 -->|"Count_01.DN (Rung 9)"| E3["E3 · Pausa de dosificación (Rungs 9, 11)<br/>OTU YY_101_B / OTU YY_101_V mientras completa llegada"]
+    E2 -->|"Count_02.DN (Rung 11)"| E3
+    E3 -->|"Count_04.DN (Rung 14)"| E4["E4 · Evacuación de caja llena (Rung 14)<br/>OTL CV_101_03 (banda 3 activa)"]
+    E4 -->|"ZS_101_03 (Rung 15)"| E5["E5 · Conteo de caja y relevo (Rungs 15, 16)<br/>CTU Count_05 (Preset 10) · RES Count_01..04<br/>OTU CV_101_03 · OTE GEN_CAJA1 · Auto-rearanca por selector"]
+    E5 -->|"Rung 16 (GEN_CAJA1 + selector)"| E1
+    E5 -->|"Rung 16 (GEN_CAJA1 + NOT selector)"| E2
               </pre>
             </div>
 
-            <!-- ESPACIO RESERVADO #4: Evidencia paso a paso de GRAFCET a Ladder en Logix Emulate (EXIGIDO EN WEB) -->
-            <div class="placeholder-slot">
-              <span class="slot-tag">Espacio reservado #4 · Conversión GRAFCET → Ladder en Studio 5000 / Logix Emulate (Obligatorio en página web)</span>
-              <p>[Insertar aquí las capturas paso a paso de la traducción del GRAFCET a los escalones (rungs) en Ladder dentro de Studio 5000 / Logix Emulate (Slot 2), tabla de Controller Tags definitiva, validación en línea PLC–NX, clip corto y enlace al archivo <code>.L5X</code> / <code>.ACD</code> en el repositorio.]</p>
+            <div class="badge-row">
+              <span class="badge">Studio 5000 / Logix Emulate</span>
+              <span class="badge">Proyecto APM_NX.ACD · 17 rungs</span>
+              <span class="badge">RSLinx OPC DA · APM.Online</span>
+              <span class="badge">Interlock mutuo Bolsas / Vasos</span>
+            </div>
+
+            <h3>Conversión paso a paso de GRAFCET a Ladder (<code>APM_NX.ACD</code> · Rungs 0–16)</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Etapa GRAFCET</th><th>Rungs</th><th>Instrucciones Ladder y tags implementados</th><th>Comportamiento en línea con NX MCD</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>E0 · Seguridad, Paro y Reset</strong></td><td>0, 2, 4, 5</td><td><code>XIC HS_101_EMG</code> + <code>XIO HS_101_RESET</code> desenclavan (<code>OTU</code>) <code>YY_101_B</code>, <code>YY_101_V</code> y <code>CV_101_01..03</code>. Rungs 2 y 4 desenclavan por <code>HS_101_STOP_B/V</code>. Rung 5 resetea (<code>RES</code>) <code>Count_01..Count_06</code>.</td><td>Detiene de inmediato todas las bandas y máquinas en NX ante paro operativo o emergencia y limpia acumuladores.</td></tr>
+                  <tr><td><strong>E1 / E2 · Selección e Interlock de Ruta</strong></td><td>1, 3, 6, 7</td><td>Rung 1 (<code>HS_101_START_B</code>): enclava <code>selector</code>, <code>YY_101_B</code>, <code>CV_101_02</code> y desenclava <code>YY_101_V</code>. Rung 3 (<code>HS_101_START_V</code>): desenclava <code>selector</code> y <code>YY_101_B</code>; enclava <code>CV_101_01</code>, <code>CV_101_02</code> y <code>YY_101_V</code>. Rungs 6–7 refuerzan exclusión mutua.</td><td>Garantiza enclavamiento eléctrico entre ambas recetas (nunca producen bolsas y vasos al tiempo).</td></tr>
+                  <tr><td><strong>Conteo de Producción y Banda 2</strong></td><td>8, 10, 12, 13</td><td>Contadores <code>CTU</code>: <code>YS_101_B</code> → <code>Count_01</code> (32); <code>YS_101_V</code> → <code>Count_02</code> (32); <code>ZS_101_01</code> → <code>Count_06</code> (64); <code>ZS_101_02</code> → <code>Count_04</code> (32).</td><td>Registra cada unidad que sale de la máquina e ingresa a la caja en el extremo final de <code>Banda 2</code>.</td></tr>
+                  <tr><td><strong>E3 · Pausa y E4 · Evacuación</strong></td><td>9, 11, 14</td><td><code>Count_01.DN</code> → <code>OTU YY_101_B</code>; <code>Count_02.DN</code> → <code>OTU YY_101_V</code>. Al completarse <code>Count_04.DN</code>, el Rung 14 enclava <code>CV_101_03</code>.</td><td>Detiene el dosificado al alcanzar el cupo y arranca <code>Banda 3</code> para evacuar la caja llena.</td></tr>
+                  <tr><td><strong>E5 · Cierre de Caja y Relevo Automático</strong></td><td>15, 16</td><td><code>ZS_101_03</code> incrementa <code>Count_05</code> (Preset 10 cajas), ejecuta <code>RES</code> en <code>Count_01..04</code>, desenclava <code>CV_101_03</code> y pulsa <code>GEN_CAJA1</code>; Rung 16 re-enclava <code>YY_101_B</code> o <code>YY_101_V</code> según <code>selector</code>.</td><td>Contabiliza la caja terminada, repone caja vacía en el gemelo NX y reanuda el ciclo automáticamente.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="evidence-grid">
+              <figure class="chart-card">
+                <img src="images/plc/ladder-studio5000-rungs-0-14.png" alt="Diagrama Ladder de Studio 5000 APM_NX.ACD página 1 con los escalones 0 al 14" loading="lazy" />
+                <figcaption><code>APM_NX.ACD</code> · Rungs 0–14 en Studio 5000: seguridad (<code>HS_101_EMG</code>), arranque/paro, interlock <code>selector</code>, contadores <code>CTU</code> y disparo de <code>CV_101_03</code>.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/plc/ladder-studio5000-rungs-15-16.png" alt="Diagrama Ladder de Studio 5000 APM_NX.ACD página 2 con los escalones 15 y 16 de evacuación y relevo de caja" loading="lazy" />
+                <figcaption><code>APM_NX.ACD</code> · Rungs 15–16 en Studio 5000: conteo de cajas finales (<code>Count_05</code>), reset de lote, generación de caja (<code>GEN_CAJA1</code>) y rearme por <code>selector</code>.</figcaption>
+              </figure>
             </div>
           </article>
 

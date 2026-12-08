@@ -243,11 +243,71 @@ flowchart TD
             </div>
             <p class="note">Interfaces reservadas en PLC-01: 3 entradas digitales (<code>ZS-501</code>, puerta de vallado y paro de emergencia) y nodo #20 EtherNet/IP; variables OPC UA en Portátil 2: <code>bStart</code>, <code>bStop</code>, <code>nEstado</code> y <code>nCiclos</code>. Compensación de altitud a 2.600 msnm (~74 kPa): +35 % en área de ventosas y caudal de vacío. Documento completo: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/1-transformacion-digital-industrial/justificacion-celda-robotizada-r501.md">justificacion-celda-robotizada-r501.md</a>.</p>
 
-            <!-- ESPACIO RESERVADO #5: Simulación en RobotStudio, código RAPID y matriz de riesgos -->
-            <div class="placeholder-slot">
-              <span class="slot-tag">Espacio reservado #5 · Simulación en ABB RobotStudio, código RAPID y riesgos</span>
-              <p>[Insertar aquí capturas y/o video corto de la celda en RobotStudio (paletizado YB-200 / YV-150 / YV-300), el código RAPID principal (<code>T_ROB1/Module1</code>) y la matriz de análisis de riesgos (ISO 12100 / ISO 10218-2) con sus medidas de mitigación.]</p>
+            <div class="badge-row">
+              <span class="badge">ABB RobotStudio 2025 · RobotWare 6.16.04</span>
+              <span class="badge">ABB IRB 460_110_240 (110 kg · 2,4 m)</span>
+              <span class="badge">Ciclo pick &amp; place: 12 s</span>
+              <span class="badge">IoT Gateway OPC UA + Node-RED</span>
+              <span class="badge">ISO 10218-1/-2</span>
             </div>
+
+            <h3>Simulación en RobotStudio, alternativas y lógica RAPID (<code>T_ROB1/Module1</code>)</h3>
+            <p>En simulación virtual sobre el controlador IRC5 (<code>Controlador_Pick_Place_1</code>), se comparó el <strong>IRB 460</strong> (4 ejes, 2,4 m de alcance, elegido por mayor envolvente vertical y ausencia de singularidades frente al IRB 140) y se adoptó un patrón de <strong>apilado vertical en Z</strong> (3 cajas por pila con <code>off_caja</code> de 150 mm, 12 s por ciclo frente a ≈ 1 min de llegada desde NX). El módulo RAPID <code>T_ROB1/Module1</code> expone variables persistentes (<code>bStart</code>, <code>bSensorCaja</code>, <code>nEstado</code>, <code>nCiclos</code>) por <strong>OPC UA</strong> hacia el Node-RED del Portátil 2 e implementa una rutina de interrupción inmediata (<code>TRAP trapStop</code> con <code>StopMove</code> y <code>StartMove</code> sin liberar la ventosa <code>DO_ventosa</code>).</p>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Rutina / Objeto RAPID</th><th>Variables y señales</th><th>Función en la simulación de la celda</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>main()</code></td><td><code>HOME</code>, <code>bStart</code>, <code>bSensorCaja</code>, <code>DI_sensor</code>, <code>nEstado</code></td><td>Posiciona en <code>HOME</code>, conecta la interrupción <code>trapStop</code>, genera caja al pulso de NX y ejecuta el lazo operativo.</td></tr>
+                  <tr><td><code>TRAP trapStop</code></td><td><code>IPers bStart, intStop</code>, <code>StopMove</code> / <code>StartMove</code></td><td>Frena la trayectoria al instante ante <code>bStart = FALSE</code> manteniendo vacío en <code>DO_ventosa</code> y reanuda en el punto exacto.</td></tr>
+                  <tr><td><code>create_box()</code></td><td><code>DO_caja</code> (pulso 2 s)</td><td>Dispara el <em>Smart Component Source</em> en banda cuando NX notifica caja mediante <code>bSensorCaja</code>.</td></tr>
+                  <tr><td><code>Path_PICK</code> / <code>Path_PLACE</code></td><td><code>WO_Pick</code>, <code>WO_Place</code>, <code>DO_ventosa</code>, <code>off_caja</code> (+150 mm)</td><td>Recoge en final de banda con vacío (<code>MoveLDO</code>) y apila hasta 3 niveles (450 mm), reiniciando ciclo al completar estiba.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Análisis de riesgos y medidas de mitigación (ISO 10218-1/-2)</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>N.º</th><th>Peligro y causa</th><th>Riesgo inicial</th><th>Medida de mitigación implementada / especificada</th><th>Riesgo residual</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>R1</strong></td><td>Impacto o aplastamiento por ingreso al área de movimiento</td><td>Alto</td><td>Cerca perimetral dimensionada al alcance del IRB 460 y dos paros de emergencia (banda y zona posterior)</td><td>Bajo</td></tr>
+                  <tr><td><strong>R2</strong></td><td>Movimiento inesperado sin autorización del operador</td><td>Alto</td><td>Operación condicionada a <code>bStart = TRUE</code> explícito desde la HMI del SCADA</td><td>Bajo</td></tr>
+                  <tr><td><strong>R3</strong></td><td>Detención tardía durante la trayectoria</td><td>Medio</td><td>Interrupción <code>trapStop</code> con <code>StopMove</code>: parada instantánea en el aire y reanudación sin reiniciar</td><td>Bajo</td></tr>
+                  <tr><td><strong>R4</strong></td><td>Caída de caja por pérdida de vacío o paro con carga</td><td>Medio</td><td>Retención activa de <code>DO_ventosa</code> en parada, descenso controlado (<code>v500</code>) y espera de 1 s tras toma</td><td>Bajo</td></tr>
+                  <tr><td><strong>R5</strong></td><td>Colisión con estiba, banda o vallado perimetral</td><td>Medio</td><td>Verificación de alcance/colisiones en RobotStudio y tope de pila a 450 mm (<code>off_caja</code>)</td><td>Bajo</td></tr>
+                  <tr><td><strong>R6</strong></td><td>Acumulación de cajas en banda de alimentación</td><td>Bajo</td><td>Generación unitaria por pulso de NX (ciclo robot 12 s frente a ≈ 1 min entre cajas)</td><td>Bajo</td></tr>
+                  <tr><td><strong>R7</strong></td><td>Pérdida de comunicación con el SCADA</td><td>Medio</td><td>El IRC5 conserva su lógica local y el SCADA activa alarma crítica <code>COMM_ROBOT</code> tras 15 s</td><td>Bajo</td></tr>
+                  <tr><td><strong>R8</strong></td><td>Escritura errónea de comandos desde red</td><td>Medio</td><td>Exposición restringida a las variables <code>PERS</code> mínimas (escalable a broker privado TLS)</td><td>Medio</td></tr>
+                  <tr><td><strong>R9</strong></td><td>Operador no percibe estado operativo de la celda</td><td>Medio</td><td>Columna de luz industrial en 3D y lectura continua de <code>nEstado</code> (0/1/2) en SCADA</td><td>Bajo</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="evidence-grid">
+              <figure class="chart-card">
+                <img src="images/robot/vista-general-celda.png" alt="Vista general 3D de la celda robotizada ABB IRB 460 en RobotStudio con cerca perimetral, banda y estiba" loading="lazy" />
+                <figcaption>Celda robotizada en ABB RobotStudio 2025: robot IRB 460, vacuum gripper, cerca perimetral, paros de emergencia, columna luminosa y estiba.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/robot/vista-superior.png" alt="Layout en vista superior de la celda mostrando envolvente de alcance entre banda de recogida y zona de estiba" loading="lazy" />
+                <figcaption>Disposición superior (layout): banda de entrada con sensor <code>DI_sensor</code>, zona de paletizado (<code>WO_Place</code>) y cerramiento perimetral.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/robot/diagrama-proceso.png" alt="Diagrama de proceso de integración entre NX, MQTT, Node-RED, OPC UA, IoT Gateway y RAPID en RobotStudio" loading="lazy" />
+                <figcaption>Flujo lógico completo de la celda: disparo desde NX por MQTT, control en IRC5, apilado de 3 cajas y parada por interrupción.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/robot/flujo-node-red-portatil-2.png" alt="Flujo Node-RED del Portátil 2 conectando el IoT Gateway OPC UA del controlador IRC5 con el broker MQTT" loading="lazy" />
+                <figcaption>Gateway local Node-RED (Portátil 2): puente bidireccional entre el servidor OPC UA de RobotStudio y el broker HiveMQ MQTT.</figcaption>
+              </figure>
+            </div>
+
+            <p class="note">Módulo completo en repositorio: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/4-celda-robotizada/README.md">4-celda-robotizada/README.md</a> · Código RAPID: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/4-celda-robotizada/robotstudio/module1.mod">module1.mod</a> · Estación Pack&amp;Go: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/4-celda-robotizada/robotstudio/celda.rspag">celda.rspag</a> · Flujo Node-RED: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/4-celda-robotizada/node-red/portatil-2.json">portatil-2.json</a> · Validación en vivo: <a href="https://youtu.be/_JvKInlcccY">video en YouTube</a>.</p>
           </article>
 
           <!-- 6. SCADA NODE-RED Y COMUNICACIONES INDUSTRIALES -->
@@ -297,6 +357,7 @@ flowchart LR
                   <tr><td>Conteo salida de máquinas</td><td><code>G1amp/NX-robot_Studio/plc/count_bolsas</code> · <code>.../count_vasos</code></td><td>int</td><td>PLC</td></tr>
                   <tr><td>Conteo final de banda 2 y cajas evacuadas</td><td><code>.../plc/count_bolsas_final_banda</code> · <code>.../count_vasos_final_banda</code> · <code>.../contador_cajas_finales</code></td><td>int</td><td>PLC</td></tr>
                   <tr><td>Estado y ciclos acumulados del robot</td><td><code>G1amp/NX-robot_Studio/robot/nEstado</code> · <code>.../robot/nCiclos</code></td><td>int</td><td>RobotStudio</td></tr>
+                  <tr><td>Disparo de caja desde gemelo NX hacia RobotStudio</td><td><code>/NX-out/CV_3/final_de_carrera</code> (→ <code>bSensorCaja</code>)</td><td>bool</td><td>NX / PLC → RobotStudio</td></tr>
                   <tr><td>Comandos de inicio desde SCADA</td><td><code>G1amp/NX-robot_Studio/scada/inicio_bolsas_salida</code> · <code>.../inicio_vasos_salida</code></td><td>bool (pulso 500 ms)</td><td>SCADA</td></tr>
                   <tr><td>Consignas de meta del lote (receta: 3.079 / 4.369 / 2.260 u)</td><td><code>G1amp/NX-robot_Studio/scada/meta_bolsas</code> · <code>.../meta_vasos</code></td><td>int</td><td>SCADA</td></tr>
                   <tr><td>Comandos de apagado operativo</td><td><code>G1amp/NX-robot_Studio/scada/apagado_bolsas</code> · <code>.../apagado_vasos</code></td><td>bool (pulso 500 ms)</td><td>SCADA</td></tr>

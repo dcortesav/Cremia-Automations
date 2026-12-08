@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Demostraciones y evidencias técnicas de Tecnomatix Plant Simulation, Siemens NX MCD, PLC Studio 5000, ABB RobotStudio, SCADA en Node-RED y comunicaciones industriales." />
+    <meta name="description" content="Demostraciones y evidencias técnicas de Tecnomatix Plant Simulation, Siemens NX MCD, PLC Studio 5000, ABB RobotStudio, SCADA en Node-RED bajo ISA-101 y plataforma MES/ERP en Huawei Cloud." />
     <title>Demostración y evidencias | Cremia Automations</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,7 +36,7 @@
         <div class="container">
           <p class="eyebrow"><span class="eyebrow-line"></span> Evidencias de ingeniería y validación</p>
           <h1 class="page-title">Simulación, control<br /><span>e integración OT–IT.</span></h1>
-          <p class="page-lede">Resultados de eventos discretos en Tecnomatix Plant Simulation, gemelo mecatrónico en Siemens NX MCD, secuencia GRAFCET a Ladder en Studio 5000, celda robotizada R-501 en ABB RobotStudio, supervisión SCADA en Node-RED bajo ISA-101 y enlace entre los tres portátiles.</p>
+          <p class="page-lede">Resultados de eventos discretos en Tecnomatix Plant Simulation, gemelo mecatrónico en Siemens NX MCD, secuencia GRAFCET a Ladder en Studio 5000, celda robotizada R-501 en ABB RobotStudio, supervisión SCADA en Node-RED bajo ISA-101, enlace entre los tres portátiles y plataforma Cremia MES/ERP desplegada en Huawei Cloud.</p>
           <nav class="sub-nav" aria-label="Secciones de demostración">
             <a href="#video">Video y repositorio</a>
             <a href="#tecnomatix">Tecnomatix (Módulo 2)</a>
@@ -44,6 +44,7 @@
             <a href="#plc">PLC · Studio 5000</a>
             <a href="#robot">Celda R-501 · ABB</a>
             <a href="#scada">SCADA y comunicaciones</a>
+            <a href="#valor-agregado">Valor agregado · MES/ERP Cloud</a>
           </nav>
         </div>
       </section>
@@ -204,7 +205,7 @@ flowchart TD
           <article class="demo-block" id="scada">
             <p class="eyebrow"><span class="eyebrow-line"></span> SCADA – Node-RED (ISA-101) y Comunicaciones · 3 Portátiles</p>
             <h2>Supervisión HMI e integración entre los tres portátiles</h2>
-            <p>Para la validación en banco, los tres módulos computacionales intercambian variables, recetas, conteos y comandos bidireccionales <code>START/STOP</code> mediante protocolos industriales estándar.</p>
+            <p>Para la validación en banco, los tres módulos computacionales intercambian variables, recetas, conteos y comandos bidireccionales <code>START/STOP</code> mediante protocolos industriales estándar hacia el broker HiveMQ (<code>mqtt-dashboard.com:1883</code>).</p>
 
             <div class="diagram-card">
               <pre class="mermaid">
@@ -214,22 +215,29 @@ flowchart LR
         PLC["PLC Studio 5000 / Logix Emulate<br/>(127.0.0.1 · Slot 2)"]
         NR1["Node-RED Puente Local"]
         NX <-->|"OPC DA (RSLinx)"| PLC
-        PLC <-->|"EtherNet/IP"| NR1
+        PLC <-->|"EtherNet/IP (RSLinx)"| NR1
     end
     subgraph P2["Portátil 2 · Celda R-501"]
         ABB["ABB RobotStudio<br/>(IRB 460 · T_ROB1)"]
+        GW2["IoT Gateway + Node-RED Local"]
+        ABB <-->|"OPC UA"| GW2
     end
-    subgraph P3["Portátil 3 · SCADA HMI"]
-        MQ["Broker MQTT"]
-        SCADA["Node-RED SCADA (ISA-101)<br/>Estados, lotes, recetas, alarmas, tendencias e históricos"]
-        MQ <-->|"Pub/Sub"| SCADA
+    MQ["Broker HiveMQ MQTT<br/>(mqtt-dashboard.com:1883)"]
+    subgraph P3["Portátil 3 / Huawei Cloud ECS · Supervisión y Gestión"]
+        SCADA["Node-RED 5.0 SCADA (ISA-101)<br/>Estados, lotes, recetas, alarmas, tendencias e históricos"]
+        DB[("PostgreSQL 16<br/>Base de datos compartida")]
+        MES["Cremia MES/ERP<br/>(FastAPI + React)"]
+        SCADA <-->|"SQL"| DB
+        DB -->|"Solo lectura SCADA + 14 tablas"| MES
     end
     NR1 <-->|"MQTT (G1amp/NX-robot_Studio/...)"| MQ
-    SCADA <-->|"OPC UA (bStart, bStop, nEstado, nCiclos)"| ABB
+    GW2 <-->|"MQTT (G1amp/NX-robot_Studio/...)"| MQ
+    MQ <-->|"Pub/Sub QoS 0"| SCADA
               </pre>
             </div>
 
-            <h3>Mapa de tópicos MQTT (Portátil 1 ↔ Portátil 3)</h3>
+            <h3>Mapa de tópicos MQTT (Portátil 1 y Portátil 2 ↔ Portátil 3)</h3>
+            <p>Broker <code>mqtt-dashboard.com:1883</code> (QoS 0, reconexión cada 15 s). Los botones de la HMI emiten pulsos de <strong>500 ms</strong> para las máquinas de proceso y de <strong>1.000 ms</strong> para la celda robotizada, emulando el flanco de un pulsador físico.</p>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
@@ -239,18 +247,71 @@ flowchart LR
                   <tr><td>Estado máquina de bolsas / envasadora vasos</td><td><code>G1amp/NX-robot_Studio/plc/on_maquina_bolsas</code> · <code>.../on_envasadora</code></td><td>bool</td><td>PLC</td></tr>
                   <tr><td>Conteo salida de máquinas</td><td><code>G1amp/NX-robot_Studio/plc/count_bolsas</code> · <code>.../count_vasos</code></td><td>int</td><td>PLC</td></tr>
                   <tr><td>Conteo final de banda 2 y cajas evacuadas</td><td><code>.../plc/count_bolsas_final_banda</code> · <code>.../count_vasos_final_banda</code> · <code>.../contador_cajas_finales</code></td><td>int</td><td>PLC</td></tr>
-                  <tr><td>Comandos de inicio desde SCADA</td><td><code>G1amp/NX-robot_Studio/scada/inicio_bolsas_salida</code> · <code>.../inicio_vasos_salida</code></td><td>bool</td><td>SCADA</td></tr>
-                  <tr><td>Consignas de meta por caja (receta)</td><td><code>G1amp/NX-robot_Studio/scada/meta_bolsas</code> · <code>.../meta_vasos</code></td><td>int</td><td>SCADA</td></tr>
-                  <tr><td>Comandos de apagado operativo</td><td><code>G1amp/NX-robot_Studio/scada/apagado_bolsas</code> · <code>.../apagado_vasos</code></td><td>bool</td><td>SCADA</td></tr>
+                  <tr><td>Estado y ciclos acumulados del robot</td><td><code>G1amp/NX-robot_Studio/robot/nEstado</code> · <code>.../robot/nCiclos</code></td><td>int</td><td>RobotStudio</td></tr>
+                  <tr><td>Comandos de inicio desde SCADA</td><td><code>G1amp/NX-robot_Studio/scada/inicio_bolsas_salida</code> · <code>.../inicio_vasos_salida</code></td><td>bool (pulso 500 ms)</td><td>SCADA</td></tr>
+                  <tr><td>Consignas de meta del lote (receta: 3.079 / 4.369 / 2.260 u)</td><td><code>G1amp/NX-robot_Studio/scada/meta_bolsas</code> · <code>.../meta_vasos</code></td><td>int</td><td>SCADA</td></tr>
+                  <tr><td>Comandos de apagado operativo</td><td><code>G1amp/NX-robot_Studio/scada/apagado_bolsas</code> · <code>.../apagado_vasos</code></td><td>bool (pulso 500 ms)</td><td>SCADA</td></tr>
+                  <tr><td>Comandos de arranque y paro del robot</td><td><code>G1amp/NX-robot_Studio/scada/start_robot</code> · <code>.../scada/stop_robot</code></td><td>bool (pulso 1.000 ms)</td><td>SCADA</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <!-- ESPACIO RESERVADO #6: Capturas del SCADA Node-RED ISA-101, pruebas START/STOP y valor agregado -->
-            <div class="placeholder-slot">
-              <span class="slot-tag">Espacio reservado #6 · Capturas HMI SCADA en Node-RED y pruebas bidireccionales</span>
-              <p>[Insertar aquí capturas de las pantallas HMI diseñadas bajo ISA-101 (estados, variables, lotes, recetas, alarmas, tendencias, históricos e indicadores), flujos de Node-RED y evidencia de respuesta observable ante comandos START/STOP tanto en NX como en ABB RobotStudio (más módulo MES/ERP o analítica si se presenta como valor agregado).]</p>
+            <div class="badge-row">
+              <span class="badge">Node-RED 5.0.10 + Dashboard 2.0</span>
+              <span class="badge">ANSI/ISA-101 · 6 pestañas</span>
+              <span class="badge">PostgreSQL 16 · 5 tablas</span>
+              <span class="badge">9 alarmas con debounce</span>
+              <span class="badge">HiveMQ MQTT</span>
             </div>
+            <p>La HMI se diseñó bajo la filosofía <em>“Gray is good”</em> de <strong>ANSI/ISA-101.01</strong> en seis pestañas (<strong>Operación, Recetas, Alarmas, Tendencias, Histórico y Lote</strong>), con vista dinámica por ruta e <em>interlock</em> de apagado cruzado al aplicar receta. Las tasas de producción se suavizan con media móvil exponencial EWMA (<code>α = 0,2</code>); el OEE se calcula en ventana móvil de 5 min y acumulado por lote en PostgreSQL cada 30 s, modelando de forma transparente la calidad artificialmente en el rango <code>[85 %, 95 %]</code> al no existir señal física de rechazo en el gemelo.</p>
+
+            <div class="evidence-grid">
+              <figure class="chart-card">
+                <img src="images/scada/arquitectura-comunicaciones.png" alt="Arquitectura de comunicaciones entre Studio 5000, Siemens NX MCD, ABB RobotStudio, HiveMQ MQTT, Node-RED SCADA y PostgreSQL 16" loading="lazy" />
+                <figcaption>Arquitectura implementada: gemelos NX MCD y ABB RobotStudio integrados por gateways locales Node-RED hacia el broker HiveMQ y SCADA con PostgreSQL 16.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/scada/scada-operacion-isa101.png" alt="Pantalla SCADA de Operación bajo norma ANSI/ISA-101 con indicadores OEE y control de máquina de vasos" loading="lazy" />
+                <figcaption>HMI ISA-101 · Pestaña Operación: gauges de OEE en tiempo real, estado de máquina, tasas (vasos/min) y barra de progreso frente a la meta del lote.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/scada/scada-tendencias.png" alt="Panel de tendencias en tiempo real de producción y componentes OEE en ventana de 10 minutos" loading="lazy" />
+                <figcaption>Pestaña Tendencias: evolución en ventana de 10 min de producción (u/min) y componentes del OEE (Disponibilidad, Rendimiento, Calidad y OEE).</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/scada/scada-alarmas.png" alt="Panel de alarmas SCADA con conteo de severidad, botón Reconocer todas e indicadores LED" loading="lazy" />
+                <figcaption>Pestaña Alarmas: catálogo de 9 alarmas con debounce, resumen crítico/advertencia, LEDs por familia y reconocimiento operativo.</figcaption>
+              </figure>
+            </div>
+
+            <p class="note">Validación en video en vivo: <a href="https://youtu.be/_JvKInlcccY">Comunicación SCADA – Gemelo Digital (YouTube)</a> · Documentación técnica: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/7-scada-y-bonus/scada.md">7-scada-y-bonus/scada.md</a> · Código fuente: <a href="https://github.com/dcortesav/apm-cloud-project">github.com/dcortesav/apm-cloud-project</a>.</p>
+          </article>
+
+          <!-- 7. VALOR AGREGADO: PLATAFORMA CREMIA MES/ERP EN HUAWEI CLOUD -->
+          <article class="demo-block" id="valor-agregado">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Valor agregado · MES/ERP y despliegue en la nube</p>
+            <h2>Plataforma Cremia MES/ERP en Huawei Cloud</h2>
+            <div class="badge-row">
+              <span class="badge">FastAPI + React/TypeScript</span>
+              <span class="badge">PostgreSQL 16 compartida</span>
+              <span class="badge">14 tablas MES/ERP</span>
+              <span class="badge">Docker Compose (4 servicios)</span>
+              <span class="badge">Huawei Cloud ECS + Terraform</span>
+            </div>
+            <p>Sobre la base de datos compartida del SCADA se implementó una aplicación web funcional <strong>MES/ERP</strong> con estricta separación OT/IT: lee únicamente las tablas operativas del SCADA (<code>batches</code>, <code>oee_samples</code>, <code>alarms</code>, <code>tag_history</code> y <code>recipes</code>) sin controlar la línea ni publicar comandos MQTT. Integra órdenes de producción, trazabilidad por lote con BOM de 550 L, inventario con 17 ítems y alertas de mínimo, compras y recepción de leche cruda bajo <strong>Decreto 616 de 2006</strong>, ventas, controles de calidad y reportes CSV, desplegada con <strong>Docker Compose</strong> y <strong>Terraform</strong> en una instancia ECS de <strong>Huawei Cloud</strong> protegida en <code>127.0.0.1</code> mediante túnel SSH y NAT Gateway.</p>
+
+            <div class="evidence-grid">
+              <figure class="chart-card">
+                <img src="images/scada/mes-panel-produccion.png" alt="Panel de producción del sistema Cremia MES/ERP mostrando KPIs diarios, estado de línea en vivo y lotes en curso" loading="lazy" />
+                <figcaption>Cremia MES/ERP · Panel de producción: KPIs de planta, OEE promedio, alarmas activas, estado en vivo de máquinas/robot y trazabilidad de lotes.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/scada/cloud-huawei-docker.png" alt="Contenedores Docker Compose healthy de Node-RED SCADA, FastAPI, React nginx y PostgreSQL 16 ejecutándose en Huawei Cloud ECS" loading="lazy" />
+                <figcaption>Despliegue en Huawei Cloud ECS: los 4 contenedores (<code>mes-frontend</code>, <code>node-red</code>, <code>mes-backend</code> y <code>postgres</code>) operativos en estado <em>healthy</em>.</figcaption>
+              </figure>
+            </div>
+
+            <p class="note">Documentación técnica y de infraestructura: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/7-scada-y-bonus/mes-erp-cloud.md">7-scada-y-bonus/mes-erp-cloud.md</a> · Infraestructura IaC en Terraform: <a href="https://github.com/dcortesav/apm-cloud-terraform-project">github.com/dcortesav/apm-cloud-terraform-project</a>.</p>
           </article>
 
         </div>

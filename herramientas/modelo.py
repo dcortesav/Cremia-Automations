@@ -26,7 +26,37 @@ def cargar(ruta: Path = PARAMETROS) -> dict:
     for r in p["capex"]["rubros"].values():
         if "valor" not in r and "valor_usd" in r:
             r["valor"] = r["valor_usd"] * tasa / 1e6
+    pr = p["propuesta"]
+    for ref, d in pr["referencias"].items():
+        comp = componentes_costo(p, ref)
+        d["leche_cop"] = comp["Leche cruda"]
+        d["costo_variable"] = sum(comp.values())
+    pr["leche_cop_bolsa_actual"] = round(pr["litros_leche_lote"] * p["insumos"]["leche_litro"]
+                                         / p["estado_actual"]["bolsas_llenadas_lote"])
     return p
+
+
+# componentes del costo variable: nombre -> insumos que lo forman
+COMPONENTES = {
+    "Leche cruda": ["leche_litro"],
+    "Leche en polvo": ["leche_polvo_kg"],
+    "Azúcar": ["azucar_kg"],
+    "Estabilizante, cultivo, saborizante y colorante": ["estabilizante_kg", "cultivo_sobre", "saborizante_kg",
+                                                         "colorante_kg"],
+    "Fruta": ["preparado_mora_kg", "trozos_melocoton_kg"],
+}
+
+
+def componentes_costo(p: dict, ref: str) -> dict:
+    """Costo variable por unidad llenada de una referencia, por componente, redondeado al peso."""
+    ins, rec = p["insumos"], p["recetas"][ref]
+    unidades = p["propuesta"]["referencias"][ref]["unidades_lote"]
+    cantidad = dict(rec, leche_litro=p["propuesta"]["litros_leche_lote"])
+    comp = {nombre: round(sum(cantidad.get(k, 0) * ins[k] for k in claves) / unidades)
+            for nombre, claves in COMPONENTES.items()}
+    comp["Envase"] = rec["envase_und"]
+    comp["Energía, agua, limpieza CIP y codificado"] = rec["energia_und"]
+    return comp
 
 
 # --------------------------------------------------------------------------- formato

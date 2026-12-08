@@ -26,11 +26,37 @@ propuesta:
   no_conforme: 0.015
   oee_meta: {disponibilidad: 0.92, rendimiento: 0.90, calidad: 0.985}
   ciclo_lotes: {YB-200: 5, YV-150: 3, YV-300: 2}   # ciclo de 10 lotes en 5 días
+  # costo_variable y leche_cop de cada referencia, y leche_cop_bolsa_actual, los calcula
+  # modelo.cargar() con los precios de «insumos» y las cantidades de «recetas».
   referencias:
-    YB-200: {unidades_lote: 3079, precio: 1200, costo_variable: 700, leche_cop: 375, velocidad: 30}
-    YV-150: {unidades_lote: 4369, precio: 1500, costo_variable: 835, leche_cop: 264, velocidad: 45}
-    YV-300: {unidades_lote: 2260, precio: 2900, costo_variable: 1620, leche_cop: 511, velocidad: 35}
-  leche_cop_bolsa_actual: 375
+    YB-200: {unidades_lote: 3079, precio: 1200, velocidad: 30}
+    YV-150: {unidades_lote: 4369, precio: 1500, velocidad: 45}
+    YV-300: {unidades_lote: 2260, precio: 2900, velocidad: 35}
+  litros_leche_lote: 550
+
+# Precios fijos de los insumos (COP por unidad de compra), de la investigación de proveedores
+# de la propuesta económica (sección 3.2).
+insumos:
+  leche_litro: 2100            # leche cruda, compra bajo la Resolución 017 de 2012
+  leche_polvo_kg: 21600        # leche en polvo descremada
+  azucar_kg: 4000
+  estabilizante_kg: 60000
+  cultivo_sobre: 120000        # un sobre de cultivo DVS por lote
+  saborizante_kg: 80000
+  colorante_kg: 100000
+  preparado_mora_kg: 15000
+  trozos_melocoton_kg: 11500
+
+# Cantidades por lote de 550 L (documento de recetas y lotes ISA-88). El envase y la energía
+# (energía, agua, limpieza CIP y codificado) se estiman directamente en COP por unidad.
+# El costo de cada componente por unidad se redondea al peso, como en la propuesta económica.
+recetas:
+  YB-200: {leche_polvo_kg: 5.7, azucar_kg: 75.7, estabilizante_kg: 0.206, cultivo_sobre: 1,
+           saborizante_kg: 0.206, colorante_kg: 0.110, envase_und: 110, energia_und: 25}
+  YV-150: {leche_polvo_kg: 7.1, azucar_kg: 63.1, estabilizante_kg: 0.412, cultivo_sobre: 1,
+           saborizante_kg: 0.206, colorante_kg: 0.090, preparado_mora_kg: 57.2, envase_und: 220, energia_und: 23}
+  YV-300: {leche_polvo_kg: 7.1, azucar_kg: 56.7, estabilizante_kg: 0.412, cultivo_sobre: 1,
+           saborizante_kg: 0.206, colorante_kg: 0.060, trozos_melocoton_kg: 88.8, envase_und: 380, energia_und: 35}
 
 tiempos_min:                 # tiempos de diseño por fase (lote de 550 L)
   recepcion_14_cantinas: 19.6

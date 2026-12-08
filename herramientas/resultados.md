@@ -264,8 +264,8 @@ Archivo generado por `herramientas/modelo.py` a partir de `herramientas/parametr
 | Vasos vendidos al 80 % (bolsas al 100 %) | −102,0 | 12,8 % | 4,2 años |
 | Precio de venta −5 % | 16,6 | 15,3 % | 4,1 años |
 | Precio de venta +5 % | 362,1 | 22,4 % | 3,6 años |
-| Leche cruda +10 % | 128,4 | 17,7 % | 4,0 años |
-| Leche cruda −10 % | 250,3 | 20,1 % | 3,8 años |
+| Leche cruda +10 % | 128,9 | 17,7 % | 4,0 años |
+| Leche cruda −10 % | 249,8 | 20,1 % | 3,8 años |
 | Inversión +10 % | 91,9 | 16,8 % | 4,1 años |
 | Inversión −10 % | 286,9 | 21,5 % | 3,7 años |
 | Horas de software +30 % | 158,7 | 18,2 % | 4,0 años |

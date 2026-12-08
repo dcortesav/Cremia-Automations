@@ -41,7 +41,7 @@ F_NOTA = Font(name=FUENTE, size=9, italic=True, color="595959")
 F_TEXTO = Font(name=FUENTE, size=10)
 RELLENO_ENC = PatternFill("solid", fgColor="1F3864")
 RELLENO_TOTAL = PatternFill("solid", fgColor="D9E1F2")
-RELLENO_CLAVE = PatternFill("solid", fgColor="FFFF00")
+RELLENO_CLAVE = PatternFill("solid", fgColor="FFF2CC")
 RELLENO_SECCION = PatternFill("solid", fgColor="F2F2F2")
 LINEA = Side(style="thin", color="BFBFBF")
 BORDE = Border(top=LINEA, bottom=LINEA, left=LINEA, right=LINEA)
@@ -57,13 +57,55 @@ F2 = '0.00'
 ANOS = '0.0 "años"'
 
 
+Q3 = '#,##0.0##;(#,##0.0##);"-"'   # cantidades de receta (hasta tres decimales)
+
+# insumos con precio fijo: clave de parametros.yaml, nombre, unidad del precio
+INSUMOS = [
+    ("leche_litro", "Leche cruda", "COP/L"),
+    ("leche_polvo_kg", "Leche en polvo descremada", "COP/kg"),
+    ("azucar_kg", "Azúcar", "COP/kg"),
+    ("estabilizante_kg", "Estabilizante", "COP/kg"),
+    ("cultivo_sobre", "Cultivo láctico", "COP/sobre"),
+    ("saborizante_kg", "Saborizante", "COP/kg"),
+    ("colorante_kg", "Colorante", "COP/kg"),
+    ("preparado_mora_kg", "Preparado de mora", "COP/kg"),
+    ("trozos_melocoton_kg", "Trozos de melocotón", "COP/kg"),
+]
+
+# notas para la columna «Nota» de la hoja Supuestos (por clave de parametros.yaml)
+NOTAS = {
+    "propuesta.litros_leche_lote": "Capacidad útil de la línea",
+    "insumos.leche_litro": "Compra de leche bajo la Resolución 017 de 2012",
+    "insumos.cultivo_sobre": "Un sobre por lote",
+    "insumos.preparado_mora_kg": "Solo en el vaso de 150 ml",
+    "insumos.trozos_melocoton_kg": "Solo en el vaso de 300 ml",
+    "estado_actual.costo_variable_bolsa": "Dato del caso; hoy no se usa leche en polvo",
+    "propuesta.no_conforme": "La automatización baja el desperdicio de 5,06 % a 1,5 %",
+    "general.domingos": "Turno corto para envasar el lote del sábado",
+    "general.tasa_cambio_cop_usd": "Para pasar a pesos la licencia de Studio 5000",
+    "estado_actual.lotes_dia": "Estudio de tiempos (Grimaldo et al., 2015)",
+    "estado_actual.operarios": "Estudio de tiempos (Grimaldo et al., 2015)",
+    "estado_actual.bolsas_llenadas_lote": "Dato del caso",
+    "estado_actual.no_conforme": "Estudio de tiempos (Grimaldo et al., 2015)",
+    "propuesta.operarios": "Se suma uno para el segundo lote; no hay despidos",
+    "personal.horas_extra_y_disponibilidad": "Por si una fermentación se alarga",
+    "equipo_cremia.factor_aiu_minimo": "Lo mínimo que debe cobrar la ingeniería frente a la nómina",
+    "software.costo_hora_promedio_interno": "Promedio ponderado del equipo",
+    "operacion.licencia_studio5000_anual_usd": "Rango de USD 1.000 a 2.000; tomamos el alto",
+    "operacion.conectividad": "Fibra con respaldo 4G",
+    "operacion.laboratorio_externo.analisis": "Uno de cada cinco lotes, más lotes con cultivo o fruta nuevos",
+    "finanzas.tasa_descuento": "Rentabilidad mínima que se le exige al proyecto",
+    "finanzas.cartas_intencion_vasos": "Condición para firmar el contrato",
+}
+
+
 def poner(ws, ref, valor, fmt=None, negrita=False, relleno=None, alinear=None, borde=True, color=None):
     """Escribe una celda con el código de color de los modelos financieros."""
     c = ws[ref]
     c.value = valor
     if color is None:
         if isinstance(valor, str) and valor.startswith("="):
-            color = VERDE if "!" in valor else NEGRO
+            color = NEGRO
         elif isinstance(valor, (int, float)):
             color = AZUL
         else:
@@ -95,7 +137,7 @@ def titulo(ws, texto, sub=None):
     if sub:
         ws["A2"] = sub
         ws["A2"].font = F_NOTA
-    ws.sheet_view.showGridLines = False
+    ws.sheet_view.showGridLines = True
 
 
 def seccion(ws, fila, texto):
@@ -114,7 +156,7 @@ def anchos(ws, valores):
 
 
 def comentar(ws, ref, texto):
-    ws[ref].comment = Comment(texto, "Cremia")
+    ws[ref].comment = Comment(texto, "Cristian Hoyos")
 
 
 def hoja(nombre):
@@ -160,8 +202,9 @@ def construir(p: dict, r: dict) -> Workbook:
     FIN = wb.create_sheet("Financiación")
 
     # ======================================================================= Supuestos
-    titulo(S, "Supuestos de la propuesta",
-           "Valores de herramientas/parametros.yaml. Millones de COP de 2026, sin IVA, salvo que se indique otra unidad.")
+    titulo(S, "Supuestos",
+           "Todos los datos de entrada del presupuesto. Millones de COP de 2026, sin IVA, salvo que diga otra unidad. "
+           "Los negativos van entre paréntesis y el cero se muestra como «-».")
     anchos(S, [52, 14, 16, 58])
     s = hoja("Supuestos")
     fila = 4
@@ -171,7 +214,7 @@ def construir(p: dict, r: dict) -> Workbook:
         poner(S, f"A{fila}", etiqueta)
         poner(S, f"B{fila}", valor, fmt)
         poner(S, f"C{fila}", unidad)
-        poner(S, f"D{fila}", f"parametros.yaml: {fuente}" if clave_yaml else fuente)
+        poner(S, f"D{fila}", NOTAS.get(fuente, "") if clave_yaml else fuente)
         S[f"D{fila}"].font = F_NOTA
         R[clave] = s(f"B{fila}")
         fila += 1
@@ -181,7 +224,7 @@ def construir(p: dict, r: dict) -> Workbook:
         fila += 1
         seccion(S, fila, texto)
         fila += 1
-        encabezado(S, fila, ["Supuesto", "Valor", "Unidad", "Fuente"])
+        encabezado(S, fila, ["Supuesto", "Valor", "Unidad", "Nota"])
         fila += 1
 
     g, ea, pr, per, eq = p["general"], p["estado_actual"], p["propuesta"], p["personal"], p["equipo_cremia"]
@@ -191,15 +234,23 @@ def construir(p: dict, r: dict) -> Workbook:
     entrada("dias", "Días de operación al año (lunes a sábado, 50 semanas)", g["dias_operacion"], "días", N0, "general.dias_operacion")
     entrada("domingos", "Domingos con envasado al año", g["domingos"], "días", N0, "general.domingos")
     entrada("trm", "Tasa de cambio", g["tasa_cambio_cop_usd"], "COP/USD", N0, "general.tasa_cambio_cop_usd")
+    entrada("litros", "Litros de leche por lote", pr["litros_leche_lote"], "L", N0, "propuesta.litros_leche_lote")
+
+    bloque("Precios de los insumos (fijos)")
+    ins = p["insumos"]
+    for k, et, u in INSUMOS:
+        entrada("ins_" + k, et, ins[k], u, N0, "insumos." + k)
 
     bloque("Situación actual (bolsa de 200 ml)")
     entrada("lotes_act", "Lotes por día", ea["lotes_dia"], "lotes", N0, "estado_actual.lotes_dia")
     entrada("operarios_act", "Operarios", ea["operarios"], "personas", N0, "estado_actual.operarios")
     entrada("bolsas_lote", "Bolsas llenadas por lote (incluye no conformes)", ea["bolsas_llenadas_lote"], "unidades", N0, "estado_actual.bolsas_llenadas_lote")
     entrada("nc_act", "Producto no conforme", ea["no_conforme"], "%", P2, "estado_actual.no_conforme")
-    entrada("cv_act", "Costo variable por bolsa (sin leche en polvo)", ea["costo_variable_bolsa"], "COP", N0, "estado_actual.costo_variable_bolsa")
+    entrada("cv_act", "Costo variable por bolsa", ea["costo_variable_bolsa"], "COP", N0, "estado_actual.costo_variable_bolsa")
     entrada("precio_act", "Precio de venta por bolsa", ea["precio_bolsa"], "COP", N0, "estado_actual.precio_bolsa")
-    entrada("leche_act", "Costo de la leche por bolsa", pr["leche_cop_bolsa_actual"], "COP", N0, "propuesta.leche_cop_bolsa_actual")
+    entrada("leche_act", "Costo de la leche por bolsa",
+            f"=ROUND({R['litros']}*{R['ins_leche_litro']}/{R['bolsas_lote']},0)", "COP", N0,
+            "Litros por lote × precio del litro ÷ bolsas por lote", clave_yaml=False)
 
     bloque("Propuesta")
     entrada("lotes_pro", "Lotes por día", pr["lotes_dia"], "lotes", N0, "propuesta.lotes_dia")
@@ -215,17 +266,79 @@ def construir(p: dict, r: dict) -> Workbook:
     S.column_dimensions["G"].width = 11
     fila += 1
     R["refs"] = {}
+    refs = list(pr["referencias"])
+    fila_ref = {}
     for ref, d in pr["referencias"].items():
         poner(S, f"A{fila}", ref, negrita=True)
-        valores = [d["unidades_lote"], d["precio"], d["costo_variable"], d["leche_cop"], pr["ciclo_lotes"].get(ref, 0),
+        valores = [d["unidades_lote"], d["precio"], None, None, pr["ciclo_lotes"].get(ref, 0),
                    0 if ref == "YB-200" else 1]
         for i, v in enumerate(valores):
             poner(S, f"{col(2 + i)}{fila}", v, N0, alinear="right")
         R["refs"][ref] = {k: s(f"{col(2 + i)}{fila}") for i, k in
                           enumerate(["unid", "precio", "cv", "leche", "ciclo", "vaso"])}
+        fila_ref[ref] = fila
         fila += 1
-    nota(S, f"A{fila}", "Fuente: parametros.yaml, propuesta.referencias y propuesta.ciclo_lotes. «¿Es vaso?» = 1 si la referencia se vende en vaso.")
+    nota(S, f"A{fila}", "En «¿Es vaso?», el vaso es 1 y la bolsa es 0 (el cero se muestra como «-»). "
+                        "El costo variable y la leche salen de las dos tablas siguientes.")
     R["ciclo_rango"] = s(f"F{fila - 3}") + ":" + f"$F${fila - 1}"
+    fila += 2
+
+    # receta de cada referencia (cantidades por lote)
+    seccion(S, fila, "Receta de cada referencia (cantidades por lote de 550 L)")
+    fila += 1
+    encabezado(S, fila, ["Insumo"] + refs)
+    fila += 1
+    fila_rec = {}
+    for k, et, u in INSUMOS:
+        poner(S, f"A{fila}", f"{et} ({u.split('/')[1]})")
+        for j, ref in enumerate(refs):
+            if k == "leche_litro":
+                poner(S, f"{col(2 + j)}{fila}", f"={R['litros']}", Q3, alinear="right")
+            else:
+                poner(S, f"{col(2 + j)}{fila}", p["recetas"][ref].get(k, 0), Q3, alinear="right")
+        fila_rec[k] = fila
+        fila += 1
+    for k, et in (("envase_und", "Envase (COP por unidad)"),
+                  ("energia_und", "Energía, agua, limpieza CIP y codificado (COP por unidad)")):
+        poner(S, f"A{fila}", et)
+        for j, ref in enumerate(refs):
+            poner(S, f"{col(2 + j)}{fila}", p["recetas"][ref][k], N0, alinear="right")
+        fila_rec[k] = fila
+        fila += 1
+    nota(S, f"A{fila}", "Cantidades del documento de recetas y lotes ISA-88. El envase y la energía se estiman "
+                        "directamente por unidad.")
+    fila += 2
+
+    # costo variable por unidad, calculado con precios × cantidades
+    seccion(S, fila, "Costo variable por unidad llenada (COP)")
+    fila += 1
+    encabezado(S, fila, ["Componente"] + refs)
+    fila += 1
+    f_costo0 = fila
+    fila_comp = {}
+    for nombre, claves in modelo.COMPONENTES.items():
+        poner(S, f"A{fila}", nombre)
+        for j, ref in enumerate(refs):
+            cc = col(2 + j)
+            suma = "+".join(f"{cc}{fila_rec[k]}*{R['ins_' + k]}" for k in claves)
+            poner(S, f"{cc}{fila}", f"=ROUND(({suma})/$B${fila_ref[ref]},0)", N0, alinear="right")
+        fila_comp[nombre] = fila
+        fila += 1
+    for k, nombre in (("envase_und", "Envase"), ("energia_und", "Energía, agua, limpieza CIP y codificado")):
+        poner(S, f"A{fila}", nombre)
+        for j, ref in enumerate(refs):
+            cc = col(2 + j)
+            poner(S, f"{cc}{fila}", f"={cc}{fila_rec[k]}", N0, alinear="right")
+        fila += 1
+    poner(S, f"A{fila}", "Costo variable total", negrita=True, relleno=RELLENO_TOTAL)
+    for j, ref in enumerate(refs):
+        cc = col(2 + j)
+        poner(S, f"{cc}{fila}", f"=SUM({cc}{f_costo0}:{cc}{fila - 1})", N0, True, RELLENO_TOTAL, alinear="right")
+        poner(S, f"D{fila_ref[ref]}", f"={cc}{fila}", N0, alinear="right")
+        poner(S, f"E{fila_ref[ref]}", f"={cc}{fila_comp['Leche cruda']}", N0, alinear="right")
+    R["cv_total_fila"] = fila
+    fila += 1
+    nota(S, f"A{fila}", "Cada componente: cantidad por lote × precio del insumo ÷ unidades por lote, redondeado al peso.")
     fila += 1
 
     bloque("Personal de la planta")
@@ -241,13 +354,13 @@ def construir(p: dict, r: dict) -> Workbook:
     bloque("Equipo de Cremia")
     entrada("semanas", "Duración del proyecto", eq["semanas_proyecto"], "semanas", N0, "equipo_cremia.semanas_proyecto")
     entrada("horas_semana", "Horas por persona en una semana sin festivos", eq["horas_semana"], "h", N0, "equipo_cremia.horas_semana")
-    entrada("festivos", "Días festivos dentro del proyecto", sum(eq["festivos_por_semana"].values()), "días", N0, "suma de equipo_cremia.festivos_por_semana")
+    entrada("festivos", "Días festivos dentro del proyecto", sum(eq["festivos_por_semana"].values()), "días", N0, "Festivos de 2027 que caen dentro de las 26 semanas", clave_yaml=False)
     entrada("nomina", "Nómina mensual del equipo", eq["nomina_mensual"], "M COP/mes", MM2, "equipo_cremia.nomina_mensual")
     entrada("aiu_min", "Factor mínimo facturado/nómina (AIU)", eq["factor_aiu_minimo"], "veces", F2, "equipo_cremia.factor_aiu_minimo")
     entrada("costo_hora_sw", "Costo interno promedio de la hora de software", p["software"]["costo_hora_promedio_interno"], "COP/h", N0, "software.costo_hora_promedio_interno")
 
     bloque("Inversión")
-    entrada("montaje_pct", "Montaje sobre equipos físicos", c["montaje_pct"], "%", P0, "capex.montaje_pct")
+    entrada("montaje_pct", "Montaje sobre equipos físicos (sin la nube ni la licencia)", c["montaje_pct"], "%", P0, "capex.montaje_pct")
     entrada("cont_pct", "Contingencia sobre equipos, ingeniería y montaje", c["contingencia_pct"], "%", P0, "capex.contingencia_pct")
     entrada("dias_parada", "Días de parada para el montaje", c["dias_parada"], "días", N0, "capex.dias_parada")
 
@@ -278,7 +391,7 @@ def construir(p: dict, r: dict) -> Workbook:
     entrada("cred_anos", "Crédito: plazo", cr["anos"], "años", N0, "finanzas.credito.anos")
     entrada("cred_gracia", "Crédito: años de gracia (solo intereses)", cr["gracia_anos"], "años", N0, "finanzas.credito.gracia_anos")
     fila += 1
-    seccion(S, fila, "Rampa de ventas (porción del margen adicional que se alcanza cada año)")
+    seccion(S, fila, "Rampa de ventas: qué parte del margen adicional se logra cada año")
     fila += 1
     encabezado(S, fila, ["Año", "1", "2", "3", "4", "5"])
     fila += 1
@@ -287,12 +400,12 @@ def construir(p: dict, r: dict) -> Workbook:
     for t, v in enumerate(fz["rampa"], start=1):
         poner(S, f"{col(1 + t)}{fila}", v, P0, alinear="right")
         R["rampa"][t] = s(f"{col(1 + t)}{fila}")
-    nota(S, f"A{fila + 1}", "Fuente: parametros.yaml, finanzas.rampa.")
+    nota(S, f"A{fila + 1}", "Los primeros años no se vende todo: los distribuidores van tomando los vasos poco a poco.")
     S.freeze_panes = "A4"
 
     # ======================================================================= Ingeniería
-    titulo(ING, "Ingeniería de Cremia: horas y valor por paquete de la EDT",
-           "Horas de parametros.yaml (edt). Valor = horas × tarifa de cada integrante. Millones de COP.")
+    titulo(ING, "Ingeniería de Cremia: horas y valor",
+           "Cuántas horas pone cada integrante en cada paquete de la EDT y cuánto vale. Valor = horas × tarifa. Millones de COP.")
     i_ = hoja("Ingeniería")
     integrantes = list(eq["integrantes"].items())
     paquetes = modelo.paquetes(p)
@@ -323,12 +436,12 @@ def construir(p: dict, r: dict) -> Workbook:
     poner(ING, f"G{ft}", f"=SUM(G{f0}:G{ft - 1})", N1, True, RELLENO_TOTAL)
     poner(ING, f"H{ft}", f"=F{ft}/G{ft}", P0, True, RELLENO_TOTAL)
     poner(ING, f"E{ft}", f"=J{ft}*1000000/F{ft}", N0, True, RELLENO_TOTAL)
-    comentar(ING, f"E{ft}", "Tarifa promedio ponderada por horas.")
+    comentar(ING, f"E{ft}", "Tarifa promedio, ponderada por las horas de cada uno.")
     poner(ING, f"J{ft}", f"=SUM(J{f0}:J{ft - 1})", MM2, True, RELLENO_TOTAL)
     R["ing_horas"], R["ing_valor"], R["ing_tarifa"] = i_(f"F{ft}"), i_(f"J{ft}"), i_(f"E{ft}")
     R["ing_capacidad"], R["ing_ocupacion"] = i_(f"G{ft}"), i_(f"H{ft}")
     R["ing_filas"] = (f0, ft - 1)
-    nota(ING, f"A{ft + 1}", "Capacidad = horas por semana × días hábiles del proyecto (26 semanas menos 7 festivos) / 5.")
+    nota(ING, f"A{ft + 1}", "Capacidad: horas por semana × días hábiles del proyecto (26 semanas menos 7 festivos) / 5.")
 
     seccion(ING, p0 - 2, "Paquetes de trabajo")
     poner(ING, f"F{p0 - 1}", "Tarifa (COP/h)", negrita=True, alinear="right")
@@ -396,13 +509,13 @@ def construir(p: dict, r: dict) -> Workbook:
         poner(ING, f"E{fr}", f"=SUMIF({rng('E')},A{fr},{rng('N')})", MM2)
     fr = fk0 + len(p["contratos"]) + 1
     poner(ING, f"A{fr}", None)
-    poner(ING, f"B{fr}", "Software propio (paquetes 1.5.3 a 1.5.5 y cuenta 1.6), se deprecia a 5 años")
+    poner(ING, f"B{fr}", "Software propio (paquetes 1.5.3 a 1.5.5 y cuenta 1.6); se deprecia en 5 años")
     poner(ING, f"C{fr}", None)
     poner(ING, f"D{fr}", f'=SUMIF({rng("F")},"Sí",{rng("M")})', N0)
     poner(ING, f"E{fr}", f'=SUMIF({rng("F")},"Sí",{rng("N")})', MM2)
     R["sw_horas"], R["sw_valor"] = i_(f"D{fr}"), i_(f"E{fr}")
     fr += 1
-    poner(ING, f"B{fr}", "Costo interno estimado del software propio")
+    poner(ING, f"B{fr}", "Lo que le cuesta a Cremia desarrollar ese software")
     poner(ING, f"E{fr}", f"=D{fr - 1}*{R['costo_hora_sw']}/1000000", MM2)
 
     fn = fr + 3
@@ -410,9 +523,9 @@ def construir(p: dict, r: dict) -> Workbook:
     encabezado(ING, fn, ["", "Concepto", "", "", "Valor"])
     poner(ING, f"B{fn + 1}", "Nómina del equipo durante el proyecto (M COP)")
     poner(ING, f"E{fn + 1}", f"={R['nomina']}*{R['semanas']}/52*12", MM2)
-    poner(ING, f"B{fn + 2}", "Factor facturado / nómina (veces)")
+    poner(ING, f"B{fn + 2}", "Cuántas veces la nómina se factura")
     poner(ING, f"E{fn + 2}", f"=J{ft}/E{fn + 1}", F2)
-    poner(ING, f"B{fn + 3}", "Mínimo exigido (AIU)")
+    poner(ING, f"B{fn + 3}", "Mínimo que nos pusimos (AIU)")
     poner(ING, f"E{fn + 3}", f"={R['aiu_min']}", F2)
     poner(ING, f"B{fn + 4}", "Administración, imprevistos y utilidad (M COP)")
     poner(ING, f"E{fn + 4}", f"=J{ft}-E{fn + 1}", MM2)
@@ -423,11 +536,11 @@ def construir(p: dict, r: dict) -> Workbook:
     ING.freeze_panes = "C5"
 
     # ======================================================================= Producción
-    titulo(PRO, "Producción, ventas y margen de contribución",
-           "Año a plena producción. Unidades y millones de COP.")
+    titulo(PRO, "Producción, ventas y margen",
+           "Un año a plena producción. Unidades y millones de COP.")
     pr_ = hoja("Producción")
     anchos(PRO, [44, 16, 16, 16, 16, 16, 16])
-    seccion(PRO, 4, "Situación actual: un lote diario de bolsa de 200 ml")
+    seccion(PRO, 4, "Hoy: un lote al día, solo bolsa de 200 ml")
     encabezado(PRO, 5, ["Concepto", "Por día", "Al año"])
     filas_act = [
         ("Bolsas llenadas", f"={R['bolsas_lote']}*{R['lotes_act']}", "=B6*" + R["dias"], N0),
@@ -450,7 +563,7 @@ def construir(p: dict, r: dict) -> Workbook:
     R.update(act_llenadas=pr_("C6"), act_conformes=pr_("C8"), act_ventas=pr_("C9"), act_cv=pr_("C10"),
              act_margen=pr_("C11"), act_conf_dia=pr_("B8"))
 
-    seccion(PRO, 13, "Propuesta: dos lotes diarios, ciclo de 10 lotes")
+    seccion(PRO, 13, "Con la propuesta: dos lotes al día, en un ciclo de 10 lotes")
     encabezado(PRO, 14, ["Referencia", "Lotes al año", "Unidades llenadas", "Unidades conformes",
                          "Ventas (M COP)", "Costo variable (M COP)", "Margen (M COP)"])
     R["pro"] = {}
@@ -493,31 +606,31 @@ def construir(p: dict, r: dict) -> Workbook:
     poner(PRO, "C30", "=({op}*{oa}+'Operación'!$B$7+{he})*1000000/D18".format(
         op=R["operarios_pro"], oa=R["operario_anual"], he=R["horas_extra"]), N0)
     poner(PRO, "D30", "=C30/B30-1", P0)
-    nota(PRO, "A31", "La mano de obra de la propuesta suma 5 operarios, el turno del domingo y las horas extra (hoja Operación).")
+    nota(PRO, "A31", "En la propuesta, la mano de obra incluye los 5 operarios, el turno del domingo y las horas extra (hoja Operación).")
     PRO.freeze_panes = "A4"
 
     # ======================================================================= Operación
-    titulo(OPE, "Costos anuales de operación que agrega la propuesta", "Millones de COP por año.")
+    titulo(OPE, "Costos de operación que se suman cada año", "Millones de COP por año.")
     op_ = hoja("Operación")
     anchos(OPE, [70, 18, 60])
-    seccion(OPE, 4, "Cálculos auxiliares")
+    seccion(OPE, 4, "Cálculos de apoyo")
     poner(OPE, "A5", "Hora ordinaria del operario (COP)")
     poner(OPE, "B5", f"={R['salario']}/{R['horas_mes']}", N0)
     poner(OPE, "A6", "Mantenimiento anual de Studio 5000 en COP (M COP)")
     poner(OPE, "B6", f"={R['lic_usd']}*{R['trm']}/1000000", MM)
     poner(OPE, "A7", "Turno del domingo (M COP)")
     poner(OPE, "B7", f"={R['dom_oper']}*{R['dom_horas']}*{R['domingos']}*B5*{R['dom_factor']}*{R['prestacional']}/1000000", MM)
-    comentar(OPE, "B7", "Operarios × horas × domingos × hora ordinaria × recargo dominical × factor prestacional.")
+    comentar(OPE, "B7", "Operarios × horas × domingos × valor de la hora × recargo dominical × factor prestacional.")
     encabezado(OPE, 9, ["Partida", "M COP por año", "Cómo se calcula"])
     partidas = [
         ("Mantenimiento preventivo de equipos de proceso, instrumentación y envasado",
-         f"={R['mant_pct']}*'Inversión'!$C$32", "3 % de la base de mantenimiento (hoja Inversión)"),
+         f"={R['mant_pct']}*'Inversión'!$C$32", "3 % de los equipos que reciben mantenimiento (hoja Inversión)"),
         ("Plan de servicio Cremia: nube Huawei", f"={R['nube']}", "Supuesto"),
         ("Plan de servicio Cremia: soporte y evolución del software y del control", f"={R['soporte']}", "Supuesto"),
         ("Mantenimiento anual de la licencia de Studio 5000 de la planta", "=B6", "USD × tasa de cambio"),
         ("Conectividad doble (fibra y 4G)", f"={R['conectividad']}", "Supuesto"),
         ("Operario adicional para el segundo lote", f"={R['operario_anual']}", "Costo anual de un operario"),
-        ("Turno del domingo (horas extra dominicales)", "=B7", "Cálculo auxiliar"),
+        ("Turno del domingo (horas extra dominicales)", "=B7", "Ver cálculo de apoyo arriba"),
         ("Horas extra por incubaciones largas y disponibilidad nocturna", f"={R['horas_extra']}", "Supuesto"),
         ("Laboratorio externo: microbiología por muestreo", f"={R['lab_n']}*{R['lab_cop']}/1000000", "Análisis al año × costo"),
     ]
@@ -537,8 +650,8 @@ def construir(p: dict, r: dict) -> Workbook:
     R["opex_partidas"] = (10, ftot - 1)
 
     # ======================================================================= Inversión
-    titulo(INV, "Inversión de la propuesta (CAPEX)",
-           "20 rubros de equipos y software más ingeniería, montaje y contingencia. Millones de COP, sin IVA.")
+    titulo(INV, "Inversión (CAPEX)",
+           "Los 20 rubros de equipos y software, más ingeniería, montaje y contingencia. Millones de COP, sin IVA.")
     iv = hoja("Inversión")
     anchos(INV, [6, 70, 12, 12, 17, 12, 14, 12])
     encabezado(INV, 4, ["N.º", "Rubro", "Valor (M COP)", "Valor en USD", "Grupo", "¿Lleva montaje?",
@@ -556,8 +669,8 @@ def construir(p: dict, r: dict) -> Workbook:
         if "valor_usd" in d:
             poner(INV, f"D{fr}", d["valor_usd"], N0)
             poner(INV, f"C{fr}", f"=D{fr}*{R['trm']}/1000000", MM)
-            comentar(INV, f"D{fr}", "Precio de referencia de la edición Professional: USD 5.000–7.000 "
-                                    "(https://www.plc.company/studio-5000-cost); se evalúa con el extremo alto.")
+            comentar(INV, f"D{fr}", "La edición Professional cuesta entre USD 5.000 y 7.000 "
+                                    "(https://www.plc.company/studio-5000-cost). Tomamos el valor alto.")
         else:
             poner(INV, f"C{fr}", d["valor"], MM)
             poner(INV, f"D{fr}", None)
@@ -604,7 +717,7 @@ def construir(p: dict, r: dict) -> Workbook:
     poner(INV, "B45", "Total", negrita=True, relleno=RELLENO_TOTAL)
     poner(INV, "C45", "=SUM(C38:C44)", MM, True, RELLENO_TOTAL)
     poner(INV, "D45", "=C45/C31", P1, True, RELLENO_TOTAL)
-    comentar(INV, "D45", "Debe dar 100 %: comprueba que el reparto suma la inversión total.")
+    comentar(INV, "D45", "Control: tiene que dar 100 %.")
 
     seccion(INV, 47, "Fases y clases de depreciación")
     encabezado(INV, 48, ["", "Concepto", "M COP", "Vida útil"])
@@ -624,8 +737,8 @@ def construir(p: dict, r: dict) -> Workbook:
     INV.freeze_panes = "C5"
 
     # ======================================================================= Flujo de caja
-    titulo(FLU, "Flujo de caja incremental del proyecto",
-           "Lo que la propuesta agrega frente a la situación actual. Millones de COP de 2026.")
+    titulo(FLU, "Flujo de caja del proyecto",
+           "Solo lo que cambia frente a hoy (flujo incremental). Millones de COP de 2026.")
     fl = hoja("Flujo de caja")
     anchos(FLU, [52, 13, 13, 13, 13, 13, 13])
     encabezado(FLU, 4, ["Concepto", "Año 0", "Año 1", "Año 2", "Año 3", "Año 4", "Año 5"])
@@ -667,9 +780,9 @@ def construir(p: dict, r: dict) -> Workbook:
     poner(FLU, "B15", "=B14", MM, True, RELLENO_TOTAL)
     poner(FLU, "B16", "=B14", MM, True, RELLENO_TOTAL)
     poner(FLU, "B17", "=B16", MM)
-    nota(FLU, "A18", "Los valores negativos (entre paréntesis) son salidas de caja. El impuesto se calcula sobre el EBITDA menos la depreciación.")
+    nota(FLU, "A18", "Entre paréntesis, la plata que sale. El impuesto se calcula sobre el EBITDA menos la depreciación.")
 
-    seccion(FLU, 20, "Bases del flujo")
+    seccion(FLU, 20, "De dónde salen algunas filas")
     encabezado(FLU, 21, ["Concepto", "M COP"])
     poner(FLU, "A22", "Depreciación anual (equipos a 10 años + software a 5 años)")
     poner(FLU, "B22", f"={R['clase_eq']}/{R['vida_eq']}+{R['clase_sw']}/{R['vida_sw']}", MM)
@@ -681,35 +794,35 @@ def construir(p: dict, r: dict) -> Workbook:
 
     seccion(FLU, 26, "Indicadores")
     encabezado(FLU, 27, ["Indicador", "Después de impuestos", "Antes de impuestos"])
-    poner(FLU, "A28", "Valor presente neto (VPN) a la tasa de descuento", negrita=True)
+    poner(FLU, "A28", "Valor presente neto (VPN) al 15 %", negrita=True)
     poner(FLU, "B28", f"=B16+NPV({R['tasa']},C16:G16)", MM, True, RELLENO_CLAVE)
     poner(FLU, "C28", f"=B15+NPV({R['tasa']},C15:G15)", MM)
     poner(FLU, "A29", "Tasa interna de retorno (TIR)", negrita=True)
     poner(FLU, "B29", '=IFERROR(IRR(B16:G16),"negativa")', P1, True, RELLENO_CLAVE)
     poner(FLU, "C29", '=IFERROR(IRR(B15:G15),"negativa")', P1)
-    poner(FLU, "A30", "Periodo de recuperación de la inversión", negrita=True)
+    poner(FLU, "A30", "Tiempo para recuperar la inversión", negrita=True)
     poner(FLU, "B30", recuperacion("B16:G16", "B17:G17"), ANOS, True, RELLENO_CLAVE)
     # acumulado antes de impuestos en una fila auxiliar
-    poner(FLU, "A34", "Auxiliar: flujo antes de impuestos acumulado")
+    poner(FLU, "A34", "Acumulado antes de impuestos (solo para calcular la recuperación)")
     FLU["A34"].font = F_NOTA
     poner(FLU, "B34", "=B15", MM)
     for t, cc in enumerate(A, start=1):
         prev = "B" if t == 1 else A[t - 2]
         poner(FLU, f"{cc}34", f"={prev}34+{cc}15", MM)
     poner(FLU, "C30", recuperacion("B15:G15", "B34:G34"), ANOS)
-    poner(FLU, "A31", "Relación beneficio-costo")
+    poner(FLU, "A31", "Relación beneficio/costo")
     poner(FLU, "B31", "=(B28-B16)/-B16", F2)
     poner(FLU, "C31", "—", alinear="center")
-    poner(FLU, "A32", "Volumen de equilibrio (VPN = 0), porcentaje del plan")
+    poner(FLU, "A32", "Ventas mínimas para que el VPN no sea negativo (% del plan)")
     poner(FLU, "B32", round(r["eq_vol"], 4), P1)
-    comentar(FLU, "B32", "Resultado de herramientas/modelo.py (búsqueda del volumen con VPN = 0). Para recalcularlo aquí: "
-                         "Datos > Análisis de hipótesis > Buscar objetivo, definir la celda del VPN de la columna "
-                         "«Escenario libre» de la hoja Sensibilidad con valor 0, cambiando su factor de volumen.")
+    comentar(FLU, "B32", "Este valor no es fórmula: sale del modelo en Python. Para comprobarlo aquí: Datos > Análisis de hipótesis > "
+                         "Buscar objetivo; poner en 0 el VPN de la columna «Escenario propio» (hoja Sensibilidad) "
+                         "cambiando su factor de volumen.")
     poner(FLU, "C32", "—", alinear="center")
-    poner(FLU, "A33", "Vasos de equilibrio (bolsas al 100 %), porcentaje del plan")
+    poner(FLU, "A33", "Vasos mínimos, con las bolsas al 100 % (% del plan)")
     poner(FLU, "B33", round(r["eq_vasos"], 4), P1)
-    comentar(FLU, "B33", "Resultado de herramientas/modelo.py. Se recalcula igual que el volumen de equilibrio, "
-                         "cambiando el factor de vasos de la columna «Escenario libre».")
+    comentar(FLU, "B33", "Igual que el volumen de equilibrio, pero cambiando el factor de vasos "
+                         "de la columna «Escenario propio».")
     poner(FLU, "C33", "—", alinear="center")
     R.update(vpn=fl("B28"), tir=fl("B29"), rec=fl("B30"), bc=fl("B31"), eq_vol=fl("B32"), eq_vasos=fl("B33"),
              vpn_antes=fl("C28"), tir_antes=fl("C29"), dep=fl("B22"), ct_pleno=fl("B23"), residual=fl("B24"))
@@ -812,13 +925,13 @@ ESCENARIOS = [
     ("Inversión −10 %", "Inversión −10 %", 1, 1, 1, 1, 0.90, 1, 1),
     ("Software +30 %", "Horas de software +30 %", 1, 1, 1, 1, 1, 1.30, 1),
     ("Sin residual", "Sin valor residual", 1, 1, 1, 1, 1, 1, 0),
-    ("Escenario libre", "Escenario libre: cambie los factores amarillos", 1, 1, 1, 1, 1, 1, 1),
+    ("Escenario propio", "Escenario propio: cambie los factores amarillos", 1, 1, 1, 1, 1, 1, 1),
 ]
 
 
 def construir_sensibilidad(ws, R, r):
-    titulo(ws, "Sensibilidad del VPN después de impuestos",
-           "Cada columna recalcula el proyecto completo con los factores de sus filas 5 a 11. Millones de COP.")
+    titulo(ws, "¿Qué pasa con el VPN si algo sale distinto?",
+           "Cada columna vuelve a calcular todo el proyecto con los factores de las filas 5 a 11. Millones de COP.")
     n = len(ESCENARIOS)
     cols = [col(2 + i) for i in range(n)]
     anchos(ws, [46] + [12] * n)
@@ -831,7 +944,7 @@ def construir_sensibilidad(ws, R, r):
         poner(ws, f"A{5 + i}", et)
     for j, e in enumerate(ESCENARIOS):
         cc = cols[j]
-        libre = e[0] == "Escenario libre"
+        libre = e[0] == "Escenario propio"
         for i, v in enumerate(e[2:]):
             fr = 5 + i
             if v == "cartas":
@@ -917,9 +1030,9 @@ def construir_sensibilidad(ws, R, r):
     filas["rec_s"] = fr
     R["sens_filas"] = filas
     R["sens_cols"] = cols
-    nota(ws, f"A{fr + 2}", "Celdas naranjas: factor que cambia en cada escenario. Columna «Escenario libre»: cambie los "
-                           "factores amarillos para probar otro escenario, o use Buscar objetivo para hallar el equilibrio.")
-    nota(ws, f"A{fr + 3}", "Cartas de intención: el escenario «Vasos 90 %» toma el umbral de la hoja Supuestos.")
+    nota(ws, f"A{fr + 2}", "En naranja, el factor que cambia en cada escenario. En la última columna puede poner sus "
+                           "propios factores (celdas amarillas) y ver qué pasa.")
+    nota(ws, f"A{fr + 3}", "El escenario «Vasos 90 %» usa el mínimo de las cartas de intención de la hoja Supuestos.")
     ws.freeze_panes = "B5"
 
     # gráfico de barras horizontales del VPN por escenario (sin el escenario libre)
@@ -943,24 +1056,25 @@ def construir_sensibilidad(ws, R, r):
 
 
 def construir_resumen(ws, R, wb):
-    titulo(ws, "Presupuesto de la transformación digital de la línea de yogur de La Hacienda",
-           "Cremia Automations · Proyecto Integrador APM 2026-2S · Millones de COP de 2026, sin IVA")
+    titulo(ws, "Presupuesto: transformación digital de la línea de yogur de La Hacienda",
+           "Cremia Automations · Elaboró: Cristian Stiven Hoyos Peralta, líder financiero y comercial · "
+           "Diciembre de 2026 · Millones de COP de 2026, sin IVA")
     anchos(ws, [58, 16, 30, 30])
-    seccion(ws, 4, "Cifras principales")
+    seccion(ws, 4, "Lo más importante")
     encabezado(ws, 5, ["Indicador", "Valor"])
     kpis = [
         ("Inversión total", f"={R['capex']}", MM),
-        ("Desembolso del año 0 (inversión más días de parada)", f"={R['desembolso']}", MM),
-        ("Horas de ingeniería de Cremia", f"={R['ing_horas']}", N0),
-        ("Valor de la ingeniería de Cremia", f"={R['ing_valor']}", MM),
-        ("Margen de contribución adicional al año (plena producción)", f"={R['margen_adic']}", MM),
-        ("Costos de operación adicionales al año", f"={R['opex']}", MM),
-        ("VPN después de impuestos al 15 %", f"={R['vpn']}", MM),
+        ("Lo que sale de caja en el año 0 (inversión más días de parada)", f"={R['desembolso']}", MM),
+        ("Horas de ingeniería", f"={R['ing_horas']}", N0),
+        ("Valor de la ingeniería", f"={R['ing_valor']}", MM),
+        ("Margen adicional al año, a plena producción", f"={R['margen_adic']}", MM),
+        ("Costos de operación que se suman al año", f"={R['opex']}", MM),
+        ("VPN después de impuestos (tasa del 15 %)", f"={R['vpn']}", MM),
         ("TIR después de impuestos", f"={R['tir']}", P1),
-        ("Recuperación de la inversión", f"={R['rec']}", ANOS),
-        ("Relación beneficio-costo", f"={R['bc']}", F2),
-        ("Volumen de equilibrio (porcentaje del plan)", f"={R['eq_vol']}", P1),
-        ("Vasos de equilibrio (porcentaje del plan)", f"={R['eq_vasos']}", P1),
+        ("Tiempo para recuperar la inversión", f"={R['rec']}", ANOS),
+        ("Relación beneficio/costo", f"={R['bc']}", F2),
+        ("Ventas mínimas para que el VPN no sea negativo (% del plan)", f"={R['eq_vol']}", P1),
+        ("Vasos mínimos, con las bolsas al 100 % (% del plan)", f"={R['eq_vasos']}", P1),
     ]
     for i, (et, fm, f) in enumerate(kpis):
         clave = et.startswith(("Inversión total", "VPN", "TIR"))
@@ -968,16 +1082,16 @@ def construir_resumen(ws, R, wb):
         poner(ws, f"B{6 + i}", fm, f, clave, RELLENO_TOTAL if clave else None)
     R["res_kpi"] = {k: 6 + i for i, (k, _, _) in enumerate(kpis)}
 
-    seccion(ws, 19, "Cómo leer este libro")
+    seccion(ws, 19, "Qué hay en cada hoja")
     guia = [
-        ("Supuestos", "Todos los datos de entrada, con la clave de parametros.yaml de donde salen."),
-        ("Inversión", "Los 20 rubros de equipos y software, ingeniería, montaje, contingencia y reparto de la inversión."),
-        ("Ingeniería", "Horas por paquete de la EDT y por integrante, tarifas, contratos y factor sobre la nómina."),
-        ("Producción", "Unidades, ventas y margen hoy y con la propuesta, por referencia."),
-        ("Operación", "Costos anuales que agrega la propuesta."),
-        ("Flujo de caja", "Flujo incremental a 5 años, VPN, TIR, recuperación y relación beneficio-costo."),
-        ("Sensibilidad", "13 escenarios y una columna libre para probar otros factores."),
-        ("Financiación", "Crédito del 70 % de la inversión y pagos por hitos del contrato."),
+        ("Supuestos", "Los datos de entrada: precios, costos, personal, tasas y crédito."),
+        ("Inversión", "En qué se gasta la inversión: equipos, software, ingeniería, montaje y contingencia."),
+        ("Ingeniería", "Las horas de cada integrante por paquete, las tarifas y los dos contratos."),
+        ("Producción", "Cuánto se produce y se vende hoy y con la propuesta."),
+        ("Operación", "Lo que cuesta cada año mantener la propuesta andando."),
+        ("Flujo de caja", "Los 5 años del proyecto y sus indicadores: VPN, TIR y recuperación."),
+        ("Sensibilidad", "13 escenarios (menos ventas, leche más cara...) y una columna para probar los suyos."),
+        ("Financiación", "El crédito del 70 % y los pagos por hitos del contrato."),
     ]
     encabezado(ws, 20, ["Hoja", "Qué contiene", "", ""])
     ws.merge_cells("B20:D20")
@@ -988,20 +1102,18 @@ def construir_resumen(ws, R, wb):
         poner(ws, f"B{21 + i}", t)
         ws.merge_cells(f"B{21 + i}:D{21 + i}")
     f = 21 + len(guia) + 1
-    seccion(ws, f, "Convenciones")
-    conv = [("Texto azul", "Supuesto: dato de entrada que se puede cambiar.", AZUL, None),
-            ("Texto negro", "Fórmula de la misma hoja.", NEGRO, None),
-            ("Texto verde", "Vínculo a otra hoja.", VERDE, None),
-            ("Fondo amarillo", "Cifra clave o celda para probar escenarios.", NEGRO, RELLENO_CLAVE)]
+    seccion(ws, f, "Colores")
+    conv = [("Azul", "Datos de entrada: se pueden cambiar para probar escenarios.", AZUL, None),
+            ("Negro", "Fórmulas: mejor no tocarlas.", NEGRO, None),
+            ("Fondo amarillo", "Los resultados que más importan.", NEGRO, RELLENO_CLAVE)]
     for i, (a, b, colr, rel) in enumerate(conv):
         poner(ws, f"A{f + 1 + i}", a, color=colr, relleno=rel)
         poner(ws, f"B{f + 1 + i}", b)
         ws.merge_cells(f"B{f + 1 + i}:D{f + 1 + i}")
     f += len(conv) + 2
-    nota(ws, f"A{f}", "Archivo generado por herramientas/generar_excel.py a partir de herramientas/parametros.yaml. "
-                      "Para cambiar la propuesta oficial se edita el YAML y se vuelve a generar el libro;")
-    nota(ws, f"A{f + 1}", "los supuestos azules se pueden cambiar aquí para explorar escenarios, pero esos cambios "
-                          "no actualizan los documentos del repositorio. Valores negativos entre paréntesis.")
+    nota(ws, f"A{f}", "Las cifras oficiales de la propuesta están en herramientas/parametros.yaml del repositorio. "
+                      "Si cambia algo aquí, sirve para explorar,")
+    nota(ws, f"A{f + 1}", "pero no cambia los documentos. Los valores entre paréntesis son negativos.")
 
     # gráfico 1: flujo de caja anual y acumulado
     FLU = wb["Flujo de caja"]
@@ -1024,7 +1136,7 @@ def construir_resumen(ws, R, wb):
     INV = wb["Inversión"]
     ch2 = BarChart()
     ch2.type = "bar"
-    ch2.title = "¿En qué se invierte? (M COP)"
+    ch2.title = "¿En qué se va la inversión? (M COP)"
     ch2.add_data(Reference(INV, min_col=3, min_row=38, max_row=44), titles_from_data=False)
     ch2.set_categories(Reference(INV, min_col=2, min_row=38, max_row=44))
     ch2.legend = None
@@ -1041,7 +1153,7 @@ def construir_resumen(ws, R, wb):
     # gráfico 3: sensibilidad
     ch3 = R["graf_sens"]
     ws.add_chart(ch3, "F38")
-    wb["Sensibilidad"].add_chart(_copiar_sens(wb["Sensibilidad"], R), "B48")
+    wb["Sensibilidad"].add_chart(_copiar_sens(wb["Sensibilidad"], R), f"A{R['sens_filas']['rec_s'] + 5}")
 
 
 def _copiar_sens(ws, R):
@@ -1117,6 +1229,15 @@ def verificar(ruta: Path = SALIDA) -> int:
     for i, c in enumerate(r["credito"]):
         for cc, k in zip("BCDEFGH", ["interes", "abono", "cuota", "saldo", "flujo_proyecto", "escudo", "despues_deuda"]):
             esperado[("Financiación", f"{cc}{10 + i}")] = c[k]
+    # costo variable por unidad calculado con precios y recetas
+    sup = wb["Supuestos"]
+    p = modelo.cargar()
+    for fila_ in range(1, sup.max_row + 1):
+        if sup[f"A{fila_}"].value == "Costo variable total":
+            for j, d in enumerate(p["propuesta"]["referencias"].values()):
+                esperado[("Supuestos", f"{col(2 + j)}{fila_}")] = d["costo_variable"]
+        if sup[f"A{fila_}"].value == "Costo de la leche por bolsa":
+            esperado[("Supuestos", f"B{fila_}")] = p["propuesta"]["leche_cop_bolsa_actual"]
     # sensibilidad: los 13 escenarios del modelo, en el mismo orden
     hs = wb["Sensibilidad"]
     fila_vpn = fila_tir = None

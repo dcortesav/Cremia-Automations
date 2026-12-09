@@ -2,7 +2,7 @@
 
 Este documento describe el **diseño, implementación, validación y análisis de sensibilidad de los modelos de simulación de eventos discretos (DES)** para la línea de producción de yogur de la planta *La Hacienda* (Cremia Automations, APM 2026-2).
 
-Los modelos se implementan en **Siemens Tecnomatix Plant Simulation 2606 (`2606.0008`)** en vista **2D de eventos discretos**, representando tanto el **estado actual** (1 lote/día) como el **estado propuesto** (2 lotes/día con mezcla multiproducto). El objetivo técnico es validar dinámicamente los mapas de flujo de valor (VSM), cuantificar la eliminación del cuello de botella y verificar los indicadores exigidos de producción (**Throughput**, **OEE**, **Takt Time**, **MLT** y capacidad libre de conflictos).
+Los modelos se implementan en **Siemens Tecnomatix Plant Simulation 2606 (`2606.0008`)** con objetos estándar de biblioteca (**eventos discretos**), representando tanto el **estado actual** (1 lote/día) como el **estado propuesto** (2 lotes/día con mezcla multiproducto). El objetivo técnico es validar dinámicamente los mapas de flujo de valor (VSM), cuantificar la eliminación del cuello de botella y verificar los indicadores exigidos de producción (**Throughput**, **OEE**, **Takt Time**, **MLT** y capacidad libre de conflictos).
 
 > **Resumen ejecutivo.** Los dos modelos reproducen los VSM del Módulo 2 con desviaciones menores al **2 %**. Al eliminar el enfriamiento natural nocturno dentro de `T-301` para el primer lote y habilitar la operación de 2 lotes/día, el *throughput* conforme aumenta **+124 %** (de 2.905 a **6.502 uds/día**), el **OEE** de `EMP-401` sube de **66,2 % a 81,0 %** (+14,8 pp), el producto no conforme cae **−68 %** (de 4,83 % a **1,55 %**) y el **MLT** promedio desciende de **27,05 h a 19,4 h** (−28 %), sin ningún conflicto de recursos en `CIP-901` ni `T-302` incluso bajo incubación máxima de **300 min**.
 
@@ -86,9 +86,9 @@ El modelo reproduce una corrida de **5 días** (5 lotes de **550 L** de leche, r
 
 **Diagnóstico del cuello de botella (`T-301`):** en las estadísticas de utilización del Modelo 1, el tanque `T-301` permanece ocupado el **99 %** del tiempo simulado y **bloqueado el 59,86 %** de ese tiempo porque el yogur se enfría de forma natural durante toda la noche. Esta retención inmoviliza la línea e impide procesar un segundo lote diario.
 
-> *[Espacio reservado · Captura 01]* — Layout 2D completo del Modelo 1 (`modelo1-estado-actual.spp`) al finalizar la corrida de 5 días en `EventController` · Archivo destino: `simulacion-tecnomatix/imagenes/01-modelo1-layout-2d-estado-actual.png`
+![Modelo 1 · Estado Actual en Tecnomatix Plant Simulation](simulacion-tecnomatix/imagenes/01-modelo1-estado-actual.png)
 
-> *[Espacio reservado · Captura 02]* — Estadísticas de utilización (`Working / Waiting / Blocked`) de `T-301` y `EMP-401` evidenciando el 99 % de ocupación y 59,86 % de bloqueo nocturno en `T-301` · Archivo destino: `simulacion-tecnomatix/imagenes/02-modelo1-cuello-botella-t301.png`
+*Modelo 1 (`modelo1-estado-actual.spp`) al término de la corrida de 5 días: 5 lotes iniciados, 14.523 bolsas conformes (`2.905/día`), 737 no conformes, `BottleneckAnalyzer`, `ShiftCalendarActual`, `WorkerPool` y métodos `SimTalk 2.0`.*
 
 ---
 
@@ -125,9 +125,9 @@ En los 5 días del ciclo completo de 10 lotes se llenan exactamente **`33.022` u
 | **Productividad** | **1.300 uds/op·día** | 1.301 uds/op·día | −0,08 % |
 | **Conflictos de recursos (`CIP-901` / `T-302`)** | **0** | — | Validado |
 
-> *[Espacio reservado · Captura 03]* — Layout 2D del Modelo 2 (`modelo2-estado-propuesto.spp`) al finalizar la corrida de 5 días (10 lotes) con contadores de producción y `EventController` · Archivo destino: `simulacion-tecnomatix/imagenes/03-modelo2-layout-2d-estado-propuesto.png`
+![Modelo 2 · Estado Propuesto en Tecnomatix Plant Simulation](simulacion-tecnomatix/imagenes/02-modelo2-estado-propuesto.png)
 
-> *[Espacio reservado · Captura 04]* — Configuración de `ShiftCalendar` (5 operarios), tabla del mix semanal y `Method` (`SimTalk 2.0`) de control de `CIP-901` y compuerta `C6` · Archivo destino: `simulacion-tecnomatix/imagenes/04-modelo2-turnos-y-logica-simtalk.png`
+*Modelo 2 (`modelo2-estado-propuesto.spp`) al completar los 5 días (10 lotes) bajo incubación de 300 min: 32.501 unidades conformes, 521 no conformes, `0` conflictos de recursos, `MaxExtra_EK = 39,55 min` y `MaxExtra_S = 19 min`, junto a `ExperimentManager`, `BottleneckAnalyzer` y métodos `SimTalk 2.0`.*
 
 ---
 
@@ -149,8 +149,6 @@ La siguiente tabla consolida los indicadores exigidos por la rúbrica del Módul
 
 **Lectura de capacidad.** Mientras el tiempo estándar por lote de `YB-200` baja a **≈ 563 min** (−6 % frente a `601,32 min`) y el tiempo de ciclo de `EMP-401` (`1,6–2,4 s/ud`) permanece holgadamente por debajo del *Takt Time* (`3,9 s/ud`), la restricción del sistema se traslada a la utilización plena de `T-301` en dos ciclos diarios sin tiempo improductivo diurno.
 
-> *[Espacio reservado · Captura 05]* — Gráfica comparativa de utilización (`Working / Waiting / Blocked`) de `T-301`, `E-301`, `T-302`, `CIP-901` y `EMP-401` en el Modelo 2 demostrando el 54 % de ocupación en envasado y ausencia de bloqueos · Archivo destino: `simulacion-tecnomatix/imagenes/05-modelo2-utilizacion-y-cuello-botella.png`
-
 ---
 
 ## 5. Análisis de Sensibilidad (`ExperimentManager`)
@@ -164,9 +162,9 @@ Para verificar la robustez operativa frente a fermentaciones lentas, se configur
 
 **Conclusión estadística.** Al incrementar la incubación de `240 min` a su límite máximo de **`300 min`**, la producción conforme en 5 días permanece idéntica (`p = 1` en la prueba *t*; diferencia nula respecto a la variabilidad estocástica de paradas en `EMP-401`) y se mantienen **0 conflictos** en `CIP-901` y `T-302`. El desfase de `+60 min` en la incubación del lote 1 se absorbe con tiempos extra acotados en `E`/`K` (media `45,0 min`, máx. `55,4 min`) y `S` (`19,0 min` exactos tras las 19:00), coherentes con el programa determinístico (`programa.py`) y cubiertos dentro de la bolsa presupuestal de horas extra.
 
-> *[Espacio reservado · Captura 06]* — Ventana de configuración y tabla de resultados del `ExperimentManager` en `modelo2-estado-propuesto.spp` (2 experimentos × 3 réplicas) · Archivo destino: `simulacion-tecnomatix/imagenes/06-experiment-manager-configuracion.png`
+![Reporte estadístico de ExperimentManager (IC 95 %)](simulacion-tecnomatix/imagenes/03-experiment-manager-reporte.png)
 
-> *[Espacio reservado · Captura 07]* — Reporte estadístico (`modelo2-estado-propuesto-experiment-manager.htm`) con los gráficos de intervalos de confianza del 95 % para `Tag_Uds_Conformes`, `Tag_MaxExtra_EK_min` y `Tag_MaxExtra_S_min` · Archivo destino: `simulacion-tecnomatix/imagenes/07-experiment-manager-intervalos-confianza.png`
+*Reporte estadístico generado por `ExperimentManager` (`modelo2-estado-propuesto-experiment-manager.htm`): 2 escenarios × 3 réplicas al 95 % de confianza, `32.498,7` unidades promedio, `0` conflictos y prueba *t* con `p = 1`.*
 
 ---
 
@@ -184,7 +182,7 @@ La verificación cruzada de ambos modelos frente a `vsm-estado-actual-e-indicado
 
 | Limitación actual | Mejora propuesta |
 | :--- | :--- |
-| Simulación implementada en 2D sin mallas CAD pesadas para agilizar corridas y experimentación | Vincular los tiempos validados con el gemelo mecatrónico 3D en **Siemens NX MCD** para visualización espacial |
+| Simulación implementada con objetos estándar de biblioteca sin mallas CAD detalladas para agilizar corridas y experimentación | Vincular los tiempos validados con el gemelo mecatrónico 3D en **Siemens NX MCD** para visualización espacial |
 | En `EMP-401`, bolsas y vasos comparten una estación discreta parametrizada por velocidad nominal de receta | Desdoblar en dos objetos físicos paralelos independientes (`EMP-401` bolsas y `LL-402` vasos) si se evalúan cambios de formato simultáneos |
 | Paletizado robotizado (`R-501`) excluido de la simulación base por diferirse a una etapa posterior | Incorporar el recurso `R-501` (ABB IRB 460) al evaluar escenarios futuros con **3 o más lotes/día** y un segundo tanque `T-301` |
 | Horizonte de corrida estándar fijado en 5 días hábiles (`lunes a viernes`) | Extender la corrida a semana completa incluyendo el turno corto dominical de `3,5 h` y mantenimiento programado |
@@ -200,7 +198,10 @@ La verificación cruzada de ambos modelos frente a `vsm-estado-actual-e-indicado
     ├── modelo1-estado-actual.spp                                # Modelo 2D Estado Actual (1 lote/día)
     ├── modelo2-estado-propuesto.spp                             # Modelo 2D Estado Propuesto (2 lotes/día)
     ├── modelo2-estado-propuesto-experiment-manager.htm          # Reporte estadístico HTML (IC 95 %)
-    └── imagenes/                                                # Carpeta destinada a las capturas PNG (01..07)
+    └── imagenes/
+        ├── 01-modelo1-estado-actual.png                         # Captura de corrida Modelo 1 (5 días)
+        ├── 02-modelo2-estado-propuesto.png                      # Captura de corrida Modelo 2 (5 días · 10 lotes)
+        └── 03-experiment-manager-reporte.png                    # Reporte estadístico ExperimentManager (IC 95 %)
 ```
 
 ---

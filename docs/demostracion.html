@@ -69,7 +69,7 @@
           <article class="demo-block" id="tecnomatix">
             <p class="eyebrow"><span class="eyebrow-line"></span> Gestión y evaluación de la producción</p>
             <h2>Simulación en Tecnomatix Plant Simulation</h2>
-            <p>Se construyeron dos modelos 2D de eventos discretos en Siemens Tecnomatix Plant Simulation 2606 (2606.0008): el estado actual (1 lote/día en bolsa YB-200) y el estado propuesto (2 lotes/día, ciclo de 10 lotes en 5 días con 5 YB-200, 3 YV-150 y 2 YV-300, T-301 libre a las 7:25 tras transferir por E-301, exclusión mutua en CIP-901 y retención C6 en T-302 entre 12–15 °C y 80–90 °Th). Ambos modelos reproducen los VSM con desviaciones menores al 2 %.</p>
+            <p>Se construyeron dos modelos de eventos discretos con objetos estándar de biblioteca en Siemens Tecnomatix Plant Simulation 2606 (2606.0008): el estado actual (1 lote/día en bolsa YB-200) y el estado propuesto (2 lotes/día, ciclo de 10 lotes en 5 días con 5 YB-200, 3 YV-150 y 2 YV-300, T-301 libre a las 7:25 tras transferir por E-301, exclusión mutua en CIP-901 y retención C6 en T-302 entre 12–15 °C y 80–90 °Th). Ambos modelos reproducen los VSM con desviaciones menores al 2 %.</p>
 
             <div class="table-wrap">
               <table class="data-table">
@@ -102,10 +102,19 @@
               </table>
             </div>
 
-            <!-- ESPACIO RESERVADO #2: Capturas PNG de Tecnomatix Plant Simulation -->
-            <div class="placeholder-slot">
-              <span class="slot-tag">Espacio reservado #2 · Capturas de Tecnomatix Plant Simulation</span>
-              <p>[Insertar aquí capturas PNG del layout 2D del Modelo 1, Modelo 2, gráficas de utilización/cuello de botella (BottleneckAnalyzer) y/o clip corto de la corrida.]</p>
+            <div class="evidence-grid">
+              <figure class="chart-card">
+                <img src="images/tecnomatix/01-modelo1-estado-actual.png" alt="Simulación del estado actual en Siemens Tecnomatix Plant Simulation 2606 con 5 lotes iniciados y 14.523 bolsas conformes" loading="lazy" />
+                <figcaption>Modelo 1 (estado actual) al término de 5 días: 5 lotes iniciados, 14.523 bolsas conformes (2.905/día), 737 no conformes, BottleneckAnalyzer, ShiftCalendarActual y métodos SimTalk 2.0.</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/tecnomatix/02-modelo2-estado-propuesto.png" alt="Simulación del estado propuesto en Siemens Tecnomatix Plant Simulation 2606 con 10 lotes en 5 días y 0 conflictos" loading="lazy" />
+                <figcaption>Modelo 2 (estado propuesto) al completar 10 lotes en 5 días con incubación de 300 min: 32.501 unidades conformes, 521 no conformes, 0 conflictos entre CIP-901 y T-302, y tiempos extra acotados (39,55 min E/K y 19 min S).</figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="images/tecnomatix/03-experiment-manager-reporte.png" alt="Reporte estadístico de ExperimentManager comparando 240 min y 300 min de incubación con intervalos de confianza del 95 %" loading="lazy" />
+                <figcaption>Reporte estadístico de ExperimentManager (IC 95 %, 3 réplicas por escenario): 32.498,7 unidades promedio, 0 conflictos y prueba t con p = 1 entre 240 min y 300 min de incubación.</figcaption>
+              </figure>
             </div>
 
             <p class="note">Archivos en GitHub: <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/simulacion-tecnomatix-resultados.md">resultados de simulación</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/vsm-estado-actual-e-indicadores.md">VSM actual</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/vsm-estado-propuesto-e-indicadores.md">VSM propuesto</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/simulacion-tecnomatix/modelo1-estado-actual.spp">modelo1-estado-actual.spp</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/simulacion-tecnomatix/modelo2-estado-propuesto.spp">modelo2-estado-propuesto.spp</a> · <a href="https://github.com/dcortesav/Cremia-Automations/blob/main/2-gestion-y-evaluacion-de-la-produccion/simulacion-tecnomatix/modelo2-estado-propuesto-experiment-manager.htm">reporte ExperimentManager</a>.</p>
